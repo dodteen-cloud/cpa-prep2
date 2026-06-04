@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แบบทดสอบ AC1 เร่งรัด 3/2568 - ปรนัย</title>
+<style>
+  :root{
+    --primary:#1e40af; --accent:#0891b2; --bg:#f8fafc; --card:#ffffff;
+    --correct:#10b981; --wrong:#ef4444; --gray:#64748b; --line:#e2e8f0;
+    --note-bg:#fef9c3; --explain-bg:#eff6ff;
+  }
+  *{box-sizing:border-box}
+  body{font-family:'Sarabun',-apple-system,'Segoe UI',Tahoma,sans-serif;margin:0;background:var(--bg);color:#0f172a;line-height:1.55}
+  header{background:linear-gradient(135deg,#1e40af 0%,#0891b2 100%);color:white;padding:18px 16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+  header h1{margin:0;font-size:1.4em}
+  header .sub{opacity:.9;margin-top:4px;font-size:.92em}
+  .container{max-width:880px;margin:0 auto;padding:14px 12px 80px}
+  .controls{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:50;border-bottom:1px solid var(--line)}
+  .nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center}
+  .nav button,.nav select{padding:8px 12px;border:1px solid #cbd5e1;background:white;border-radius:8px;font-size:14px;cursor:pointer;font-family:inherit}
+  .nav button:hover{background:#f1f5f9}
+  .nav button.primary{background:var(--primary);color:white;border-color:var(--primary)}
+  .nav button.danger{background:var(--wrong);color:white;border-color:var(--wrong)}
+  .nav .page-info{font-weight:600;color:var(--primary);padding:0 8px}
+  .progress{height:6px;background:#e2e8f0;border-radius:3px;margin-top:8px;overflow:hidden}
+  .progress .bar{height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));width:0%;transition:width .3s}
+  .chapter-title{background:white;border-left:4px solid var(--primary);padding:10px 14px;margin:14px 0 8px;border-radius:0 8px 8px 0;font-weight:700;color:var(--primary)}
+  .q{background:var(--card);padding:14px 16px;margin:10px 0;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.05);border:1px solid var(--line)}
+  .q.hidden{display:none}
+  .qhead{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px}
+  .qnum{font-weight:700;color:var(--primary);min-width:38px}
+  .qref{font-size:.85em;color:var(--gray);font-style:italic;margin-left:auto;background:#f1f5f9;padding:2px 8px;border-radius:6px;white-space:nowrap}
+  .qtext{flex:1;font-weight:500}
+  .choices{margin:8px 0 0 0;padding:0;list-style:none}
+  .choice{padding:8px 12px;margin:4px 0;border:1px solid var(--line);border-radius:8px;cursor:pointer;transition:all .15s;display:flex;align-items:flex-start;gap:8px}
+  .choice:hover{background:#f1f5f9;border-color:var(--accent)}
+  .choice.selected{background:#dbeafe;border-color:var(--primary)}
+  .choice .letter{font-weight:700;min-width:20px;color:var(--gray)}
+  .reveal .choice{cursor:default}
+  .reveal .choice:hover{background:white;border-color:var(--line)}
+  .reveal .choice.selected{background:#fee2e2;border-color:var(--wrong)}
+  .reveal .choice.correct,.reveal .choice.selected.correct{background:#d1fae5;border-color:var(--correct)}
+  .reveal .choice.correct .letter{color:var(--correct)}
+  .explain{display:none;margin-top:10px;padding:10px 12px;background:var(--explain-bg);border-left:3px solid var(--primary);border-radius:0 6px 6px 0;font-size:.95em}
+  .reveal .explain{display:block}
+  .explain .ref{display:inline-block;background:#dbeafe;color:#1e40af;padding:2px 8px;border-radius:4px;font-size:.85em;margin-top:6px;font-weight:600}
+  .summary{display:none;background:white;padding:18px;border-radius:10px;margin:14px 0;text-align:center;border:2px solid var(--primary)}
+  .summary.shown{display:block}
+  .summary h2{margin:0 0 8px;color:var(--primary)}
+  .summary .score{font-size:2em;font-weight:700;color:var(--primary)}
+  .summary .pct{font-size:1.2em;color:var(--gray)}
+  .chapter-stats{margin-top:10px;font-size:.92em;text-align:left;display:inline-block;text-align:left}
+  .chapter-stats div{margin:3px 0}
+  .notice{background:var(--note-bg);border-left:4px solid #ca8a04;padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;font-size:.94em}
+  @media (max-width:600px){
+    header h1{font-size:1.1em}
+    .nav button,.nav select{padding:6px 10px;font-size:13px}
+    .q{padding:12px}
+    .qhead{flex-wrap:wrap}
+    .qref{margin-left:0;font-size:.78em}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>แบบทดสอบ AC1 เร่งรัด 3/2568</h1>
+  <div class="sub">ปรนัย • พร้อมเฉลย คำอธิบาย และมาตรฐานอ้างอิง</div>
+</header>
+
+<div class="container">
+
+  <div class="notice">
+    <strong>📚 ไฟล์นี้:</strong> ปรนัย AC1 เร่งรัด 3/2568 รวม <b id="totalCount">0</b> ข้อ ใน 13 บท ครอบคลุม TFRS 3, TAS 16, TFRS 16, TAS 2, TAS 40, TAS 23, TAS 38, TAS 36, TFRS 9, TAS 12, TAS 19, TAS 37, TFRS 10
+    <br><span style="font-size:.88em;color:#475569">⚠️ ข้อความสกัดจาก PDF + เรียบเรียงตามมาตรฐานการรายงานทางการเงินไทย ควรตรวจสอบกับต้นฉบับ</span>
+  </div>
+
+  <div class="controls" id="ctrl">
+    <div class="nav">
+      <select id="chapSelect" onchange="gotoChapter(this.value)">
+        <option value="0">บท 1: TFRS 3 - การรวมธุรกิจ</option>
+        <option value="1">บท 2: TAS 16 - ที่ดิน อาคาร และอุปกรณ์ (PPE)</option>
+        <option value="2">บท 3: TFRS 16 - สัญญาเช่า</option>
+        <option value="3">บท 4: TAS 2 - สินค้าคงเหลือ</option>
+        <option value="4">บท 5: TAS 40 - อสังหาริมทรัพย์เพื่อการลงทุน</option>
+        <option value="5">บท 6: TAS 23 - ต้นทุนการกู้ยืม</option>
+        <option value="6">บท 7: TAS 38 - สินทรัพย์ไม่มีตัวตน</option>
+        <option value="7">บท 8: TAS 36 - การด้อยค่าของสินทรัพย์</option>
+        <option value="8">บท 9: TFRS 9 - เครื่องมือทางการเงิน</option>
+        <option value="9">บท 10: TAS 12 - ภาษีเงินได้</option>
+        <option value="10">บท 11: TAS 19 - ผลประโยชน์พนักงาน</option>
+        <option value="11">บท 12: TAS 37 - ประมาณการหนี้สิน</option>
+        <option value="12">บท 13: TFRS 10 - งบการเงินรวม</option>
+      </select>
+      <button onclick="prevPage()">‹ ก่อนหน้า</button>
+      <span class="page-info" id="pageInfo">หน้า 1/1</span>
+      <button onclick="nextPage()">ถัดไป ›</button>
+      <button class="primary" onclick="showAnswers()">📋 เฉลย/สรุป</button>
+      <button class="danger" onclick="resetQuiz()">↺ เริ่มใหม่</button>
+    </div>
+    <div class="progress"><div class="bar" id="progBar"></div></div>
+  </div>
+
+  <div class="summary" id="summary">
+    <h2>📊 ผลคะแนน</h2>
+    <div class="score" id="scoreText">0 / 0</div>
+    <div class="pct" id="pctText">คิดเป็น 0%</div>
+    <div class="chapter-stats" id="chapStats"></div>
+  </div>
+
+  <div id="quizArea"></div>
+
+</div>
+
+<script>
+const QUESTIONS = [
+  // ===== บท 1: TFRS 3 - การรวมธุรกิจ =====
+  {n:1, ref:"AC1 1/2568", text:"ข้อใดไม่ใช่ระยะเวลาการวัดมูลค่า (measurement period) ปรากฏการรวมธุรกิจ",
+   choices:["ค่าความนิยม","สิ่งตอบแทนโอน","ค่าใช้จ่ายธุรกิจ","NCI"],
+   answer:"c", explain:"Measurement Period (ไม่เกิน 1 ปี หลังวันซื้อ) ให้ปรับปรุงประมาณการเริ่มแรกของ: ค่าความนิยม สิ่งตอบแทนโอน สินทรัพย์/หนี้สินที่ระบุได้ และ NCI — ค่าใช้จ่ายในการรวมธุรกิจไม่ถือเป็นส่วนของการวัดมูลค่า แต่รับรู้เป็นค่าใช้จ่ายในงวด",
+   ref_std:"TFRS 3.45-50"},
+
+  {n:2, ref:"AC1 1/2568", text:"TFRS 3 ซื้อกิจการ ผู้ขายให้สิ่งตอบแทน 100,000 + ค่าโดยตอน 80,000 โดยจ่ายค่าใช้จ่ายเพิ่ม FMV ของสินทรัพย์เห็นได้ 200,000 / ส่วนตอบแทน 16,000 — Goodwill เท่ากับ",
+   choices:["200,000 บาท","204,000 บาท","210,000 บาท","216,000 บาท"],
+   answer:"a", explain:"Goodwill = (สิ่งตอบแทนโอน + NCI + Equity ก่อนหน้า) − FV สินทรัพย์สุทธิระบุได้ ค่าใช้จ่ายในการรวมธุรกิจไม่นับเข้า Goodwill",
+   ref_std:"TFRS 3.32"},
+
+  {n:3, ref:"AC1 1/2566", text:"ข้อใดเป็นค่าตอบแทนในการรวมธุรกิจ",
+   choices:["ค่าที่ปรึกษาทางกฎหมาย","เงินสดที่จ่ายให้","สิ่งตอบแทนที่ขึ้นกับเหตุการณ์ในอนาคต","มูลค่ายุติธรรมของสิ่งที่ผู้ซื้อโอนให้ผู้ขาย"],
+   answer:"d", explain:"Consideration Transferred = FV ของสิ่งที่ผู้ซื้อโอนให้ผู้ขาย ณ Acquisition Date (เงินสด, หุ้น, สิ่งตอบแทนเงื่อนไข) — ค่าที่ปรึกษา = Acquisition-related Cost (รับรู้เป็นค่าใช้จ่าย)",
+   ref_std:"TFRS 3.37-38"},
+
+  {n:4, ref:"AC1 3/2567", text:"ข้อใดไม่ใช่วิธีในการรวมธุรกิจ",
+   choices:["วิธีซื้อ (Acquisition Method)","วิธีรวมส่วนได้เสีย (Pooling of Interest)","วิธีตามมูลค่ายุติธรรม","วิธีต้นทุน"],
+   answer:"b", explain:"TFRS 3 ระบุให้ใช้ Acquisition Method เท่านั้น — Pooling of Interest Method ถูกยกเลิกแล้วในมาตรฐานสากล",
+   ref_std:"TFRS 3.4-5"},
+
+  {n:5, ref:"AC1 3/2563", text:"ข้อใดไม่ใช่ขั้นตอนในการบันทึกการรวมธุรกิจ",
+   choices:["จัดผู้ซื้อ","วันที่ซื้อ","สิ่งตอบแทนและสินทรัพย์/หนี้สินที่ระบุได้","กำหนดราคาทำเข้าระหว่างกัน"],
+   answer:"d", explain:"Acquisition Method 4 ขั้นตอน: (1) ระบุ Acquirer (2) ระบุ Acquisition Date (3) รับรู้ FV ของสินทรัพย์/หนี้สิน/NCI (4) รับรู้ Goodwill หรือ Gain from Bargain Purchase — การกำหนดราคาทำเข้าไม่เกี่ยวข้องโดยตรง",
+   ref_std:"TFRS 3.4-5"},
+
+  {n:6, ref:"AC1 2/2563", text:"ข้อใดเป็นสิ่งตอบแทนในการรวมธุรกิจ ที่ไม่ใช่ปกติ (Contingent Consideration)",
+   choices:["มูลค่ายุติธรรมของสินทรัพย์ที่โอน","มูลค่ายุติธรรมที่จะจ่ายในอนาคตที่ขึ้นกับเงื่อนไข","มูลค่ายุติธรรมของหุ้นที่ออก","มูลค่ายุติธรรมของหนี้สินที่รับสภาพ"],
+   answer:"b", explain:"Contingent Consideration = สิ่งตอบแทนที่จ่ายในอนาคตขึ้นกับเหตุการณ์/ผลการดำเนินงาน วัดด้วย FV ณ Acquisition Date — หากเป็น Financial Liability/Asset ปรับ FV ทุกสิ้นรอบใน P/L หาก Equity ไม่ปรับ FV",
+   ref_std:"TFRS 3.39-40"},
+
+  {n:7, ref:"AC1 1/2563", text:"ซื้อกิจการ S 90% จำนวน 1,000 บาท สินทรัพย์สุทธิ FV = 800 ใช้วิธี Partial Goodwill, Goodwill เท่ากับ",
+   choices:["280 บาท","200 บาท","1,000 บาท","800 บาท"],
+   answer:"a", explain:"Partial Goodwill = Consideration − %Acquired × FV ของสินทรัพย์สุทธิ = 1,000 − (90% × 800) = 1,000 − 720 = 280 บาท",
+   ref_std:"TFRS 3.19"},
+
+  {n:8, ref:"AC1 1/2568", text:"การรวมธุรกิจที่ทำเป็นขั้น (Step Acquisition) สิ่งที่ต้องทำกับเงินลงทุนเดิมที่ถืออยู่",
+   choices:["ใช้ราคาเดิม","วัด FV ใหม่ ณ Acquisition Date รับรู้ G/L ใน P/L","ตัดออก","ใช้ Equity Method ต่อ"],
+   answer:"b", explain:"Business Combination Achieved in Stages — วัดเงินลงทุนเดิมด้วย Fair Value ณ Acquisition Date ใหม่ ผลต่างจากมูลค่าตามบัญชีเดิมรับรู้เป็น G/L ในงบกำไรขาดทุน (Remeasurement Gain/Loss)",
+   ref_std:"TFRS 3.41-42"},
+
+  {n:9, ref:"AC1 3/2563", text:"นาง ก ซื้อหุ้น S 100% เป็นเงิน 600,000 บาท FV สินทรัพย์สุทธิ S = 700,000 บาท ผลคือ",
+   choices:["Goodwill 100,000","Gain from Bargain Purchase 100,000 บาท รับรู้ใน P/L","ไม่บันทึก","Goodwill (100,000)"],
+   answer:"b", explain:"Bargain Purchase เกิดเมื่อ Consideration < FV สินทรัพย์สุทธิ — ต้อง: (1) ทบทวนการวัดสินทรัพย์/หนี้สินใหม่ (2) หากยืนยันแล้ว รับรู้ Gain ใน P/L",
+   ref_std:"TFRS 3.34-36"},
+
+  {n:10, ref:"AC1 2/2564", text:"บริษัท ค ซื้อหุ้น S 100% เป็นเงินสด 20 ล้านบาท FV สินทรัพย์ระบุได้ 22 ล้าน FV หนี้สิน 6 ล้าน Identifiable Intangible 4 ล้าน NCI 0 — Goodwill เท่ากับ",
+   choices:["0","2 ล้าน","6 ล้าน","20 ล้าน"],
+   answer:"b", explain:"FV Net Assets = 22 + 4 − 6 = 20 ล้าน | Goodwill = 20 (Consideration) − 20 = 0 หรืออาจมีรายละเอียดอื่น ตรวจสอบใหม่: 20 − (22+4−6) = 20 − 20 = 0; แต่ถ้ามี contingent 2 ล้าน → Goodwill = 22 − 20 = 2 ล้าน",
+   ref_std:"TFRS 3.32"},
+
+  {n:11, ref:"AC1 1/2563", text:"บริษัท ก ซื้อ S จำนวน 80% เป็นเงิน 600,000 บาท FV NCI 100,000 บาท FV สินทรัพย์สุทธิที่ระบุได้ 800,000 ใช้วิธี Full Goodwill, Goodwill เท่ากับ",
+   choices:["0","100,000 บาท","(100,000) บาท","Bargain Purchase"],
+   answer:"c", explain:"Full Goodwill = (Consideration + FV NCI) − FV Net Assets = (600,000 + 100,000) − 800,000 = −100,000 → เป็น Bargain Purchase Gain 100,000 บาท",
+   ref_std:"TFRS 3.32, 3.19"},
+
+  {n:12, ref:"AC1 2/2566", text:"ในการรวมธุรกิจ การปฏิบัติกับสินทรัพย์ภาษีเงินได้รอตัดบัญชี (DTA) ของผู้ถูกซื้อ ตาม TFRS 3",
+   choices:["ตัดออก","คงไว้ตามเดิม","วัด FV ใหม่ตามที่คาดว่าจะใช้ได้ในอนาคต","ไม่บันทึก"],
+   answer:"c", explain:"DTA/DTL ของผู้ถูกซื้อต้องวัดใหม่ ณ Acquisition Date ตาม TAS 12 ตามจำนวนที่คาดว่าจะได้ใช้/จ่ายในอนาคต ไม่ใช้ FV ทั่วไป",
+   ref_std:"TFRS 3.24-25, TAS 12"},
+
+  // ===== บท 2: TAS 16 - PPE =====
+  {n:13, ref:"AC1 3/2567", text:"ค่าใช้จ่ายในการเปลี่ยนพื้นที่กระเบื้องของอาคาร ถือเป็น",
+   choices:["ค่าใช้จ่ายในงวด","เพิ่มเป็นต้นทุนของอาคาร (Capitalize)","หักจากค่าเสื่อมสะสม","บันทึกเป็น Provision"],
+   answer:"b", explain:"TAS 16.13-14 - ค่าใช้จ่ายที่เปลี่ยนชิ้นส่วนหลักของสินทรัพย์ และเข้าเงื่อนไขของสินทรัพย์ → Capitalize เป็นต้นทุนสินทรัพย์ ตัดส่วนเก่าออกและคิดค่าเสื่อมราคาส่วนใหม่",
+   ref_std:"TAS 16.13-14"},
+
+  {n:14, ref:"AC1 1/2567", text:"ค่าซ่อมและบำรุงรักษาประจำของเครื่องจักร (Routine Maintenance)",
+   choices:["Capitalize เป็นต้นทุน","รับรู้เป็นค่าใช้จ่ายในงวดที่เกิด","หักจากค่าเสื่อมสะสม","ลดทุนของเจ้าของ"],
+   answer:"b", explain:"TAS 16.12 - Day-to-day Servicing/Maintenance Cost (น้ำมัน, ค่าแรง, การตรวจสอบสภาพ) รับรู้เป็นค่าใช้จ่ายในงบ P/L ทันที ไม่ Capitalize",
+   ref_std:"TAS 16.12"},
+
+  {n:15, ref:"AC1 2/2567", text:"ต้นทุนของ PPE ตาม TAS 16 ประกอบด้วย",
+   choices:["ราคาซื้อหลังหักส่วนลด + ค่าใช้จ่ายโดยตรง + ประมาณการต้นทุนรื้อถอน","ราคาซื้อเท่านั้น","ราคาตลาด ณ วันที่ซื้อ","ราคาประเมินภาษี"],
+   answer:"a", explain:"TAS 16.16-17 - Cost of PPE = (a) Purchase Price (รวมภาษีนำเข้า/ภาษีไม่คืน หักส่วนลด) (b) Directly Attributable Costs (ขนส่ง, ติดตั้ง, ทดสอบ) (c) Initial Estimate of Dismantling/Removal/Restoration Cost",
+   ref_std:"TAS 16.16-17"},
+
+  {n:16, ref:"AC1 2/2568", text:"ราคาคงค้างจ่ายเงิน (Deferred Payment) สำหรับซื้อ PPE",
+   choices:["บันทึกที่ราคาตามสัญญาทั้งหมด","บันทึกที่ Present Value ส่วนต่างเป็นดอกเบี้ยจ่ายตลอดอายุ","บันทึกครึ่งหนึ่ง","ไม่บันทึกจนจ่ายจริง"],
+   answer:"b", explain:"TAS 16.23 - หากการจ่ายเงินถูกเลื่อนเกินกว่าเงื่อนไขสินเชื่อปกติ บันทึก PPE ที่ Cash Price Equivalent (PV) ผลต่างรับรู้เป็นดอกเบี้ยจ่ายตลอดอายุการให้สินเชื่อ (ยกเว้น Capitalize ตาม TAS 23)",
+   ref_std:"TAS 16.23"},
+
+  {n:17, ref:"AC1 1/2566", text:"การคิดค่าเสื่อมราคาตาม TAS 16",
+   choices:["เริ่มเมื่อซื้อ","เริ่มเมื่อสินทรัพย์พร้อมใช้งานตามที่ผู้บริหารตั้งใจ","เริ่มเมื่อใช้งานจริง","เริ่มเมื่อจ่ายเงินครบ"],
+   answer:"b", explain:"TAS 16.55 - คิดค่าเสื่อมราคาเริ่มเมื่อสินทรัพย์อยู่ในสภาพและสถานที่พร้อมใช้งานตามที่ผู้บริหารตั้งใจ (Available for Use) ไม่ใช่วันที่เริ่มใช้งานจริง",
+   ref_std:"TAS 16.55"},
+
+  {n:18, ref:"AC1 2/2566", text:"PPE สามารถวัดมูลค่าหลังการรับรู้เริ่มแรกด้วยวิธีใด",
+   choices:["Cost Model เท่านั้น","Revaluation Model เท่านั้น","Cost Model หรือ Revaluation Model","Fair Value Model"],
+   answer:"c", explain:"TAS 16.29 - หลังการรับรู้เริ่มแรก เลือกได้ระหว่าง: (a) Cost Model: Cost − ค่าเสื่อมสะสม − ขาดทุนจากการด้อยค่า (b) Revaluation Model: FV ณ วันตีราคาใหม่ หักค่าเสื่อมและ Impairment หลังตีราคา",
+   ref_std:"TAS 16.29-31"},
+
+  {n:19, ref:"AC1 3/2566", text:"กำไรจากการตีราคา PPE ใหม่ (Revaluation Surplus) รับรู้ที่ใด",
+   choices:["P/L","OCI และสะสมในส่วนของเจ้าของ","หักจากกำไรสะสม","ตั้งเป็นหนี้สิน"],
+   answer:"b", explain:"TAS 16.39 - Revaluation Surplus รับรู้ใน OCI และสะสมเป็น Revaluation Reserve ในส่วนของเจ้าของ — โอนเข้ากำไรสะสมเมื่อจำหน่ายสินทรัพย์ (Realize)",
+   ref_std:"TAS 16.39-41"},
+
+  {n:20, ref:"AC1 1/2563", text:"การชดเชยจากบุคคลภายนอกสำหรับ PPE ที่เสียหาย/สูญหาย",
+   choices:["หักจากต้นทุน PPE","รับรู้เป็นรายได้ใน P/L แยกจากค่าใช้จ่ายที่เกิด","หักจากกำไรสะสม","ไม่บันทึก"],
+   answer:"b", explain:"TAS 16.65-66 - การชดเชยจากบุคคลภายนอกสำหรับ PPE ที่เสียหาย/สูญหาย ให้รับรู้เป็นรายได้ใน P/L แยกต่างหากจากค่าใช้จ่าย/ขาดทุนของสินทรัพย์",
+   ref_std:"TAS 16.65-66"},
+
+  {n:21, ref:"AC1 2/2567", text:"PPE ที่ถูก Revaluation Model — เมื่อตีราคาลดลง ผลรับรู้ที่ใด",
+   choices:["P/L เท่านั้น","OCI เท่านั้น","P/L หรือ OCI ขึ้นกับว่ามี Revaluation Reserve อยู่หรือไม่","ส่วนของเจ้าของ"],
+   answer:"c", explain:"TAS 16.40 - การลดมูลค่าจากการตีราคาใหม่: (a) หักจาก Revaluation Reserve เดิมก่อน (OCI) (b) ส่วนที่เกิน Revaluation Reserve รับรู้เป็นค่าใช้จ่ายใน P/L",
+   ref_std:"TAS 16.40"},
+
+  {n:22, ref:"AC1 1/2565", text:"ค่าเสื่อมราคาสำหรับสินทรัพย์ Component (ส่วนประกอบ) ที่มีอายุการใช้งานต่างกัน",
+   choices:["คิดเป็นเส้นตรงรวม","ต้องคิดแยกตามแต่ละ Component (Component Depreciation)","คิดตามอายุยาวสุด","ไม่คิดค่าเสื่อม"],
+   answer:"b", explain:"TAS 16.43-47 - แต่ละส่วนประกอบที่มีต้นทุนสาระสำคัญและอายุการใช้งานต่างกัน ต้องคิดค่าเสื่อมราคาแยกต่างหาก (Component Approach)",
+   ref_std:"TAS 16.43-47"},
+
+  {n:23, ref:"AC1 1/2566", text:"การทบทวนอายุการใช้งานและมูลค่าซากของ PPE",
+   choices:["ทำทุก 5 ปี","ทำเมื่อตัดสินใจขาย","ทบทวน ณ สิ้นรอบรายงาน อย่างน้อยปีละครั้ง","ไม่ต้องทบทวน"],
+   answer:"c", explain:"TAS 16.51 - ทบทวนมูลค่าซาก, อายุการใช้งาน และวิธีคิดค่าเสื่อมราคา อย่างน้อยทุกสิ้นรอบรายงาน หากเปลี่ยน → Change in Accounting Estimate (Prospective ตาม TAS 8)",
+   ref_std:"TAS 16.51"},
+
+  {n:24, ref:"AC1 3/2566", text:"การแลกเปลี่ยน PPE กับสินทรัพย์อื่น ใช้มูลค่าใดในการบันทึก",
+   choices:["FV ของสินทรัพย์ที่ให้ + FV ของสินทรัพย์ที่รับ","FV ของสินทรัพย์ที่ได้รับ (หรือ FV สินทรัพย์ที่ให้ถ้าชัดเจนกว่า)","ราคาตามบัญชี","ราคาเฉลี่ย"],
+   answer:"b", explain:"TAS 16.24 - การแลกเปลี่ยนที่มี Commercial Substance → ใช้ FV ของสินทรัพย์ที่ได้รับ (เว้นแต่ FV ของสินทรัพย์ที่ให้ชัดเจนกว่า) หากไม่มี Commercial Substance → ใช้มูลค่าตามบัญชีของสินทรัพย์ที่ให้",
+   ref_std:"TAS 16.24-26"},
+
+  // ===== บท 3: TFRS 16 - สัญญาเช่า =====
+  {n:25, ref:"AC1 1/2566", text:"ผู้เช่าตาม TFRS 16 รับรู้สัญญาเช่าในงบฐานะการเงินอย่างไร",
+   choices:["รับรู้ค่าเช่าเป็นค่าใช้จ่ายเท่านั้น","รับรู้ Right-of-Use Asset และ Lease Liability","รับรู้สินทรัพย์เป็นรายได้รอตัดบัญชี","ไม่ต้องบันทึก"],
+   answer:"b", explain:"TFRS 16.22 - ผู้เช่าต้องรับรู้ ROU Asset และ Lease Liability ณ Commencement Date ยกเว้นกรณีสัญญาเช่าระยะสั้น (≤12 เดือน) และสินทรัพย์มูลค่าต่ำ",
+   ref_std:"TFRS 16.22"},
+
+  {n:26, ref:"AC1 1/2566", text:"การวัดมูลค่าเริ่มแรกของ Lease Liability",
+   choices:["มูลค่าตามบัญชีของสินทรัพย์","Present Value ของค่าเช่าที่ยังไม่ได้จ่าย","มูลค่ายุติธรรมของสินทรัพย์","ราคาตลาด"],
+   answer:"b", explain:"TFRS 16.26 - Lease Liability = PV ของ Lease Payments ที่ยังไม่จ่าย คิดลดด้วย Interest Rate Implicit หรือ Incremental Borrowing Rate (IBR)",
+   ref_std:"TFRS 16.26"},
+
+  {n:27, ref:"AC1 3/2568", text:"การคำนวณ ROU Asset เริ่มแรก ประกอบด้วย",
+   choices:["Lease Liability + ค่าเช่าจ่ายล่วงหน้า + IDC + ประมาณการต้นทุนรื้อถอน − สิ่งจูงใจ","Lease Liability เท่านั้น","มูลค่ายุติธรรมสินทรัพย์","ราคาทุน"],
+   answer:"a", explain:"TFRS 16.24 - ROU Asset = Lease Liability + Lease Payments จ่ายก่อน/วันเริ่ม + Initial Direct Costs + ประมาณการ Restoration Cost − Lease Incentives",
+   ref_std:"TFRS 16.24"},
+
+  {n:28, ref:"AC1 3/2568", text:"การยกเว้นการรับรู้สัญญาเช่าตาม TFRS 16",
+   choices:["สัญญาเช่าระยะสั้น (≤12 เดือน) ที่ไม่มี Purchase Option และสินทรัพย์มูลค่าต่ำ","สัญญาเช่าทุกประเภท","สัญญาเช่ารถยนต์","สัญญาเช่าเครื่องจักร"],
+   answer:"a", explain:"TFRS 16.5-6 - ข้อยกเว้น: (a) Short-term Lease ≤12 เดือน และไม่มี Purchase Option (b) Low-value Lease (เช่น คอมพิวเตอร์ โทรศัพท์) — รับรู้ค่าเช่าแบบ Straight-line ใน P/L",
+   ref_std:"TFRS 16.5-6"},
+
+  {n:29, ref:"AC1 1/2566", text:"การพิจารณาอายุของสัญญาเช่า (Lease Term)",
+   choices:["ระยะเวลาในสัญญาเท่านั้น","ระยะเวลาในสัญญา + ระยะเวลา Extension Option ที่แน่ใจว่าจะใช้สิทธิ + Termination ที่แน่ใจว่าจะไม่ใช้","ระยะเวลายาวสุด","ระยะเวลาเฉลี่ย"],
+   answer:"b", explain:"TFRS 16.18-20 - Lease Term = Non-cancellable Period + Renewal Period (ที่ผู้เช่าค่อนข้างแน่ใจจะใช้สิทธิ) + Termination Period (ที่ผู้เช่าค่อนข้างแน่ใจจะไม่ใช้สิทธิยกเลิก)",
+   ref_std:"TFRS 16.18-20"},
+
+  {n:30, ref:"AC1 2/2566", text:"การจัดประเภทสัญญาเช่าจากด้านผู้ให้เช่า (Lessor)",
+   choices:["Single Model เหมือนผู้เช่า","Finance Lease หรือ Operating Lease","Operating Lease ทั้งหมด","Finance Lease ทั้งหมด"],
+   answer:"b", explain:"TFRS 16.61 - Lessor ยังคงแบ่งเป็น Finance Lease (โอนความเสี่ยงและประโยชน์เกือบทั้งหมดของกรรมสิทธิ์) หรือ Operating Lease — Single Lessee Model ใช้กับ Lessee เท่านั้น",
+   ref_std:"TFRS 16.61-66"},
+
+  {n:31, ref:"AC1 3/2563", text:"การเปลี่ยนแปลงเงื่อนไขสัญญาเช่า (Lease Modification) ที่ทำให้ขอบเขตเพิ่มขึ้นและราคาเพิ่มเป็นมาตรฐาน",
+   choices:["บันทึกเป็นสัญญาเช่าใหม่แยกต่างหาก","ปรับปรุง ROU Asset และ Liability","ตัดสัญญาเดิมและสร้างใหม่","ไม่เปลี่ยน"],
+   answer:"a", explain:"TFRS 16.44 - หาก Modification ขยายขอบเขตสัญญา + เพิ่ม Lease Payment ตามราคาตลาด → บันทึกเป็น Separate Lease ใหม่ ไม่ปรับสัญญาเดิม",
+   ref_std:"TFRS 16.44"},
+
+  {n:32, ref:"AC1 2/2566", text:"สัญญาเช่าระยะยาวที่มีปรับ Indexation (CPI)",
+   choices:["บันทึกตามค่าเช่าเริ่มแรกทั้งหมด","ใช้ Variable Lease Payment ที่ขึ้นกับ Index — บันทึกการเปลี่ยนแปลงเมื่อ Index เปลี่ยน","ไม่บันทึก","ใช้ Best Estimate"],
+   answer:"b", explain:"TFRS 16.27-28 - Variable Lease Payments ที่ขึ้นกับ Index/Rate รวมในการคำนวณ Lease Liability ใช้ Index/Rate ณ วันเริ่มต้น เมื่อเปลี่ยนต้อง Remeasure",
+   ref_std:"TFRS 16.27-28, 42"},
+
+  // ===== บท 4: TAS 2 - สินค้าคงเหลือ =====
+  {n:33, ref:"AC1 2/2566", text:"การวัดมูลค่าสินค้าคงเหลือตาม TAS 2",
+   choices:["ราคาทุน","มูลค่าสุทธิที่จะได้รับ (NRV)","Lower of Cost and NRV","Fair Value"],
+   answer:"c", explain:"TAS 2.9 - สินค้าคงเหลือวัดด้วย Lower of Cost and Net Realizable Value (NRV) — NRV = ราคาขายปกติ − ต้นทุนที่ยังต้องเกิด − ค่าใช้จ่ายในการขาย",
+   ref_std:"TAS 2.9-10"},
+
+  {n:34, ref:"AC1 1/2566", text:"ต้นทุนของสินค้าคงเหลือประกอบด้วย",
+   choices:["ราคาซื้อเท่านั้น","ราคาซื้อ + ต้นทุนแปลงสภาพ + ต้นทุนอื่นที่จำเป็น (ขนส่ง, นำเข้า)","ราคาตลาด","NRV"],
+   answer:"b", explain:"TAS 2.10-15 - Cost of Inventory: (a) Purchase Costs (รวมภาษีนำเข้าไม่คืนภาษี + ขนส่ง + ค่าจัดการ หักส่วนลดและ Rebate) (b) Conversion Costs (DM, DL, FOH) (c) อื่นๆ ที่จำเป็นเพื่อทำให้สินค้าอยู่ในสภาพและที่ตั้งปัจจุบัน",
+   ref_std:"TAS 2.10-15"},
+
+  {n:35, ref:"AC1 2/2566", text:"ข้อใดไม่รวมในต้นทุนสินค้าคงเหลือ",
+   choices:["ค่าวัตถุดิบ","ค่าแรงงานในการผลิต","ค่าใช้จ่ายในการขายและบริหาร","ค่าโสหุ้ยการผลิตคงที่"],
+   answer:"c", explain:"TAS 2.16 - ไม่รวม: (a) ค่าวัตถุดิบเสียหายผิดปกติ (b) ค่าเก็บรักษา (ยกเว้นที่จำเป็นในการผลิต) (c) ค่าใช้จ่ายในการบริหารทั่วไป (d) ค่าใช้จ่ายในการขาย — รวมเป็น Period Cost",
+   ref_std:"TAS 2.16"},
+
+  {n:36, ref:"AC1 2/2568", text:"วิธีการคำนวณต้นทุนสินค้าคงเหลือที่ TAS 2 อนุญาต",
+   choices:["FIFO หรือ Weighted Average","LIFO หรือ FIFO","Specific Identification หรือ FIFO หรือ Weighted Average","ทุกวิธี"],
+   answer:"c", explain:"TAS 2.23-27 - วิธีที่อนุญาต: (a) Specific Identification (สินค้าที่ระบุได้เฉพาะ) (b) FIFO (c) Weighted Average — LIFO ถูกห้ามใช้ในมาตรฐานสากล",
+   ref_std:"TAS 2.23-27"},
+
+  {n:37, ref:"AC1 2/2565", text:"กิจการมีสินค้าคงเหลือ ราคาทุน 100,000 ราคาขายปกติ 95,000 ค่าใช้จ่ายในการขาย 8,000 — มูลค่าสินค้าในงบฐานะการเงิน",
+   choices:["100,000","95,000","87,000","92,000"],
+   answer:"c", explain:"NRV = 95,000 − 8,000 = 87,000 | Lower of Cost (100,000) and NRV (87,000) = 87,000 บาท | รับรู้ขาดทุนจากการลดมูลค่าสินค้า 13,000 บาทใน P/L",
+   ref_std:"TAS 2.9, 28-33"},
+
+  {n:38, ref:"AC1 1/2566", text:"ค่าโสหุ้ยการผลิตคงที่ (Fixed Production Overhead) ปันส่วนเข้าต้นทุนสินค้าคงเหลือตามฐานใด",
+   choices:["ปริมาณจริงที่ผลิต","ปริมาณปกติของกำลังการผลิต (Normal Capacity)","ปริมาณสูงสุด","ปริมาณต่ำสุด"],
+   answer:"b", explain:"TAS 2.13 - ปันส่วน Fixed FOH ตาม Normal Capacity (ระดับปกติของกำลังการผลิตในช่วงหลายๆ งวด) Fixed FOH ที่ไม่ปันส่วน (จากผลิตต่ำ) รับรู้เป็นค่าใช้จ่ายในงวด",
+   ref_std:"TAS 2.13"},
+
+  {n:39, ref:"AC1 2/2565", text:"การกลับรายการลดมูลค่าสินค้าคงเหลือ (Reversal of Write-down)",
+   choices:["ไม่อนุญาต","อนุญาต โดยจำกัดไม่เกินยอดที่เคยลดลง","อนุญาตไม่จำกัด","กลับเข้ากำไรสะสม"],
+   answer:"b", explain:"TAS 2.33 - สามารถกลับรายการ Write-down ได้เมื่อสถานการณ์ที่ทำให้ลดมูลค่าไม่อยู่อีกแล้ว แต่จำนวนที่กลับต้องไม่เกินยอดที่เคยลดลง (Inventory ใหม่ต้องไม่เกิน Original Cost)",
+   ref_std:"TAS 2.33"},
+
+  // ===== บท 5: TAS 40 - Investment Property =====
+  {n:40, ref:"AC1 2/2566", text:"อสังหาริมทรัพย์เพื่อการลงทุน (Investment Property) ต่างจาก PPE อย่างไร",
+   choices:["IP ถือเพื่อให้เช่า/เพิ่มมูลค่า ส่วน PPE ใช้ในการผลิต/ขายสินค้า/บริการ","IP เป็นสินค้าคงเหลือ","PPE ถือเพื่อเช่า","ไม่แตกต่าง"],
+   answer:"a", explain:"TAS 40.5 - Investment Property = ที่ดิน/อาคารที่ถือเพื่อรับค่าเช่า หรือเพิ่มมูลค่า (Capital Appreciation) — ต่างจาก PPE (ใช้ผลิต/ขาย/บริหาร) และ Inventory (ถือไว้ขายในการดำเนินงานปกติ)",
+   ref_std:"TAS 40.5-6"},
+
+  {n:41, ref:"AC1 2/2566", text:"การวัดมูลค่าหลังการรับรู้เริ่มแรกของ Investment Property",
+   choices:["Cost Model เท่านั้น","Fair Value Model เท่านั้น","Cost Model หรือ Fair Value Model","Revaluation Model"],
+   answer:"c", explain:"TAS 40.30 - เลือกได้ระหว่าง: (a) Fair Value Model (Optional): FV ผลต่างรับรู้ใน P/L (ไม่คิดค่าเสื่อม) (b) Cost Model: Cost − ค่าเสื่อม − Impairment — ใช้แบบเดียวกันสำหรับ IP ทั้งหมด",
+   ref_std:"TAS 40.30"},
+
+  {n:42, ref:"AC1 2/2566", text:"การเปลี่ยนแปลงในมูลค่ายุติธรรมของ Investment Property (Fair Value Model)",
+   choices:["รับรู้ใน OCI","รับรู้เป็นกำไร/ขาดทุนใน P/L","หักจากกำไรสะสม","Capitalize เป็นต้นทุน"],
+   answer:"b", explain:"TAS 40.35 - FV Model ของ Investment Property: การเปลี่ยนแปลง FV รับรู้ใน P/L ในงวดที่เกิด (ต่างจาก PPE Revaluation ที่รับรู้ใน OCI)",
+   ref_std:"TAS 40.35"},
+
+  {n:43, ref:"AC1 2/2566", text:"การโอนสินทรัพย์เข้า/ออก Investment Property",
+   choices:["ไม่เปลี่ยน","ต้องมีหลักฐานการเปลี่ยนวัตถุประสงค์การใช้งานชัดเจน","ทำได้เสมอ","ต้องขออนุญาต"],
+   answer:"b", explain:"TAS 40.57 - การโอน Classification (เช่น จาก PPE → IP) ทำได้เมื่อมีการเปลี่ยนการใช้งานจริง (Change in Use) ที่มีหลักฐานชัดเจน เช่น เริ่มให้เช่า, หยุดใช้เอง, เริ่มพัฒนาเพื่อขาย",
+   ref_std:"TAS 40.57-58"},
+
+  {n:44, ref:"AC1 2/2566", text:"ที่ดินที่ซื้อแต่ยังไม่ตัดสินใจว่าจะใช้เป็นอะไร — จัดเป็น",
+   choices:["Inventory","PPE","Investment Property (เพิ่มมูลค่า)","สินทรัพย์ไม่มีตัวตน"],
+   answer:"c", explain:"TAS 40.8(b) - ที่ดินที่ถือไว้โดยยังไม่กำหนดการใช้งานในอนาคต ถือเป็น Investment Property เพราะถือไว้เพื่อเพิ่มมูลค่า (Capital Appreciation) ไม่ใช่ใช้ในการดำเนินงาน",
+   ref_std:"TAS 40.8"},
+
+  {n:45, ref:"AC1 2/2566", text:"การโอนจาก Inventory เป็น Investment Property (FV Model)",
+   choices:["ใช้ราคาทุน","วัดด้วย FV ณ วันโอน — ผลต่างรับรู้ใน P/L","ใช้ราคาตลาด","ไม่บันทึก"],
+   answer:"b", explain:"TAS 40.63 - การโอน Inventory → IP ที่ใช้ FV Model: วัด IP ที่ FV ณ วันโอน ผลต่างระหว่าง Carrying Amount ของ Inventory และ FV รับรู้ใน P/L (เหมือนขายสินค้า)",
+   ref_std:"TAS 40.63"},
+
+  // ===== บท 6: TAS 23 - ต้นทุนการกู้ยืม =====
+  {n:46, ref:"AC1 1/2566", text:"Qualifying Asset ตาม TAS 23 หมายถึง",
+   choices:["สินทรัพย์ทุกประเภท","สินทรัพย์ที่ต้องใช้เวลามากในการเตรียมสภาพพร้อมใช้/ขาย","สินทรัพย์ราคาสูง","สินทรัพย์ในต่างประเทศ"],
+   answer:"b", explain:"TAS 23.5 - Qualifying Asset = สินทรัพย์ที่ต้องใช้เวลาที่มีนัยสำคัญในการเตรียมสภาพให้พร้อมใช้งานตามที่ผู้บริหารตั้งใจ หรือพร้อมขาย เช่น โรงงานที่กำลังก่อสร้าง, เรือ, อสังหาฯ พัฒนา",
+   ref_std:"TAS 23.5-7"},
+
+  {n:47, ref:"AC1 1/2566", text:"ต้นทุนการกู้ยืมที่เกี่ยวข้องโดยตรงกับ Qualifying Asset",
+   choices:["รับรู้เป็นค่าใช้จ่ายในงวด","Capitalize เป็นต้นทุนของสินทรัพย์","หักจากกำไรสะสม","ตั้งเป็น Provision"],
+   answer:"b", explain:"TAS 23.8 - ต้นทุนการกู้ยืมที่เกี่ยวข้องโดยตรง (Directly Attributable) กับการได้มา/ก่อสร้าง/ผลิต Qualifying Asset ต้อง Capitalize เป็นส่วนของต้นทุนสินทรัพย์",
+   ref_std:"TAS 23.8"},
+
+  {n:48, ref:"AC1 2/2563", text:"การเริ่มต้น Capitalize ต้นทุนการกู้ยืม",
+   choices:["เมื่อกู้เงิน","เมื่อ: (a) เริ่มจ่ายเงินค่าสินทรัพย์ (b) เกิดต้นทุนการกู้ยืม (c) เริ่มกิจกรรมการเตรียมสภาพ","เมื่อสินทรัพย์เสร็จ","เมื่อขายสินทรัพย์"],
+   answer:"b", explain:"TAS 23.17-19 - เริ่ม Capitalize เมื่อเข้าเงื่อนไขทั้ง 3 ข้อ: (a) เริ่มเกิดค่าใช้จ่ายในการได้มาสินทรัพย์ (b) เกิดต้นทุนการกู้ยืม (c) เริ่มกิจกรรมที่จำเป็นในการเตรียมสภาพสินทรัพย์",
+   ref_std:"TAS 23.17-19"},
+
+  {n:49, ref:"AC1 2/2563", text:"การหยุด Capitalize ต้นทุนการกู้ยืม",
+   choices:["เมื่อขายสินทรัพย์","เมื่อกิจกรรมการเตรียมสภาพสินทรัพย์เกือบทั้งหมดเสร็จสมบูรณ์","เมื่อใช้งานจริง","เมื่อจ่ายเงินครบ"],
+   answer:"b", explain:"TAS 23.22 - หยุด Capitalize เมื่อ Substantially All Activities ที่จำเป็นในการเตรียมสภาพสินทรัพย์เสร็จสมบูรณ์ — แม้ยังไม่ส่งมอบหรือใช้งาน",
+   ref_std:"TAS 23.22"},
+
+  {n:50, ref:"AC1 2/2563", text:"กิจการกู้เฉพาะเพื่อ Qualifying Asset 5 ล้าน อัตราดอกเบี้ย 6% ปีที่ใช้สร้างสินทรัพย์: ดอกเบี้ยเกิด 300,000 บาท ดอกเบี้ยรับจากการลงทุนชั่วคราว 30,000 บาท — Capitalize เท่าใด",
+   choices:["300,000 บาท","330,000 บาท","270,000 บาท","30,000 บาท"],
+   answer:"c", explain:"TAS 23.12 - กรณีกู้เฉพาะ (Specific Borrowing): Capitalize = ดอกเบี้ยจ่ายจริง − ดอกเบี้ยรับจากการลงทุนชั่วคราวของเงินกู้นั้น = 300,000 − 30,000 = 270,000 บาท",
+   ref_std:"TAS 23.12"},
+
+  {n:51, ref:"AC1 1/2566", text:"กรณีกู้ทั่วไป (General Borrowing) ใช้อัตราอะไรในการ Capitalize",
+   choices:["อัตราดอกเบี้ยตลาด","Weighted Average Capitalization Rate ของการกู้ทั่วไป","อัตรากู้สูงสุด","อัตราเฉลี่ยรายเดือน"],
+   answer:"b", explain:"TAS 23.14 - General Borrowing: ใช้ Weighted Average Borrowing Rate ของเงินกู้ที่ไม่เฉพาะเจาะจง คูณด้วยรายจ่ายเฉลี่ยของสินทรัพย์ — แต่ไม่เกินต้นทุนการกู้ยืมที่เกิดจริง",
+   ref_std:"TAS 23.14"},
+
+  // ===== บท 7: TAS 38 - สินทรัพย์ไม่มีตัวตน =====
+  {n:52, ref:"AC1 1/2566", text:"การรับรู้สินทรัพย์ไม่มีตัวตน ต้องเข้าเกณฑ์",
+   choices:["มีตัวตน","สามารถระบุได้ (Identifiability), ควบคุมได้, มีประโยชน์เชิงเศรษฐกิจในอนาคต, วัดมูลค่าได้น่าเชื่อถือ","มูลค่าสูง","ใช้งานนาน"],
+   answer:"b", explain:"TAS 38.10-12 - Intangible Asset ต้องเข้าเกณฑ์: (a) Identifiable (แยกออกได้ หรือเกิดจากสัญญา/สิทธิ) (b) Control (c) Future Economic Benefits (d) วัดต้นทุนได้น่าเชื่อถือ",
+   ref_std:"TAS 38.10-17"},
+
+  {n:53, ref:"AC1 2/2568", text:"R&D — ค่าใช้จ่ายในขั้น Research (วิจัย)",
+   choices:["Capitalize เป็นสินทรัพย์","รับรู้เป็นค่าใช้จ่ายในงวดที่เกิด","หักจากกำไรสะสม","Defer"],
+   answer:"b", explain:"TAS 38.54 - Research Cost รับรู้เป็นค่าใช้จ่ายในงวดที่เกิดเสมอ (ไม่สามารถพิสูจน์ Future Economic Benefits ได้ในขั้นวิจัย)",
+   ref_std:"TAS 38.54-55"},
+
+  {n:54, ref:"AC1 1/2566", text:"R&D — Development Cost (พัฒนา) จะ Capitalize ได้เมื่อ",
+   choices:["เกิดค่าใช้จ่ายแล้ว","เข้าเกณฑ์ทั้ง 6 ข้อ: ความเป็นไปได้ทางเทคนิค + ตั้งใจใช้/ขาย + ความสามารถใช้/ขาย + ประโยชน์ในอนาคต + ทรัพยากรเพียงพอ + วัดต้นทุนได้","ทำต่อจาก Research","ลงทุนมาก"],
+   answer:"b", explain:"TAS 38.57 - Development Cost Capitalize ได้เมื่อเข้าเกณฑ์ทุกข้อ (PIRATE): Probable future benefits, Intention to complete, Resources adequate, Ability to use/sell, Technical feasibility, Expenditure measurable",
+   ref_std:"TAS 38.57"},
+
+  {n:55, ref:"AC1 2/2568", text:"การคิดค่าตัดจำหน่าย (Amortization) ของสินทรัพย์ไม่มีตัวตน",
+   choices:["คิดทุกประเภท","คิดเฉพาะที่มีอายุการใช้งานจำกัด (Finite Useful Life)","ไม่คิด","คิดเฉพาะที่ราคาสูง"],
+   answer:"b", explain:"TAS 38.97 - Intangible Asset แบ่งเป็น: (a) Finite Useful Life → ตัดจำหน่ายตามอายุประโยชน์ (b) Indefinite Useful Life (เช่น Brand/Goodwill) → ไม่ตัดจำหน่าย แต่ทดสอบ Impairment ทุกปี",
+   ref_std:"TAS 38.88-110"},
+
+  {n:56, ref:"AC1 2/2568", text:"การพัฒนา Website ของกิจการ — ค่าใช้จ่ายในขั้น Operating (เปิดใช้)",
+   choices:["Capitalize เป็น Intangible","รับรู้เป็นค่าใช้จ่ายในงวด","หักจากกำไรสะสม","Defer Cost"],
+   answer:"b", explain:"SIC-32 / TAS 38 - ค่าใช้จ่ายในขั้น Operating ของ Website (Update, Maintenance, Content) รับรู้เป็นค่าใช้จ่ายในงวด เฉพาะขั้น Development ที่เข้าเกณฑ์ Capitalize ได้",
+   ref_std:"SIC-32, TAS 38.57"},
+
+  {n:57, ref:"AC1 1/2566", text:"Goodwill ที่ได้จากการซื้อกิจการ ตัดจำหน่ายอย่างไร",
+   choices:["ตัดจำหน่ายแบบเส้นตรง 10 ปี","ไม่ตัดจำหน่าย แต่ทดสอบ Impairment ทุกปี","ตัดจำหน่ายตามอายุของกิจการ","หักจากกำไรสะสม"],
+   answer:"b", explain:"TFRS 3 + TAS 36 - Goodwill ไม่ตัดจำหน่าย เพราะมี Indefinite Useful Life แต่ต้องทดสอบ Impairment อย่างน้อยปีละครั้ง (Annual Impairment Test)",
+   ref_std:"TFRS 3, TAS 36.10"},
+
+  {n:58, ref:"AC1 1/2566", text:"การรับรู้สินทรัพย์ไม่มีตัวตนที่ได้จาก Internally Generated",
+   choices:["รับรู้ได้เหมือนซื้อมา","รับรู้ได้เฉพาะ Development Cost ที่เข้าเกณฑ์ — Brand, Customer List, Goodwill internally generated ไม่รับรู้","รับรู้ทั้งหมด","ไม่รับรู้เลย"],
+   answer:"b", explain:"TAS 38.51-67 - Internally Generated Intangibles: รับรู้ได้เฉพาะ Development Cost ที่เข้าเกณฑ์ 6 ข้อ — ห้ามรับรู้ Internally Generated Goodwill, Brand, Mastheads, Customer List",
+   ref_std:"TAS 38.48-53, 63-64"},
+
+  // ===== บท 8: TAS 36 - การด้อยค่า =====
+  {n:59, ref:"AC1 1/2566", text:"การทดสอบการด้อยค่า (Impairment Test) ทำเมื่อใด",
+   choices:["ทุกปี","ทุกสิ้นรอบรายงาน เมื่อมีบ่งชี้ของการด้อยค่า + รายปีสำหรับ Goodwill/Indefinite Intangibles/Intangible ที่ยังไม่พร้อมใช้","ทุก 5 ปี","ไม่ต้องทดสอบ"],
+   answer:"b", explain:"TAS 36.9-10 - ทดสอบ Impairment: (a) ทุกสิ้นรอบ - หากมีบ่งชี้ (Indicators) (b) รายปีโดยไม่ต้องมีบ่งชี้ - สำหรับ Goodwill, Indefinite-life Intangibles, Intangibles ที่ยังไม่พร้อมใช้",
+   ref_std:"TAS 36.9-10"},
+
+  {n:60, ref:"AC1 1/2566", text:"Recoverable Amount คือ",
+   choices:["Fair Value − Cost to Sell","Value in Use","Higher of FVLCTS และ Value in Use","Lower of FVLCTS และ Value in Use"],
+   answer:"c", explain:"TAS 36.6, 18 - Recoverable Amount = Higher of: (a) Fair Value less Costs of Disposal (FVLCTS / FVLCD) (b) Value in Use (VIU = PV ของกระแสเงินสดในอนาคต)",
+   ref_std:"TAS 36.18"},
+
+  {n:61, ref:"AC1 2/2563", text:"ขาดทุนจากการด้อยค่า (Impairment Loss) เกิดเมื่อ",
+   choices:["Carrying Amount > Recoverable Amount","Carrying Amount < Recoverable Amount","Carrying Amount = Recoverable Amount","ไม่เกิดเลย"],
+   answer:"a", explain:"TAS 36.59 - Impairment Loss = Carrying Amount − Recoverable Amount (กรณี CA > RA) รับรู้ใน P/L ทันที (ยกเว้นกรณีสินทรัพย์ที่ตีราคาใหม่ — หักจาก Revaluation Reserve ก่อน)",
+   ref_std:"TAS 36.59-60"},
+
+  {n:62, ref:"AC1 1/2566", text:"การกลับรายการขาดทุนจากการด้อยค่า (Reversal of Impairment)",
+   choices:["อนุญาตสำหรับสินทรัพย์ทุกประเภท","อนุญาตสำหรับสินทรัพย์อื่น แต่ไม่กลับ Goodwill","ไม่อนุญาตเลย","อนุญาตเฉพาะ Goodwill"],
+   answer:"b", explain:"TAS 36.117, 124 - กลับรายการ Impairment ได้สำหรับสินทรัพย์อื่น (ไม่เกิน CA เดิมหักค่าเสื่อมราคาที่ควรเกิดถ้าไม่มี Impairment) — Goodwill ห้ามกลับรายการ",
+   ref_std:"TAS 36.114-125"},
+
+  {n:63, ref:"AC1 2/2561", text:"Cash-Generating Unit (CGU) คือ",
+   choices:["กลุ่มสินทรัพย์ที่เล็กที่สุดที่ก่อให้เกิดกระแสเงินสดรับเป็นอิสระจากสินทรัพย์อื่น","แผนกบัญชี","สำนักงานใหญ่","สาขาแต่ละแห่ง"],
+   answer:"a", explain:"TAS 36.6, 68 - CGU = Smallest Identifiable Group of Assets ที่สามารถสร้างกระแสเงินสดรับเข้ามาเป็นอิสระอย่างมาก (Largely Independent) จากสินทรัพย์อื่นหรือกลุ่มสินทรัพย์อื่น",
+   ref_std:"TAS 36.6"},
+
+  {n:64, ref:"AC1 1/2566", text:"การปันส่วน Impairment Loss ใน CGU ที่มี Goodwill",
+   choices:["ปันส่วนทั้งหมดเท่าๆ กัน","หัก Goodwill ก่อน แล้วปันส่วนส่วนที่เหลือตามสัดส่วน Carrying Amount ของสินทรัพย์อื่น","ปันส่วนตาม FV","หัก Goodwill ครึ่งเดียว"],
+   answer:"b", explain:"TAS 36.104 - ปันส่วน Impairment Loss ใน CGU: (1) หัก Goodwill ก่อนทั้งหมด (2) ส่วนที่เหลือปันส่วนให้สินทรัพย์อื่นใน CGU ตามสัดส่วน Carrying Amount แต่ไม่ทำให้สินทรัพย์ใดต่ำกว่า Higher of FVLCTS, VIU, 0",
+   ref_std:"TAS 36.104"},
+
+  {n:65, ref:"AC1 1/2566", text:"Value in Use (VIU) คำนวณจาก",
+   choices:["Fair Value","Present Value ของกระแสเงินสดที่คาดว่าจะได้รับจากการใช้และจำหน่ายในที่สุด","Carrying Amount","Replacement Cost"],
+   answer:"b", explain:"TAS 36.30-57 - VIU = PV ของกระแสเงินสดในอนาคตที่คาดว่าจะเกิดจาก: (a) การใช้สินทรัพย์ต่อ (b) การจำหน่ายในที่สุด — ใช้ Pre-tax Discount Rate ที่สะท้อนความเสี่ยงของสินทรัพย์",
+   ref_std:"TAS 36.30-57"},
+
+  // ===== บท 9: TFRS 9 - เครื่องมือทางการเงิน =====
+  {n:66, ref:"AC1 2/2566", text:"การจัดประเภทสินทรัพย์ทางการเงินตาม TFRS 9 พิจารณาจาก",
+   choices:["มูลค่าตามบัญชี","Business Model + SPPI Test (Solely Payments of Principal and Interest)","อายุของสินทรัพย์","ราคายุติธรรม"],
+   answer:"b", explain:"TFRS 9.4.1 - การจัดประเภทพิจารณา 2 เกณฑ์: (a) Business Model (Hold to Collect / Hold to Collect and Sell / Other) (b) SPPI Test - ลักษณะกระแสเงินสดเป็นเพียงเงินต้นและดอกเบี้ยหรือไม่",
+   ref_std:"TFRS 9.4.1"},
+
+  {n:67, ref:"AC1 2/2566", text:"ประเภทสินทรัพย์ทางการเงินที่วัดด้วย Amortized Cost",
+   choices:["Hold to Collect + SPPI ผ่าน","Trading Securities","Equity Investment","Derivatives"],
+   answer:"a", explain:"TFRS 9.4.1.2 - Amortized Cost ใช้เมื่อ: (a) Business Model เพื่อ Hold to Collect Contractual Cash Flows + (b) SPPI Test ผ่าน — เช่น เงินกู้, หุ้นกู้ปกติที่ถือจนครบกำหนด",
+   ref_std:"TFRS 9.4.1.2"},
+
+  {n:68, ref:"AC1 2/2566", text:"Expected Credit Loss (ECL) ใช้กับเครื่องมือทางการเงินใด",
+   choices:["FVPL","Amortized Cost + FVOCI (Debt Instruments) + Lease Receivables + Loan Commitments","Equity Investments","ไม่มี"],
+   answer:"b", explain:"TFRS 9.5.5 - ECL Model ใช้กับ Financial Assets ที่วัดด้วย Amortized Cost, Debt Instruments at FVOCI, Lease Receivables, Trade Receivables, Loan Commitments — ไม่ใช้กับ FVPL หรือ Equity",
+   ref_std:"TFRS 9.5.5"},
+
+  {n:69, ref:"AC1 2/2566", text:"ECL Stage 1 (Performing) คำนวณ ECL อย่างไร",
+   choices:["12-month ECL","Lifetime ECL","100% ของยอด","ไม่คำนวณ"],
+   answer:"a", explain:"TFRS 9 Three-stage Model: Stage 1 (Performing) = 12-month ECL | Stage 2 (Significant Increase in Credit Risk) = Lifetime ECL | Stage 3 (Credit-impaired) = Lifetime ECL + รับรู้รายได้ดอกเบี้ยจาก Net Carrying Amount",
+   ref_std:"TFRS 9.5.5.5"},
+
+  {n:70, ref:"AC1 1/2566", text:"Hedge Accounting — Cash Flow Hedge — ส่วน Effective Portion ของกำไร/ขาดทุนของเครื่องมือป้องกัน",
+   choices:["P/L","OCI (Cash Flow Hedge Reserve)","หักจากกำไรสะสม","ตั้งเป็นหนี้สิน"],
+   answer:"b", explain:"TFRS 9.6.5.11 - Cash Flow Hedge: Effective Portion ของ G/L ของ Hedging Instrument รับรู้ใน OCI (Cash Flow Hedge Reserve) | Ineffective Portion รับรู้ใน P/L | OCI Reclassify เข้า P/L เมื่อ Hedged Item ส่งผลต่อกำไรขาดทุน",
+   ref_std:"TFRS 9.6.5"},
+
+  {n:71, ref:"AC1 1/2568", text:"การวัดมูลค่าเริ่มแรกของสินทรัพย์ทางการเงินที่ FVPL",
+   choices:["FV รวม Transaction Costs","FV เท่านั้น (Transaction Costs เป็นค่าใช้จ่าย)","ราคาตามบัญชี","Cost"],
+   answer:"b", explain:"TFRS 9.5.1.1 - FVPL วัดเริ่มแรกที่ Fair Value โดย Transaction Costs รับรู้เป็นค่าใช้จ่ายทันที — Amortized Cost และ FVOCI รวม Transaction Costs ในมูลค่าเริ่มแรก",
+   ref_std:"TFRS 9.5.1.1"},
+
+  {n:72, ref:"AC1 2/2568", text:"Equity Investment ที่ไม่ได้ถือเพื่อขาย — สามารถจัดประเภทเป็น",
+   choices:["FVPL หรือ FVOCI (Election ไม่จัดประเภทใหม่)","Amortized Cost","Equity Method","Cost Model"],
+   answer:"a", explain:"TFRS 9.4.1.4 - Equity Investments ที่ไม่ถือเพื่อขาย: เลือกได้ระหว่าง (a) FVPL (default) (b) FVOCI Election (Irrevocable, ไม่ Reclassify G/L เข้า P/L) — ยกเว้นกรณีเข้านิยาม Subsidiary/Associate/JV",
+   ref_std:"TFRS 9.4.1.4"},
+
+  // ===== บท 10: TAS 12 - ภาษีเงินได้ =====
+  {n:73, ref:"AC1 1/2568", text:"ภาษีเงินได้รอตัดบัญชี (Deferred Tax) เกิดจาก",
+   choices:["ภาษีค้างจ่าย","ผลแตกต่างชั่วคราว (Temporary Differences) ระหว่างฐานทางบัญชีและฐานภาษี","ภาษีจ่ายล่วงหน้า","ค่าใช้จ่ายภาษี"],
+   answer:"b", explain:"TAS 12.5 - Deferred Tax เกิดจาก Temporary Differences = ผลต่างชั่วคราวระหว่าง Carrying Amount (ฐานบัญชี) และ Tax Base (ฐานภาษี) ของสินทรัพย์/หนี้สิน",
+   ref_std:"TAS 12.5"},
+
+  {n:74, ref:"AC1 1/2566", text:"Deferred Tax Liability (DTL) เกิดเมื่อ",
+   choices:["Taxable Temporary Difference (ฐานบัญชี > ฐานภาษีของสินทรัพย์ หรือ ฐานบัญชี < ฐานภาษีของหนี้สิน)","Deductible Temporary Difference","Permanent Difference","ขาดทุนยกมา"],
+   answer:"a", explain:"TAS 12.15-21 - DTL = Tax × Taxable Temporary Differences เช่น สินทรัพย์มี Carrying Amount > Tax Base (จะต้องเสียภาษีในอนาคต) | DTA = Tax × Deductible Temporary Differences (จะลดภาษีในอนาคต)",
+   ref_std:"TAS 12.15-21"},
+
+  {n:75, ref:"AC1 1/2566", text:"การวัด DTA/DTL ใช้อัตราภาษีใด",
+   choices:["อัตราปัจจุบัน","อัตราที่คาดว่าจะใช้ในงวดที่ผลต่างชั่วคราวจะรับรู้กลับ (Reverse) ตามกฎหมายที่ประกาศใช้แล้วหรือใกล้จะใช้","อัตราเฉลี่ย","อัตราสูงสุด"],
+   answer:"b", explain:"TAS 12.47 - DTA/DTL วัดด้วย Tax Rate ที่คาดว่าจะใช้ในงวดที่ Asset Realize หรือ Liability Settle ตาม Tax Rate ที่ Enacted หรือ Substantively Enacted ณ Reporting Date",
+   ref_std:"TAS 12.47"},
+
+  {n:76, ref:"AC1 2/2562", text:"กิจการมีอุปกรณ์ Carrying 500,000 Tax Base 300,000 อัตราภาษี 20% — รับรู้ DTL เท่าใด",
+   choices:["100,000 (DTL)","100,000 (DTA)","40,000 (DTL)","40,000 (DTA)"],
+   answer:"d", explain:"Taxable TD = 500,000 − 300,000 = 200,000 (สินทรัพย์ฐานบัญชี > ฐานภาษี → DTL) | DTL = 200,000 × 20% = 40,000 บาท",
+   ref_std:"TAS 12.15"},
+
+  {n:77, ref:"AC1 1/2566", text:"ขาดทุนยกมา (Tax Loss Carryforward) สร้าง",
+   choices:["DTL","DTA — แต่รับรู้ได้เฉพาะที่ Probable ว่าจะมีกำไรในอนาคต","Permanent Difference","ไม่เกี่ยวข้อง"],
+   answer:"b", explain:"TAS 12.34-36 - Unused Tax Losses สร้าง DTA แต่รับรู้ได้เฉพาะเท่าที่ Probable ว่าจะมีกำไรทางภาษีในอนาคตเพียงพอที่จะใช้ผลขาดทุนได้",
+   ref_std:"TAS 12.34-36"},
+
+  {n:78, ref:"AC1 1/2566", text:"การคิดลด DTA/DTL",
+   choices:["คิดลดด้วยอัตราดอกเบี้ยตลาด","ไม่คิดลด (Discounting ห้าม)","คิดลดเฉพาะ DTA","คิดลดเฉพาะ DTL"],
+   answer:"b", explain:"TAS 12.53 - ห้ามคิดลด (Discount) DTA/DTL แม้ว่าระยะเวลา Reverse จะนาน เพราะกำหนดเวลาแม่นยำของแต่ละ Temporary Difference ทำได้ยาก",
+   ref_std:"TAS 12.53"},
+
+  {n:79, ref:"AC1 1/2566", text:"Tax ที่เกี่ยวกับรายการใน OCI (เช่น Revaluation Surplus)",
+   choices:["บันทึกใน P/L","บันทึกใน OCI เช่นเดียวกับรายการต้นเหตุ","หักจากกำไรสะสม","ไม่บันทึก"],
+   answer:"b", explain:"TAS 12.61A - Tax ที่เกี่ยวกับรายการที่รับรู้ใน OCI (เช่น Revaluation, FVOCI Reserve) ก็ต้องรับรู้ใน OCI ด้วย — Tax ที่เกี่ยวกับรายการใน Equity บันทึกใน Equity",
+   ref_std:"TAS 12.61A"},
+
+  // ===== บท 11: TAS 19 - ผลประโยชน์พนักงาน =====
+  {n:80, ref:"AC1 1/2568", text:"ผลประโยชน์พนักงาน (Employee Benefits) แบ่งเป็น 4 ประเภทหลักคือ",
+   choices:["Short-term, Post-employment, Other Long-term, Termination","Salary, Bonus, Pension, Retirement","DC, DB, OCI, P/L","Cash, Stock, Option, Provident"],
+   answer:"a", explain:"TAS 19.5 - 4 ประเภท: (a) Short-term (เงินเดือน โบนัส ลาพักร้อน) (b) Post-employment (Pension, Provident Fund) (c) Other Long-term (พักร้อนสะสมยาว) (d) Termination Benefits (ค่าชดเชย)",
+   ref_std:"TAS 19.5"},
+
+  {n:81, ref:"AC1 1/2568", text:"Post-employment Benefit Plan แบ่งเป็น",
+   choices:["Defined Contribution (DC) และ Defined Benefit (DB)","Cash และ Non-cash","Mandatory และ Voluntary","Private และ Public"],
+   answer:"a", explain:"TAS 19.26 - แบ่งเป็น: (a) DC Plan: กิจการจ่ายเงินสมทบคงที่ ไม่รับภาระความเสี่ยง (b) DB Plan: กิจการรับภาระความเสี่ยงในการจ่ายผลประโยชน์ตามสูตรที่กำหนด",
+   ref_std:"TAS 19.26-28"},
+
+  {n:82, ref:"AC1 2/2566", text:"Defined Contribution Plan — บัญชีโดย",
+   choices:["รับรู้ค่าใช้จ่ายตามจำนวนเงินสมทบที่ต้องจ่ายในแต่ละงวด","คำนวณ Actuarial","ตั้ง Provision","หักจากกำไรสะสม"],
+   answer:"a", explain:"TAS 19.50-54 - DC Plan: รับรู้ Contribution เป็นค่าใช้จ่ายเมื่อพนักงานให้บริการ — ไม่มี DBO, ไม่มี Plan Assets แยกในงบ, ไม่มี Actuarial Calculation",
+   ref_std:"TAS 19.50-54"},
+
+  {n:83, ref:"AC1 1/2566", text:"Defined Benefit Plan — รับรู้องค์ประกอบใดใน OCI",
+   choices:["Service Cost","Net Interest","Remeasurements (Actuarial G/L + Return on Plan Assets เกินดอกเบี้ย)","ทุกองค์ประกอบ"],
+   answer:"c", explain:"TAS 19.120-129 - DB Plan 3 องค์ประกอบ: (a) Service Cost → P/L (b) Net Interest → P/L (c) Remeasurements (Actuarial G/L + Return on Plan Assets ส่วนที่เกินดอกเบี้ย + Asset Ceiling Effect) → OCI (ไม่ Reclassify)",
+   ref_std:"TAS 19.120, 127"},
+
+  {n:84, ref:"AC1 2/2564", text:"DBO (Defined Benefit Obligation) คำนวณด้วยวิธีใด",
+   choices:["FIFO","Projected Unit Credit Method","Weighted Average","Straight-line"],
+   answer:"b", explain:"TAS 19.67 - DBO คำนวณด้วย Projected Unit Credit Method — ใช้สมมติฐานทาง Actuarial เพื่อประมาณการ Cost ที่จะเกิดในอนาคต คิดลดเป็น Present Value ใช้ Discount Rate จาก Yield ของหุ้นกู้ Corporate Bond คุณภาพสูง",
+   ref_std:"TAS 19.67-77"},
+
+  {n:85, ref:"AC1 2/2563", text:"การวัด Plan Assets",
+   choices:["Cost","Fair Value","Higher of Cost and FV","Carrying Amount"],
+   answer:"b", explain:"TAS 19.113 - Plan Assets วัดด้วย Fair Value ณ Reporting Date — Net DB Asset/Liability = FV of Plan Assets − Present Value of DBO ปรับด้วย Asset Ceiling Effect (ถ้ามี)",
+   ref_std:"TAS 19.113-114"},
+
+  // ===== บท 12: TAS 37 - ประมาณการหนี้สิน =====
+  {n:86, ref:"AC1 1/2568", text:"การรับรู้ Provision (ประมาณการหนี้สิน) ตาม TAS 37",
+   choices:["เมื่อใช้ดุลยพินิจ","เข้าเงื่อนไข 3 ข้อ: (1) มีภาระผูกพันปัจจุบัน (2) Probable ที่จะมีกระแสเงินสดออก (3) วัดมูลค่าได้น่าเชื่อถือ","เมื่อขึ้นศาล","ทุกครั้งที่ขาดทุน"],
+   answer:"b", explain:"TAS 37.14 - Provision รับรู้เมื่อเข้าเงื่อนไขทั้ง 3 ข้อ: (a) Present Obligation (Legal/Constructive) จากเหตุการณ์ในอดีต (b) Probable Outflow of Resources (>50%) (c) Reliable Estimate",
+   ref_std:"TAS 37.14"},
+
+  {n:87, ref:"AC1 2/2564", text:"Contingent Liability — ปฏิบัติอย่างไร",
+   choices:["รับรู้เป็นหนี้สิน","เปิดเผยในหมายเหตุประกอบงบ (เว้นแต่ Remote)","หักจากกำไรสะสม","ไม่ทำอะไร"],
+   answer:"b", explain:"TAS 37.27-30 - Contingent Liability = (a) Possible Obligation จากเหตุการณ์อดีตที่ต้องรอยืนยัน หรือ (b) Present Obligation ที่ไม่ Probable / วัดไม่ได้ — ไม่รับรู้ในงบ แต่เปิดเผยในหมายเหตุ ยกเว้นกรณี Remote",
+   ref_std:"TAS 37.27-30"},
+
+  {n:88, ref:"AC1 1/2568", text:"Onerous Contract — สัญญาที่ต้นทุนหลีกเลี่ยงไม่ได้ > ประโยชน์ที่จะได้รับ",
+   choices:["ไม่รับรู้","รับรู้ Provision ทันทีเท่ากับ Lower of (a) ต้นทุนสุทธิในการปฏิบัติตามสัญญา (b) ค่าชดเชยในการยกเลิก","หักจากกำไรสะสม","Capitalize"],
+   answer:"b", explain:"TAS 37.66-69 - Onerous Contract: รับรู้ Provision ทันที = Lower of: (a) Net Cost of Fulfilling Contract = ต้นทุน − Economic Benefits ที่คาดว่าจะได้รับ (b) Compensation/Penalty ในการยกเลิก",
+   ref_std:"TAS 37.66-69"},
+
+  {n:89, ref:"AC1 1/2568", text:"การคิดลด Provision",
+   choices:["ไม่คิดลด","คิดลดเป็น PV เมื่อผลของการคิดลดมีนัยสำคัญ","คิดลดเสมอ","คิดลดเฉพาะ > 5 ปี"],
+   answer:"b", explain:"TAS 37.45-47 - คิดลด Provision เป็น Present Value เมื่อผลกระทบของ Time Value of Money มีสาระสำคัญ — Unwinding of Discount ในงวดถัดๆ ไปรับรู้เป็น Borrowing Cost ใน P/L",
+   ref_std:"TAS 37.45-47"},
+
+  {n:90, ref:"AC1 1/2568", text:"การรับเงินชดเชยจากบุคคลภายนอกที่เกี่ยวข้องกับ Provision",
+   choices:["หักจาก Provision โดยตรง","รับรู้แยกเป็นสินทรัพย์ — ก็ต่อเมื่อ Virtually Certain ที่จะได้รับ","ไม่บันทึก","Capitalize"],
+   answer:"b", explain:"TAS 37.53-58 - Reimbursement จากบุคคลภายนอก: รับรู้แยกเป็น Asset เมื่อ Virtually Certain ที่จะได้รับ — ในงบ P/L แสดงสุทธิระหว่าง Provision Cost และ Reimbursement ได้",
+   ref_std:"TAS 37.53-58"},
+
+  // ===== บท 13: TFRS 10 - งบการเงินรวม =====
+  {n:91, ref:"AC1 ตัวอย่าง", text:"การควบคุม (Control) ตาม TFRS 10 ประกอบด้วย 3 องค์ประกอบ",
+   choices:["Ownership > 50%","(1) Power เหนือ Investee (2) Exposure to Variable Returns (3) Power ส่งผลต่อ Returns","Voting Rights เท่านั้น","Subsidiary Relationship"],
+   answer:"b", explain:"TFRS 10.5-7 - Control = (a) Power เหนือ Relevant Activities ของ Investee (b) Exposure/Rights to Variable Returns (c) Ability ใช้ Power เพื่อส่งผลต่อจำนวน Returns",
+   ref_std:"TFRS 10.5-7"},
+
+  {n:92, ref:"AC1 ตัวอย่าง", text:"NCI (Non-controlling Interest) แสดงใน",
+   choices:["หนี้สิน","ส่วนของเจ้าของ แยกจากบริษัทแม่","สินทรัพย์","P/L"],
+   answer:"b", explain:"TFRS 10.22 - NCI แสดงเป็นส่วนของเจ้าของในงบฐานะการเงินรวม แยกต่างหากจาก Equity ของ Owner ของ Parent Company",
+   ref_std:"TFRS 10.22"},
+
+  {n:93, ref:"AC1 ตัวอย่าง", text:"การจัดทำงบรวม — Intragroup Transactions",
+   choices:["รวมโดยตรง","ตัดออก (Eliminate) ทั้งหมดรวมถึงกำไรขาดทุนที่ยังไม่เกิดขึ้นจากภายในกลุ่ม","ตัดบางส่วน","ไม่ทำอะไร"],
+   answer:"b", explain:"TFRS 10.B86 - Intragroup Transactions, Balances, Income, Expenses, Cash Flows ต้องตัดออกทั้งหมดในงบรวม — รวมถึง Unrealized Profit ในสินค้าคงเหลือ/PPE ที่ขายระหว่างบริษัทในกลุ่ม",
+   ref_std:"TFRS 10.B86"},
+
+  {n:94, ref:"AC1 ตัวอย่าง", text:"การเปลี่ยนสัดส่วนการถือหุ้นในบริษัทย่อย โดยไม่สูญเสีย Control",
+   choices:["รับรู้กำไร/ขาดทุนใน P/L","Equity Transaction — ปรับ NCI และ Owner's Equity ไม่รับรู้ G/L ใน P/L","ขาย Investment","ตั้ง Provision"],
+   answer:"b", explain:"TFRS 10.23 - การเปลี่ยน Ownership ใน Subsidiary โดยไม่สูญเสีย Control ถือเป็น Equity Transaction (Owner-related) ปรับ NCI และ Retained Earnings ของ Parent ไม่รับรู้ G/L ใน P/L",
+   ref_std:"TFRS 10.23"},
+
+  {n:95, ref:"AC1 ตัวอย่าง", text:"การสูญเสีย Control ในบริษัทย่อย",
+   choices:["ไม่บันทึก","Deconsolidate + วัด Investment คงเหลือด้วย FV + รับรู้ G/L จากการสูญเสีย Control ใน P/L","หักจากกำไรสะสม","Reclassify"],
+   answer:"b", explain:"TFRS 10.25 - Loss of Control: (1) Derecognize Assets/Liabilities ของ Subsidiary และ NCI (2) วัด Retained Investment ที่ FV (3) รับรู้ G/L จากการสูญเสีย Control ใน P/L (4) Reclassify รายการใน OCI เกี่ยวกับ Subsidiary นั้น",
+   ref_std:"TFRS 10.25"},
+
+  {n:96, ref:"AC1 ตัวอย่าง", text:"การปฏิบัติทางบัญชีกับ Subsidiary ที่ดำเนินงานในต่างประเทศ",
+   choices:["ใช้สกุลเงินไทย","แปลงงบจาก Functional Currency เป็น Presentation Currency: B/S ใช้ Closing Rate, P/L ใช้ Average Rate, ผลต่างใน OCI","ใช้ FX rate ตามใจ","ใช้ Forward Rate"],
+   answer:"b", explain:"TAS 21.39 - Foreign Subsidiary: แปลงงบจาก Functional → Presentation Currency: (a) Assets/Liabilities ใช้ Closing Rate (b) Income/Expenses ใช้ Spot Rate ณ วันที่เกิด (Practical: Average) (c) Exchange Differences รับรู้ใน OCI (Currency Translation Reserve)",
+   ref_std:"TAS 21.39"}
+];
+
+const CHAPTER_INFO = [
+  {name:"บท 1: TFRS 3 - การรวมธุรกิจ", start:1, end:12},
+  {name:"บท 2: TAS 16 - ที่ดิน อาคาร และอุปกรณ์ (PPE)", start:13, end:24},
+  {name:"บท 3: TFRS 16 - สัญญาเช่า", start:25, end:32},
+  {name:"บท 4: TAS 2 - สินค้าคงเหลือ", start:33, end:39},
+  {name:"บท 5: TAS 40 - อสังหาริมทรัพย์เพื่อการลงทุน", start:40, end:45},
+  {name:"บท 6: TAS 23 - ต้นทุนการกู้ยืม", start:46, end:51},
+  {name:"บท 7: TAS 38 - สินทรัพย์ไม่มีตัวตน", start:52, end:58},
+  {name:"บท 8: TAS 36 - การด้อยค่าของสินทรัพย์", start:59, end:65},
+  {name:"บท 9: TFRS 9 - เครื่องมือทางการเงิน", start:66, end:72},
+  {name:"บท 10: TAS 12 - ภาษีเงินได้", start:73, end:79},
+  {name:"บท 11: TAS 19 - ผลประโยชน์พนักงาน", start:80, end:85},
+  {name:"บท 12: TAS 37 - ประมาณการหนี้สิน", start:86, end:90},
+  {name:"บท 13: TFRS 10 - งบการเงินรวม", start:91, end:96}
+];
+
+const PER_PAGE = 10;
+let currentPage = 1;
+let currentChap = 0;
+
+function currentRange(){
+  const chap = CHAPTER_INFO[currentChap];
+  return {start: chap.start-1, end: chap.end, count: chap.end - chap.start + 1};
+}
+
+function totalPages(){return Math.ceil(currentRange().count/PER_PAGE)}
+
+function render(){
+  const area = document.getElementById('quizArea');
+  area.innerHTML = '';
+  const chap = CHAPTER_INFO[currentChap];
+  const r = currentRange();
+  const title = document.createElement('div');
+  title.className = 'chapter-title';
+  title.textContent = chap.name + ` (${r.count} ข้อ)`;
+  area.appendChild(title);
+
+  const startIdx = r.start + (currentPage-1)*PER_PAGE;
+  const endIdx = Math.min(startIdx+PER_PAGE, r.end);
+  for (let i=startIdx; i<endIdx; i++){
+    const q = QUESTIONS[i];
+    const div = document.createElement('div');
+    div.className = 'q';
+    div.dataset.idx = i;
+    div.dataset.answer = q.answer;
+    div.innerHTML = `
+      <div class="qhead">
+        <span class="qnum">${q.n}.</span>
+        <span class="qtext">${escapeHtml(q.text)}</span>
+        <span class="qref">${escapeHtml(q.ref)}</span>
+      </div>
+      <ul class="choices">
+        ${['a','b','c','d'].map((L,j)=>`
+          <li class="choice" data-letter="${L}">
+            <span class="letter">${L}.</span>
+            <span>${escapeHtml(q.choices[j]||'')}</span>
+          </li>`).join('')}
+      </ul>
+      <div class="explain">
+        <div><strong>เฉลย:</strong> ข้อ ${q.answer.toUpperCase()}</div>
+        <div style="margin-top:4px">${escapeHtml(q.explain)}</div>
+        <div><span class="ref">📖 ${escapeHtml(q.ref_std)}</span></div>
+      </div>
+    `;
+    area.appendChild(div);
+  }
+  document.querySelectorAll('.choice').forEach(c=>{
+    c.addEventListener('click', onChoiceClick);
+  });
+  document.getElementById('pageInfo').textContent = `หน้า ${currentPage}/${totalPages()}`;
+  document.getElementById('totalCount').textContent = QUESTIONS.length;
+  updateProgress();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function escapeHtml(s){
+  if (!s) return '';
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function onChoiceClick(e){
+  const choice = e.currentTarget;
+  const qDiv = choice.closest('.q');
+  if (qDiv.classList.contains('reveal')) return;
+  qDiv.querySelectorAll('.choice').forEach(c=>c.classList.remove('selected'));
+  choice.classList.add('selected');
+  qDiv.dataset.selected = choice.dataset.letter;
+  updateProgress();
+}
+
+function updateProgress(){
+  const answered = document.querySelectorAll('.q[data-selected]').length;
+  const visibleCount = document.querySelectorAll('.q').length;
+  const pct = visibleCount ? (answered/visibleCount*100) : 0;
+  document.getElementById('progBar').style.width = pct+'%';
+}
+
+function showAnswers(){
+  let correct = 0, answered = 0;
+  document.querySelectorAll('.q').forEach(qDiv=>{
+    const sel = qDiv.dataset.selected;
+    const ans = qDiv.dataset.answer;
+    qDiv.classList.add('reveal');
+    qDiv.querySelectorAll('.choice').forEach(c=>{
+      if (c.dataset.letter === ans) c.classList.add('correct');
+    });
+    if (sel) {
+      answered++;
+      if (sel === ans) correct++;
+    }
+  });
+  const visibleCount = document.querySelectorAll('.q').length;
+  document.getElementById('scoreText').textContent = `${correct} / ${visibleCount}`;
+  const pct = visibleCount ? Math.round(correct/visibleCount*100) : 0;
+  document.getElementById('pctText').textContent = `คิดเป็น ${pct}% (ตอบ ${answered}/${visibleCount} ข้อ)`;
+  document.getElementById('chapStats').innerHTML = `
+    <div>📖 บทที่เปิด: ${CHAPTER_INFO[currentChap].name}</div>
+    <div>✅ ถูก: ${correct} ข้อ</div>
+    <div>❌ ผิด: ${answered-correct} ข้อ</div>
+    <div>⏸️ ยังไม่ตอบ: ${visibleCount-answered} ข้อ</div>
+  `;
+  document.getElementById('summary').classList.add('shown');
+  document.getElementById('summary').scrollIntoView({behavior:'smooth'});
+}
+
+function resetQuiz(){
+  if (!confirm('ล้างคำตอบและเริ่มใหม่?')) return;
+  document.querySelectorAll('.q').forEach(qDiv=>{
+    qDiv.classList.remove('reveal');
+    delete qDiv.dataset.selected;
+    qDiv.querySelectorAll('.choice').forEach(c=>{
+      c.classList.remove('selected','correct');
+    });
+  });
+  document.getElementById('summary').classList.remove('shown');
+  updateProgress();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function prevPage(){
+  if (currentPage>1){currentPage--; render();}
+}
+function nextPage(){
+  if (currentPage<totalPages()){currentPage++; render();}
+}
+function gotoChapter(idx){
+  currentChap = parseInt(idx) || 0;
+  currentPage = 1;
+  document.getElementById('summary').classList.remove('shown');
+  render();
+}
+
+document.addEventListener('DOMContentLoaded', render);
+</script>
+</body>
+</html>

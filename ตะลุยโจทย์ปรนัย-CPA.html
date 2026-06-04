@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ตะลุยโจทย์ปรนัย CPA — อ.สมศักดิ์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f1729;--bg2:#16213e;--card:#1c2a4a;--card2:#22335a;
+    --ink:#e8edf7;--ink-soft:#9aa8c4;--line:#2d3f63;
+    --blue:#3b82f6;--blue-deep:#1d4ed8;--green:#22c55e;--green-soft:#16361f;
+    --red:#ef4444;--red-soft:#3a1a1d;--gold:#fbbf24;--purple:#a78bfa;--radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'IBM Plex Sans Thai',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px;padding-bottom:90px;
+    background-image:radial-gradient(circle at 15% 5%, rgba(59,130,246,.10), transparent 45%),radial-gradient(circle at 85% 95%, rgba(34,197,94,.07), transparent 45%);}
+
+  header{background:linear-gradient(135deg,#1d4ed8 0%,#1e3a8a 55%,#0f1729 130%);padding:30px 22px 22px;position:relative;overflow:hidden;border-bottom:3px solid var(--blue);}
+  header::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle, rgba(255,255,255,.06) 1px, transparent 1px);background-size:18px 18px;opacity:.5;}
+  .brand{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#bfdbfe;font-weight:600;position:relative;}
+  header h1{font-size:25px;font-weight:700;margin:6px 0 4px;position:relative;color:#fff;}
+  header p{font-size:13px;color:#c7d6f5;position:relative;}
+
+  /* ===== setup panel ===== */
+  .setup{padding:18px 16px 4px;}
+  .setup-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;box-shadow:0 4px 20px rgba(0,0,0,.3);margin-bottom:14px;}
+  .setup-label{font-size:12px;font-weight:600;color:var(--ink-soft);font-family:'JetBrains Mono',monospace;letter-spacing:.06em;margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+  .opt-row{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;}
+  .opt-row.three{grid-template-columns:repeat(3,1fr);}
+  .sel-btn{background:var(--card2);border:1.5px solid var(--line);color:var(--ink);font-family:'IBM Plex Sans Thai';font-size:14px;font-weight:500;padding:13px 10px;border-radius:11px;cursor:pointer;transition:all .15s;text-align:center;}
+  .sel-btn:active{transform:scale(.97);}
+  .sel-btn.active{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600;box-shadow:0 3px 12px rgba(59,130,246,.4);}
+  .sel-btn .sb-sub{display:block;font-size:11px;font-weight:400;opacity:.75;margin-top:2px;font-family:'JetBrains Mono',monospace;}
+  .sel-btn.ac2.active{background:var(--green);border-color:var(--green);}
+
+  .chap-select{max-height:0;overflow:hidden;transition:max-height .3s;}
+  .chap-select.open{max-height:1400px;}
+  .chap-grid{display:flex;flex-direction:column;gap:7px;margin-top:4px;}
+  .chap-opt{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:10px 13px;font-size:13.5px;cursor:pointer;display:flex;align-items:center;gap:10px;transition:all .15s;}
+  .chap-opt:active{transform:scale(.99);}
+  .chap-opt .ck{width:20px;height:20px;border-radius:6px;border:2px solid var(--line);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;transition:all .15s;}
+  .chap-opt.on{border-color:var(--blue);background:rgba(59,130,246,.12);}
+  .chap-opt.on .ck{background:var(--blue);border-color:var(--blue);color:#fff;}
+  .chap-opt .ch-std{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-soft);}
+
+  .start-btn{width:100%;background:linear-gradient(135deg,var(--green) 0%,#15803d 100%);border:none;color:#fff;font-family:'IBM Plex Sans Thai';font-size:17px;font-weight:700;padding:17px;border-radius:14px;cursor:pointer;box-shadow:0 6px 20px rgba(34,197,94,.35);margin-top:4px;}
+  .start-btn:active{transform:scale(.98);}
+  .toggle-link{text-align:center;font-size:13px;color:var(--blue);margin-top:10px;cursor:pointer;font-family:'JetBrains Mono',monospace;}
+
+  /* ===== quiz running ===== */
+  .quiz-wrap{display:none;}
+  .quiz-wrap.active{display:block;}
+  #timerbar{position:sticky;top:0;z-index:30;background:rgba(15,23,41,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;}
+  #timerbar .prog{font-size:13px;color:var(--ink-soft);font-family:'JetBrains Mono',monospace;}
+  #timerbar .prog b{color:var(--ink);}
+  #timerbar .timer{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:600;color:var(--gold);display:flex;align-items:center;gap:6px;}
+  #timerbar .timer.warn{color:var(--red);animation:blink 1s infinite;}
+  @keyframes blink{50%{opacity:.5;}}
+  .prog-track{height:4px;background:var(--card);border-radius:4px;margin:0 18px;overflow:hidden;}
+  .prog-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--green));width:0;transition:width .3s;}
+
+  .quiz{padding:14px 16px 4px;}
+  .q-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;margin-bottom:16px;box-shadow:0 3px 14px rgba(0,0,0,.25);}
+  .q-meta{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;}
+  .q-tag{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:20px;background:var(--card2);color:#bfdbfe;border:1px solid var(--line);}
+  .q-tag.std{background:rgba(59,130,246,.15);color:#93c5fd;border-color:rgba(59,130,246,.3);}
+  .q-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-soft);margin-left:auto;}
+  .q-text{font-size:15.5px;font-weight:500;margin-bottom:14px;line-height:1.65;}
+
+  .opts{display:flex;flex-direction:column;gap:9px;}
+  .opt{background:var(--card2);border:1.5px solid var(--line);border-radius:11px;padding:13px 14px;cursor:pointer;display:flex;align-items:flex-start;gap:11px;transition:all .15s;font-size:14.5px;}
+  .opt:active{transform:scale(.99);}
+  .opt .opt-key{font-family:'JetBrains Mono',monospace;font-weight:600;width:24px;height:24px;flex-shrink:0;border-radius:7px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink-soft);transition:all .15s;}
+  .opt .opt-body{flex:1;padding-top:1px;}
+  .opt.correct{background:var(--green-soft);border-color:var(--green);}
+  .opt.correct .opt-key{background:var(--green);color:#fff;}
+  .opt.wrong{background:var(--red-soft);border-color:var(--red);}
+  .opt.wrong .opt-key{background:var(--red);color:#fff;}
+  .opt.disabled{cursor:default;pointer-events:none;opacity:.85;}
+  .opt.dimmed{opacity:.45;}
+
+  .explain{margin-top:13px;background:var(--bg2);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 14px;font-size:13.5px;color:#dde6f5;display:none;}
+  .explain.show{display:block;animation:fade .3s;}
+  @keyframes fade{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:none;}}
+  .explain .ex-label{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:600;letter-spacing:.05em;color:var(--gold);margin-bottom:5px;display:block;}
+  .explain b{color:#fff;}
+
+  .quiz-actions{padding:4px 16px 24px;display:flex;gap:10px;}
+  .qa-btn{flex:1;background:var(--card);border:1px solid var(--line);color:var(--ink);font-family:'IBM Plex Sans Thai';font-size:14px;font-weight:600;padding:14px;border-radius:12px;cursor:pointer;}
+  .qa-btn:active{transform:scale(.97);}
+  .qa-btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;}
+
+  /* ===== result ===== */
+  .result{display:none;padding:30px 20px;text-align:center;}
+  .result.active{display:block;}
+  .result .res-ring{width:160px;height:160px;margin:10px auto 18px;position:relative;}
+  .result .res-pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .result .res-pct .big{font-family:'JetBrains Mono',monospace;font-size:38px;font-weight:600;line-height:1;}
+  .result .res-pct .sub{font-size:12px;color:var(--ink-soft);margin-top:4px;}
+  .result h2{font-size:24px;font-weight:700;margin-bottom:6px;}
+  .result .res-detail{font-size:14px;color:var(--ink-soft);margin-bottom:6px;}
+  .result .res-grade{display:inline-block;font-size:15px;font-weight:600;padding:8px 22px;border-radius:30px;margin:12px 0 20px;}
+  .result .res-grade.pass{background:var(--green-soft);color:#86efac;border:1px solid var(--green);}
+  .result .res-grade.fail{background:var(--red-soft);color:#fca5a5;border:1px solid var(--red);}
+  .res-btns{display:flex;flex-direction:column;gap:10px;max-width:300px;margin:0 auto;}
+  .res-btns button{background:var(--card);border:1px solid var(--line);color:var(--ink);font-family:'IBM Plex Sans Thai';font-size:15px;font-weight:600;padding:15px;border-radius:12px;cursor:pointer;}
+  .res-btns button.primary{background:var(--blue);border-color:var(--blue);color:#fff;}
+  .res-btns button:active{transform:scale(.98);}
+  .review-list{margin-top:24px;text-align:left;}
+  .review-item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:10px;font-size:13.5px;}
+  .review-item .ri-q{font-weight:500;margin-bottom:6px;}
+  .review-item .ri-status{font-size:12px;font-family:'JetBrains Mono',monospace;}
+  .review-item .ri-status.ok{color:var(--green);}
+  .review-item .ri-status.no{color:var(--red);}
+  .review-item .ri-ans{font-size:12.5px;color:var(--ink-soft);margin-top:3px;}
+
+  .botnav{position:fixed;bottom:0;left:0;right:0;background:rgba(15,23,41,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:50;}
+  .botnav button{background:none;border:none;color:var(--ink-soft);font-family:'IBM Plex Sans Thai';font-size:10.5px;display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:500;padding:4px 12px;border-radius:9px;cursor:pointer;}
+  .botnav button .bn-ic{font-size:17px;}
+  .botnav button:active{background:rgba(59,130,246,.18);color:#93c5fd;}
+
+  footer{text-align:center;padding:24px 22px;color:var(--ink-soft);font-size:12px;border-top:1px solid var(--line);}
+  footer b{color:#93c5fd;}
+
+  @media(min-width:560px){body{font-size:17px;max-width:720px;margin:0 auto;}header h1{font-size:29px;}}
+</style>
+</head>
+<body>
+<span id="top"></span>
+
+<header>
+  <div class="brand">CPA Prep · อ.สมศักดิ์</div>
+  <h1>ตะลุยโจทย์ปรนัย CPA</h1>
+  <p>เลือกวิชา · เลือกจำนวนข้อ · จับเวลา · เฉลยทันที</p>
+</header>
+
+<!-- ===== SETUP ===== -->
+<div class="setup" id="setup">
+  <div class="setup-card">
+    <div class="setup-label">📚 เลือกวิชา</div>
+    <div class="opt-row">
+      <button class="sel-btn active" id="subj-ac1" onclick="setSubject('ac1')">การบัญชี 1<span class="sb-sub">AC1 · Financial Reporting</span></button>
+      <button class="sel-btn ac2" id="subj-ac2" onclick="setSubject('ac2')">การบัญชี 2<span class="sb-sub">AC2 · FR + ต้นทุน</span></button>
+    </div>
+  </div>
+
+  <div class="setup-card">
+    <div class="setup-label">🎯 จำนวนข้อ &amp; เวลา</div>
+    <div class="opt-row three">
+      <button class="sel-btn" onclick="setCount(10)" id="cnt-10">ชุดสั้น<span class="sb-sub">10 ข้อ · 15 น.</span></button>
+      <button class="sel-btn active" onclick="setCount(20)" id="cnt-20">ชุดกลาง<span class="sb-sub">20 ข้อ · 30 น.</span></button>
+      <button class="sel-btn" onclick="setCount(40)" id="cnt-40">ชุดยาว<span class="sb-sub">40 ข้อ · 60 น.</span></button>
+    </div>
+  </div>
+
+  <div class="setup-card">
+    <div class="setup-label">⏱️ โหมดจับเวลา</div>
+    <div class="opt-row">
+      <button class="sel-btn active" onclick="setTimer(true)" id="tm-on">เปิดจับเวลา<span class="sb-sub">จำลองสนามสอบ</span></button>
+      <button class="sel-btn" onclick="setTimer(false)" id="tm-off">ฝึกอิสระ<span class="sb-sub">ไม่จับเวลา</span></button>
+    </div>
+  </div>
+
+  <div class="setup-card">
+    <div class="setup-label" style="cursor:pointer" onclick="toggleChap()">🗂️ เลือกบท <span id="chap-summary" style="margin-left:auto;color:var(--blue);text-transform:none;letter-spacing:0">ทุกบท ▾</span></div>
+    <div class="chap-select" id="chap-select">
+      <div class="chap-grid" id="chap-grid"></div>
+    </div>
+  </div>
+
+  <button class="start-btn" onclick="startQuiz()">🚀 เริ่มทำข้อสอบ</button>
+  <div class="toggle-link" id="bank-info"></div>
+</div>
+
+<!-- ===== QUIZ ===== -->
+<div class="quiz-wrap" id="quiz-wrap">
+  <div id="timerbar">
+    <span class="prog">ข้อ <b id="cur-q">1</b>/<span id="tot-q">20</span> · ถูก <b id="cur-correct">0</b></span>
+    <span class="timer" id="timer">⏱️ 30:00</span>
+  </div>
+  <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+  <div class="quiz" id="quiz"></div>
+  <div class="quiz-actions">
+    <button class="qa-btn" onclick="quitQuiz()">⏹ ออก</button>
+    <button class="qa-btn primary" onclick="finishQuiz()">✓ ส่งคำตอบ &amp; ดูผล</button>
+  </div>
+</div>
+
+<!-- ===== RESULT ===== -->
+<div class="result" id="result">
+  <div class="res-ring"><svg width="160" height="160" viewBox="0 0 160 160"><circle cx="80" cy="80" r="70" fill="none" stroke="#1c2a4a" stroke-width="14"/><circle id="ring-fg" cx="80" cy="80" r="70" fill="none" stroke="#22c55e" stroke-width="14" stroke-linecap="round" stroke-dasharray="439.6" stroke-dashoffset="439.6" transform="rotate(-90 80 80)" style="transition:stroke-dashoffset 1s"/></svg><div class="res-pct"><div class="big" id="res-big">0%</div><div class="sub" id="res-sub">0/20 ข้อ</div></div></div>
+  <h2 id="res-title">ผลคะแนน</h2>
+  <div class="res-detail" id="res-detail"></div>
+  <div id="res-grade-wrap"></div>
+  <div class="res-btns">
+    <button class="primary" onclick="restart()">↻ ทำชุดใหม่</button>
+    <button onclick="toggleReview()">📋 ดูเฉลยรายข้อ</button>
+  </div>
+  <div class="review-list" id="review-list" style="display:none"></div>
+</div>
+
+<footer>
+  ติวเตอร์ <b>อ.สมศักดิ์</b> · ตะลุยโจทย์ปรนัย CPA<br>
+  AC1 + AC2 · สุ่มข้อ · จับเวลา · ทำซ้ำได้ไม่จำกัด<br>
+  <span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.6">เปิดออฟไลน์ได้ · เพิ่มลงหน้าจอโฮม</span>
+</footer>
+
+<nav class="botnav">
+  <button onclick="goSetup()"><span class="bn-ic">⚙️</span>ตั้งค่า</button>
+  <button onclick="scrollTop()"><span class="bn-ic">⬆️</span>บนสุด</button>
+  <button onclick="quickStart()"><span class="bn-ic">⚡</span>เริ่มเร็ว</button>
+</nav>
+
+<script>
+// =========================================================
+//  คลังข้อสอบ — เพิ่มข้อใหม่ได้เรื่อยๆ ตามรูปแบบเดิม
+//  โครงสร้าง: {subj, ch, std, q, opts[], a(ดัชนีถูก), ex}
+// =========================================================
+const BANK = [
+// ========== AC1 ==========
+{subj:"ac1",ch:1,std:"กรอบแนวคิด",q:"ลักษณะเชิงคุณภาพ \"พื้นฐาน\" ของข้อมูลในงบการเงินคือข้อใด",opts:["เปรียบเทียบได้ และ ทันเวลา","ความเกี่ยวข้องกับการตัดสินใจ และ ความเป็นตัวแทนอันเที่ยงธรรม","พิสูจน์ยืนยันได้ และ เข้าใจได้","ความระมัดระวัง และ ครบถ้วน"],a:1,ex:"ลักษณะเชิงคุณภาพ<b>พื้นฐาน</b> 2 อย่าง: Relevance + Faithful Representation · ข้ออื่นเป็นลักษณะ \"เสริม\""},
+{subj:"ac1",ch:1,std:"กรอบแนวคิด",q:"การรับรู้สินทรัพย์ทำได้เมื่อใด",opts:["มีความเป็นไปได้ที่จะได้ประโยชน์ + วัดมูลค่าได้น่าเชื่อถือ","เป็นเจ้าของตามกฎหมายเท่านั้น","ได้รับเงินสดแล้วเท่านั้น","ผู้บริหารอนุมัติ"],a:0,ex:"รับรู้เมื่อให้ข้อมูล<b>เกี่ยวข้อง+เที่ยงธรรม</b> โดยพิจารณาความน่าจะเป็นของประโยชน์และวัดมูลค่าได้ — เน้นการ<b>ควบคุม</b>มากกว่ากรรมสิทธิ์ตามกฎหมาย"},
+{subj:"ac1",ch:2,std:"TAS 16",q:"ซื้อเครื่องจักร 500,000 ค่าขนส่ง 20,000 ค่าติดตั้ง 30,000 ค่าฝึกอบรม 15,000 ราคาทุนเท่าใด",opts:["500,000","520,000","550,000","565,000"],a:2,ex:"ราคาทุน = 500,000+20,000+30,000 = <b>550,000</b> · ค่าฝึกอบรมไม่รวม (เป็นค่าใช้จ่าย)"},
+{subj:"ac1",ch:2,std:"TAS 16",q:"ส่วนเพิ่มจากการตีราคา PPE ครั้งแรกรับรู้ที่ใด",opts:["P/L","OCI (ส่วนเกินทุนจากการตีราคา)","กำไรสะสมโดยตรง","ไม่รับรู้"],a:1,ex:"ส่วนเพิ่มเข้า <b>OCI</b> · แต่ถ้ากลับรายการส่วนที่เคยลดค่าใน P/L มาก่อน ส่วนนั้นเข้า P/L ก่อน"},
+{subj:"ac1",ch:3,std:"TAS 40",q:"อสังหาฯ เพื่อการลงทุนที่ใช้ Fair Value Model การเปลี่ยนแปลง FV รับรู้ที่ใด",opts:["OCI","P/L ทันที","ส่วนเกินทุน","ไม่รับรู้จนขาย"],a:1,ex:"IP แบบ <b>Fair Value Model</b> → เข้า <b>P/L ทันที</b> และ<b>ไม่คิดค่าเสื่อม</b>"},
+{subj:"ac1",ch:4,std:"TAS 23",q:"ต้นทุนการกู้ยืมที่เกี่ยวกับ Qualifying Asset โดยตรงต้องทำอย่างไร",opts:["เป็นค่าใช้จ่ายทั้งหมด","รวมเป็นราคาทุน (Capitalize)","เข้า OCI","เลือกได้"],a:1,ex:"ต้อง<b>รวมเป็นราคาทุน</b> · ถ้านำเงินกู้ไปลงทุนชั่วคราว ต้องนำดอกเบี้ยรับมาหัก"},
+{subj:"ac1",ch:5,std:"TAS 38",q:"รายจ่ายขั้น \"วิจัย\" (Research) ต้องทำอย่างไร",opts:["รับรู้เป็นสินทรัพย์","เป็นค่าใช้จ่ายทันที","รวมเป็น Goodwill","เลือกได้"],a:1,ex:"ขั้น<b>วิจัย</b> = ค่าใช้จ่ายเสมอ · เฉพาะขั้น<b>พัฒนา</b>ที่ผ่านเงื่อนไขจึงเป็นสินทรัพย์"},
+{subj:"ac1",ch:5,std:"TAS 38",q:"ค่าความนิยมที่สร้างขึ้นเองภายในกิจการรับรู้ได้หรือไม่",opts:["ได้ ถ้าวัดมูลค่าได้","ไม่ได้ ห้ามรับรู้","ได้ ถ้าผู้สอบอนุมัติ","ได้ เฉพาะมหาชน"],a:1,ex:"<b>ห้ามรับรู้</b> · Goodwill รับรู้ได้เฉพาะจากการ<b>ซื้อธุรกิจ</b> (TFRS 3)"},
+{subj:"ac1",ch:6,std:"TAS 36",q:"มูลค่าที่คาดว่าจะได้รับคืน (Recoverable Amount) คำนวณอย่างไร",opts:["ค่าที่สูงกว่าระหว่าง FV−ต้นทุนขาย กับ มูลค่าจากการใช้","ค่าที่ต่ำกว่า","มูลค่าตามบัญชี","ราคาตลาด"],a:0,ex:"= <b>ค่าที่สูงกว่า</b> ระหว่าง (FV−ต้นทุนขาย) กับ (Value in Use)"},
+{subj:"ac1",ch:6,std:"TAS 36",q:"การกลับรายการด้อยค่าของ Goodwill ทำได้หรือไม่",opts:["ได้","ไม่ได้ ห้ามกลับ","ได้ทุกกรณี","ได้ถ้าไม่เกินเดิม"],a:1,ex:"Goodwill <b>ห้ามกลับรายการ</b>เด็ดขาด · สินทรัพย์อื่นกลับได้แต่ไม่เกินมูลค่าที่ควรจะเป็น"},
+{subj:"ac1",ch:7,std:"TAS 2",q:"สินค้าคงเหลือวัดด้วยราคาใด",opts:["ราคาทุนเสมอ","NRV เสมอ","ต่ำกว่าระหว่างราคาทุน กับ NRV (LCNRV)","ราคาตลาด"],a:2,ex:"<b>LCNRV</b> · NRV = ราคาขายโดยประมาณ − ต้นทุนทำต่อ − ค่าใช้จ่ายขาย"},
+{subj:"ac1",ch:7,std:"TAS 2",q:"วิธีใดที่ TAS 2 ห้ามใช้",opts:["FIFO","ถัวเฉลี่ยถ่วงน้ำหนัก","LIFO (เข้าหลังออกก่อน)","ราคาเจาะจง"],a:2,ex:"TAS 2 <b>ห้าม LIFO</b> · ใช้ได้เฉพาะ FIFO, ถัวเฉลี่ย, ราคาเจาะจง"},
+{subj:"ac1",ch:8,std:"TFRS 3",q:"ค่าที่ปรึกษากฎหมายในการซื้อธุรกิจปฏิบัติอย่างไร",opts:["รวมเป็น Consideration","ค่าใช้จ่ายในงวดที่เกิด","รวมเป็น Goodwill","หักจากส่วนผู้ถือหุ้น"],a:1,ex:"= <b>ค่าใช้จ่ายทันที</b> ไม่รวม Consideration และไม่รวม Goodwill (TFRS 3.53)"},
+{subj:"ac1",ch:8,std:"TFRS 3",q:"A ซื้อ 100% ของ B จ่าย 1,000 · FV สินทรัพย์สุทธิ 1,200 · ผลลัพธ์",opts:["Goodwill 200","Goodwill 1,000","Bargain Purchase 200","ขาดทุน 200"],a:2,ex:"ราคาซื้อ 1,000 < FV 1,200 → <b>Bargain Purchase 200</b> รับรู้กำไรใน P/L ทันที"},
+{subj:"ac1",ch:9,std:"TFRS 10",q:"องค์ประกอบของอำนาจควบคุมมีกี่ข้อ",opts:["อำนาจ + ผลตอบแทนผันแปร + ใช้อำนาจกระทบผลตอบแทน (3)","ถือหุ้น >50%","มีกรรมการเสียงข้างมาก","เจ้าของตามกฎหมาย"],a:0,ex:"ต้องครบ <b>3 องค์ประกอบ</b> · อาจถือ <50% แต่มีอำนาจจริงก็ต้องรวมงบ"},
+{subj:"ac1",ch:9,std:"TFRS 10",q:"ขายหุ้นย่อยบางส่วนแต่ยังควบคุม ผลต่างเข้าที่ใด",opts:["P/L","ส่วนของผู้ถือหุ้น (Equity Transaction)","OCI","Goodwill"],a:1,ex:"ยังควบคุม = Equity Transaction → เข้า<b>ส่วนผู้ถือหุ้น ไม่ผ่าน P/L</b> · เสียอำนาจจึงผ่าน P/L"},
+{subj:"ac1",ch:10,std:"TFRS 11",q:"การดำเนินงานร่วมกัน (Joint Operation) บันทึกอย่างไร",opts:["Equity Method","รับรู้สินทรัพย์/หนี้สิน/รายได้/ค่าใช้จ่ายตามส่วนของตน","เงินลงทุนรายการเดียว","ไม่บันทึก"],a:1,ex:"<b>Joint Operation</b> รับรู้ตามส่วนโดยตรง · ต่างจาก <b>Joint Venture</b> ที่ใช้ Equity Method"},
+{subj:"ac1",ch:11,std:"TAS 28",q:"เงินลงทุนในบริษัทร่วมบันทึกด้วยวิธีใด",opts:["ราคาทุน","Equity Method","FVTPL","รวมงบ"],a:1,ex:"บริษัทร่วม (20–50%) ใช้ <b>Equity Method</b> · ปรับตามส่วนแบ่งกำไร ลดด้วยปันผลรับ"},
+{subj:"ac1",ch:11,std:"TAS 28",q:"ถือร่วม 30% ทุน 1,000 · ร่วมมีกำไร 500 จ่ายปันผล 100 · มูลค่าสิ้นปี",opts:["1,000","1,120","1,150","1,180"],a:1,ex:"1,000 + (30%×500) − (30%×100) = <b>1,120</b> · ปันผลรับลดมูลค่าเงินลงทุน"},
+{subj:"ac1",ch:12,std:"TFRS 9",q:"ตราสารทุน FVOCI กำไรจากการขายภายหลังทำอย่างไร",opts:["recycle เข้า P/L","โอนเข้ากำไรสะสมโดยตรง ไม่ recycle","เป็น Goodwill","ไม่รับรู้"],a:1,ex:"ตราสารทุน FVOCI <b>ไม่ recycle</b> · จำ \"ทุนไม่หมุน หนี้หมุนได้\""},
+{subj:"ac1",ch:12,std:"TFRS 9",q:"ลูกหนี้การค้าใช้วิธีใดคำนวณ ECL",opts:["12-month ECL","Lifetime ECL (Simplified)","ไม่ตั้งค่าเผื่อ","เฉพาะเมื่อผิดนัด"],a:1,ex:"ลูกหนี้การค้า = <b>Lifetime ECL เสมอ</b> · ECL = PD×LGD×EAD"},
+{subj:"ac1",ch:13,std:"TFRS 16",q:"ค่าเช่าจ่ายแต่ละงวด (ผู้เช่า) ประกอบด้วย",opts:["ค่าเช่าทั้งจำนวน","ดอกเบี้ยจ่าย + ตัดเงินต้น","ค่าเสื่อมเท่านั้น","เงินต้นเท่านั้น"],a:1,ex:"แยกเป็น <b>ดอกเบี้ย + ตัดเงินต้น</b> + คิดค่าเสื่อม ROU แยก"},
+{subj:"ac1",ch:13,std:"TFRS 16",q:"ค่าเสื่อม ROU คิดตามระยะใด",opts:["อายุสินทรัพย์เสมอ","อายุสัญญาเช่าเสมอ","ระยะที่สั้นกว่าระหว่างสองอย่าง","10 ปีเสมอ"],a:2,ex:"= <b>ระยะที่สั้นกว่า</b> · เว้นแต่กรรมสิทธิ์โอนเมื่อสิ้นสุดสัญญา จึงใช้อายุสินทรัพย์"},
+{subj:"ac1",ch:14,std:"TAS 37",q:"เงื่อนไขรับรู้ Provision คือ",opts:["ภาระผูกพันปัจจุบันจากอดีต + น่าจะจ่าย + ประมาณได้","ผู้บริหารคาดว่าจะจ่าย","โอกาสเกิดเล็กน้อย","หนี้สินอนาคตทุกชนิด"],a:0,ex:"ครบ 3 ข้อ: ภาระผูกพันปัจจุบัน + probable + ประมาณได้น่าเชื่อถือ"},
+{subj:"ac1",ch:14,std:"TAS 37",q:"หนี้สินที่อาจเกิดขึ้น (Contingent Liability) ทำอย่างไร",opts:["รับรู้ในงบ","เปิดเผยในหมายเหตุ (ไม่รับรู้)","รับรู้เป็นค่าใช้จ่าย","ไม่ทำอะไร"],a:1,ex:"<b>เปิดเผยในหมายเหตุ</b> ไม่รับรู้ในงบ (เว้นโอกาสเกิดน้อยมาก) · ต่างจาก Provision"},
+{subj:"ac1",ch:15,std:"TAS 12",q:"สินทรัพย์ CA 80 TB 70 ภาษี 20% เกิดอะไร",opts:["DTA 2","DTL 2","DTA 10","ไม่เกิด"],a:1,ex:"สินทรัพย์ CA>TB → <b>DTL = 10×20% = 2</b> · \"สินทรัพย์สูง = หนี้ภาษี\""},
+{subj:"ac1",ch:15,std:"TAS 12",q:"อัตราภาษีเปลี่ยน 20%→15% วัดยอด DTA/DTL คงเหลืออย่างไร",opts:["อัตราเดิม 20%","อัตราใหม่ 15% ทั้งจำนวน","เฉลี่ย 17.5%","ไม่ปรับ"],a:1,ex:"ใช้<b>อัตราใหม่ 15% ทั้งจำนวน</b> (อัตราที่คาดว่าจะใช้เมื่อกลับรายการ)"},
+{subj:"ac1",ch:16,std:"TAS 19",q:"Actuarial Gains/Losses ของโครงการผลประโยชน์ที่กำหนดไว้รับรู้ที่ใด",opts:["P/L","OCI ไม่ recycle","Goodwill","กำไรสะสมทันที"],a:1,ex:"รับรู้ใน <b>OCI ไม่ recycle</b> · ส่วนต้นทุนบริการและดอกเบี้ยสุทธิเข้า P/L"},
+
+// ========== AC2 ==========
+{subj:"ac2",ch:1,std:"ต้นทุน",q:"ระบบต้นทุนใดเหมาะกับการผลิตตามคำสั่งซื้อเฉพาะราย (แต่ละงานต่างกัน)",opts:["ต้นทุนกระบวนการ (Process)","ต้นทุนงานสั่งทำ (Job Order)","ต้นทุนมาตรฐาน","ต้นทุนรวม"],a:1,ex:"ผลิตตามสั่งแต่ละงานต่างกัน = <b>Job Order Costing</b> · ผลิตต่อเนื่องเหมือนกัน = Process Costing"},
+{subj:"ac2",ch:1,std:"ต้นทุน",q:"ในการคำนวณต้นทุนต่อหน่วยแบบ Process Costing ต้องใช้แนวคิดใด",opts:["หน่วยเทียบสำเร็จรูป (Equivalent Units)","ราคาตลาด","ต้นทุนมาตรฐาน","Cost Driver"],a:0,ex:"Process Costing คำนวณ<b>หน่วยเทียบสำเร็จรูป (EUP)</b> เพื่อปันส่วนต้นทุนให้งานที่ยังทำไม่เสร็จ"},
+{subj:"ac2",ch:1,std:"ต้นทุน",q:"ABC (ต้นทุนฐานกิจกรรม) ปันส่วนค่าใช้จ่ายการผลิตโดยใช้อะไร",opts:["ชั่วโมงแรงงานทางตรงอย่างเดียว","ตัวผลักดันต้นทุน (Cost Driver) ตามกิจกรรม","ยอดขาย","จำนวนหน่วยผลิต"],a:1,ex:"ABC ใช้ <b>Cost Driver</b> ที่สัมพันธ์กับแต่ละกิจกรรม ทำให้ปันส่วนแม่นยำกว่าวิธีดั้งเดิม"},
+{subj:"ac2",ch:1,std:"ต้นทุน",q:"ผลต่างราคาวัตถุดิบ (Material Price Variance) คำนวณจาก",opts:["(ราคาจริง − ราคามาตรฐาน) × ปริมาณจริงที่ซื้อ","(ปริมาณจริง − มาตรฐาน) × ราคามาตรฐาน","ราคาจริง × ปริมาณมาตรฐาน","ผลต่างกำไร"],a:0,ex:"Price Variance = <b>(AP−SP) × AQ</b> · ส่วน Quantity/Usage Variance = (AQ−SQ) × SP — อย่าสลับฐาน!"},
+{subj:"ac2",ch:2,std:"TFRS 15",q:"TFRS 15 รับรู้รายได้ตามโมเดลกี่ขั้น",opts:["3 ขั้น","4 ขั้น","5 ขั้น","6 ขั้น"],a:2,ex:"<b>5 ขั้น</b>: ระบุสัญญา → ระบุภาระที่ต้องปฏิบัติ (PO) → กำหนดราคา → ปันส่วนราคาให้ PO → รับรู้รายได้เมื่อทำ PO สำเร็จ"},
+{subj:"ac2",ch:2,std:"TFRS 15",q:"กิจการขายสินค้าพร้อมบริการรับประกันแบบแยกขายได้ ควรปฏิบัติอย่างไร",opts:["รับรู้รายได้ทั้งก้อนทันที","แยกเป็น 2 ภาระที่ต้องปฏิบัติ (PO) แล้วปันส่วนราคา","รับรู้เฉพาะค่าสินค้า","เลื่อนรับรู้ทั้งหมด"],a:1,ex:"การรับประกันแบบ Service-type ที่แยกขายได้ = <b>PO แยกต่างหาก</b> ต้องปันส่วนราคาและรับรู้รายได้ตามช่วงที่ให้บริการ"},
+{subj:"ac2",ch:2,std:"TFRS 15",q:"สิ่งตอบแทนผันแปร (Variable Consideration) ประมาณด้วยวิธีใด",opts:["มูลค่าคาดหวัง หรือ จำนวนที่น่าจะเป็นไปได้มากที่สุด","ราคาสูงสุดเสมอ","ราคาต่ำสุดเสมอ","ไม่รับรู้จนได้รับเงิน"],a:0,ex:"ใช้ <b>Expected Value</b> (ถ่วงน้ำหนักความน่าจะเป็น) หรือ <b>Most Likely Amount</b> · และจำกัดเท่าที่ \"มีความเป็นไปได้สูงมากว่าจะไม่กลับรายการ\""},
+{subj:"ac2",ch:3,std:"TFRS 16",q:"ผู้ให้เช่าจัดประเภทสัญญาเช่าเป็นกี่แบบ",opts:["แบบเดียว","Finance Lease กับ Operating Lease (โมเดลคู่)","สามแบบ","ไม่ต้องจัดประเภท"],a:1,ex:"ผู้ให้เช่าใช้<b>โมเดลคู่</b>: Finance Lease (โอนความเสี่ยง/ผลตอบแทน → รับรู้ลูกหนี้) กับ Operating Lease · ต่างจากผู้เช่าที่ใช้โมเดลเดียว"},
+{subj:"ac2",ch:3,std:"TFRS 16",q:"การขายและเช่ากลับ (เข้าเกณฑ์การขาย) ผู้ขาย-เช่ารับรู้กำไรอย่างไร",opts:["รับรู้กำไรทั้งจำนวน","รับรู้เฉพาะส่วนสิทธิที่โอนให้ผู้ซื้อ","ไม่รับรู้กำไร","รับรู้เป็น OCI"],a:1,ex:"รับรู้กำไร<b>เฉพาะส่วนสิทธิที่โอนให้</b> = กำไรทั้งหมด × (สิทธิที่โอน ÷ FV) · ส่วนที่เก็บไว้ (ROU) ไม่รับรู้กำไร"},
+{subj:"ac2",ch:4,std:"TAS 20",q:"เงินอุดหนุนรัฐบาลที่เกี่ยวกับรายได้ (Income-related grant) รับรู้อย่างไร",opts:["รับรู้เป็นรายได้ทันทีทั้งจำนวนเสมอ","รับรู้อย่างเป็นระบบตลอดงวดที่รับรู้ค่าใช้จ่ายที่เกี่ยวข้อง","หักจากส่วนผู้ถือหุ้น","ไม่รับรู้"],a:1,ex:"รับรู้<b>อย่างเป็นระบบ</b>ในงวดที่จับคู่กับค่าใช้จ่ายที่เงินอุดหนุนนั้นชดเชย (Matching) · แสดงเป็นรายได้อื่นหรือหักจากค่าใช้จ่าย"},
+{subj:"ac2",ch:4,std:"TAS 20",q:"เงินอุดหนุนที่เกี่ยวกับสินทรัพย์ (Asset-related grant) แสดงในงบได้อย่างไร",opts:["หักจากราคาทุนสินทรัพย์ หรือ ตั้งเป็นรายได้รอตัดบัญชี","รับรู้เป็นรายได้ทันที","เข้า OCI","หักจากกำไรสะสม"],a:0,ex:"เลือกได้ 2 วิธี: <b>หักจากราคาทุนสินทรัพย์</b> (ลดค่าเสื่อม) หรือ ตั้งเป็น<b>รายได้รอตัดบัญชี</b> (Deferred Income) แล้วทยอยรับรู้"},
+{subj:"ac2",ch:5,std:"TAS 41",q:"สินทรัพย์ชีวภาพ (เช่น โคนม, ต้นข้าวที่กำลังโต) วัดมูลค่าด้วยอะไร",opts:["ราคาทุน","มูลค่ายุติธรรมหักต้นทุนในการขาย → P/L","NRV","ราคาตลาดหักภาษี"],a:1,ex:"สินทรัพย์ชีวภาพวัดด้วย <b>FV − ต้นทุนในการขาย</b> และการเปลี่ยนแปลงเข้า <b>P/L</b>"},
+{subj:"ac2",ch:5,std:"TAS 41",q:"ต้นไม้ให้ผล (Bearer Plant) เช่น ต้นยางพารา ต้นปาล์ม จัดเป็นมาตรฐานใด",opts:["TAS 41 เกษตรกรรม","TAS 16 (ที่ดิน อาคาร อุปกรณ์)","TAS 2 สินค้าคงเหลือ","TAS 40"],a:1,ex:"<b>ต้นไม้ให้ผล = TAS 16</b> (เหมือนเครื่องจักรที่ผลิตซ้ำ) · แต่<b>ผลผลิต</b>จากต้นไม้ยังเป็น TAS 41"},
+{subj:"ac2",ch:6,std:"TAS 1",q:"หนี้สินจัดเป็น \"ไม่หมุนเวียน\" ได้เมื่อใด",opts:["เมื่อมีสิทธิเลื่อนชำระอย่างน้อย 12 เดือน ณ วันสิ้นรอบ","เมื่อผู้บริหารตั้งใจจะเลื่อน","เมื่อเจ้าหนี้ยินยอมหลังวันสิ้นรอบ","เมื่อครบกำหนดเกิน 6 เดือน"],a:0,ex:"ดู<b>สิทธิ ณ วันสิ้นรอบ</b> — ถ้ามีสิทธิเลื่อนชำระ ≥12 เดือน = ไม่หมุนเวียน · การได้สิทธิหลังวันสิ้นรอบไม่นับ"},
+{subj:"ac2",ch:6,std:"TAS 1",q:"รายการ OCI ใดที่ \"ไม่\" จัดประเภทใหม่เข้า P/L (ไม่ recycle)",opts:["ผลต่างจากการแปลงค่างบต่างประเทศ","กำไร/ขาดทุนตราสารหนี้ FVOCI","ส่วนเกินทุนจากการตีราคา PPE","กำไร/ขาดทุน Cash Flow Hedge"],a:2,ex:"<b>ตีราคา PPE</b> และ <b>ตราสารทุน FVOCI</b> + <b>Actuarial</b> = ไม่ recycle · ส่วนแปลงค่างบ ตราสารหนี้ FVOCI และ Cash Flow Hedge = recycle ได้"},
+{subj:"ac2",ch:7,std:"TAS 34",q:"งบการเงินระหว่างกาลใช้แนวคิดใดในการรับรู้รายการ",opts:["มองแต่ละงวดเป็นอิสระ (Discrete)","ถือเป็นส่วนหนึ่งของงวดปีทั้งปี (Integral) เป็นหลัก","ไม่ต้องรับรู้","ใช้ราคาตลาด"],a:1,ex:"TAS 34 ใช้แนวคิด <b>Integral View</b> เป็นหลัก (งวดระหว่างกาลเป็นส่วนหนึ่งของปี) · ใช้นโยบายบัญชีเดียวกับงบประจำปี"},
+{subj:"ac2",ch:8,std:"TAS 7",q:"เงินสดรับจากการกู้ยืมระยะยาวจัดอยู่ในกิจกรรมใด",opts:["ดำเนินงาน","ลงทุน","จัดหาเงิน","ไม่แสดง"],a:2,ex:"การกู้ยืม/ชำระคืนเงินกู้ = <b>กิจกรรมจัดหาเงิน (Financing)</b>"},
+{subj:"ac2",ch:8,std:"TAS 7",q:"วิธีทางอ้อม: ลูกหนี้การค้าเพิ่มขึ้นระหว่างปี มีผลต่อกระแสเงินสดจากดำเนินงานอย่างไร",opts:["บวกกลับ","หักออก (ลดเงินสด)","ไม่กระทบ","บวกสองเท่า"],a:1,ex:"สินทรัพย์ดำเนินงานเพิ่ม = เงินสด<b>ลด (หักออก)</b> · จำ \"สินทรัพย์กับเงินสด สวนทาง\""},
+{subj:"ac2",ch:8,std:"TAS 7",q:"ค่าเสื่อมราคาในวิธีทางอ้อมปฏิบัติอย่างไร",opts:["หักออกจากกำไร","บวกกลับเข้ากำไร","แสดงในกิจกรรมลงทุน","ไม่เกี่ยวข้อง"],a:1,ex:"ค่าเสื่อมเป็นค่าใช้จ่ายที่<b>ไม่ใช่เงินสด</b> → <b>บวกกลับ</b>เข้ากำไรในกิจกรรมดำเนินงาน"},
+{subj:"ac2",ch:9,std:"TAS 8",q:"การเปลี่ยนแปลงประมาณการทางบัญชี (เช่น อายุการใช้ PPE) ปฏิบัติอย่างไร",opts:["ปรับย้อนหลัง","ปรับไปข้างหน้า (Prospective)","Restate งบ","ไม่ปรับ"],a:1,ex:"เปลี่ยนประมาณการ = <b>ไปข้างหน้า</b> (งวดปัจจุบัน+อนาคต) · เปลี่ยนวิธีค่าเสื่อม = ประมาณการ (ไม่ใช่นโยบาย)"},
+{subj:"ac2",ch:9,std:"TAS 8",q:"การแก้ไขข้อผิดพลาดของงวดก่อน (Prior Period Error) ปฏิบัติอย่างไร",opts:["ปรับใน P/L งวดปัจจุบัน","ปรับย้อนหลัง (Restate) เสมือนไม่เคยผิด","ไปข้างหน้า","เปิดเผยเฉยๆ"],a:1,ex:"แก้ข้อผิดพลาด = <b>ปรับย้อนหลัง (Restatement)</b> ปรับกำไรสะสมต้นงวดและงบเปรียบเทียบ"},
+{subj:"ac2",ch:10,std:"TAS 10",q:"เหตุการณ์ภายหลังรอบที่เป็น \"Adjusting Event\" คือ",opts:["ให้หลักฐานยืนยันสภาพที่มีอยู่ ณ วันสิ้นรอบ → ปรับงบ","เกิดสภาพใหม่หลังวันสิ้นรอบ → เปิดเผยเฉยๆ","ไม่ต้องทำอะไร","ปรับเฉพาะถ้าผู้สอบสั่ง"],a:0,ex:"<b>Adjusting Event</b> = ยืนยันสภาพที่มีอยู่แล้ว ณ วันสิ้นรอบ → <b>ปรับงบ</b> · ส่วน Non-adjusting (สภาพใหม่) → เปิดเผยในหมายเหตุ"},
+{subj:"ac2",ch:10,std:"TAS 10",q:"ลูกหนี้รายใหญ่ล้มละลายหลังวันสิ้นรอบ 1 เดือน (ขณะมีปัญหาการเงินอยู่ก่อนแล้ว) จัดเป็น",opts:["Adjusting Event ปรับค่าเผื่อหนี้สงสัยจะสูญ","Non-adjusting เปิดเผยเฉยๆ","ไม่เกี่ยวข้อง","รับรู้เป็นรายได้"],a:0,ex:"การล้มละลายยืนยันว่าลูกหนี้มีปัญหา<b>อยู่ก่อนแล้ว</b> ณ วันสิ้นรอบ = <b>Adjusting Event</b> ต้องปรับค่าเผื่อฯ"},
+{subj:"ac2",ch:11,std:"TAS 33",q:"Basic EPS คำนวณอย่างไร",opts:["กำไรสุทธิ ÷ หุ้นทั้งหมด","(กำไรสุทธิ − ปันผลบุริมสิทธิ) ÷ หุ้นสามัญถัวเฉลี่ยถ่วงน้ำหนัก","กำไรสุทธิ ÷ หุ้นปลายปี","กำไรก่อนภาษี ÷ หุ้น"],a:1,ex:"Basic EPS = <b>(กำไรสุทธิ − ปันผลบุริมสิทธิ) ÷ หุ้นสามัญถัวเฉลี่ยถ่วงน้ำหนัก</b>"},
+{subj:"ac2",ch:11,std:"TAS 33",q:"หุ้นปันผล (Stock Dividend) ปรับจำนวนหุ้นถัวเฉลี่ยอย่างไร",opts:["ถ่วงน้ำหนักตามเวลาที่ออก","ปรับย้อนหลังเสมือนมีมาตั้งแต่ต้นงวด","ไม่ปรับ","หักออก"],a:1,ex:"หุ้นปันผล/แตกหุ้น = <b>ปรับย้อนหลัง</b>เสมือนมีมาแต่ต้น (เพราะไม่มีเงินสดเข้า) · หุ้นออกใหม่รับเงิน = ถ่วงน้ำหนักเวลา"},
+{subj:"ac2",ch:11,std:"TAS 33",q:"ตราสารที่ทำให้ EPS เพิ่มขึ้นเมื่อนำมาคำนวณ Diluted EPS เรียกว่า",opts:["Dilutive","Anti-dilutive (ไม่นำมารวม)","Convertible","Potential"],a:1,ex:"ถ้าทำให้ EPS เพิ่ม = <b>Anti-dilutive</b> → <b>ห้ามนำมารวม</b>ในการคำนวณ Diluted EPS"},
+{subj:"ac2",ch:12,std:"TFRS 7",q:"TFRS 7 กำหนดให้เปิดเผยเรื่องใดเกี่ยวกับเครื่องมือทางการเงิน",opts:["ความเสี่ยง (เครดิต, สภาพคล่อง, ตลาด) และวิธีบริหารความเสี่ยง","เฉพาะมูลค่าตามบัญชี","เฉพาะกำไร","ไม่ต้องเปิดเผย"],a:0,ex:"TFRS 7 เน้นการ<b>เปิดเผยความเสี่ยง</b>: ความเสี่ยงด้านเครดิต สภาพคล่อง และตลาด พร้อมการวิเคราะห์ความอ่อนไหว"},
+{subj:"ac2",ch:13,std:"TFRS 5",q:"สินทรัพย์ไม่หมุนเวียนที่ถือไว้เพื่อขาย (Held for Sale) วัดมูลค่าอย่างไร",opts:["ราคาทุน","ค่าที่ต่ำกว่าระหว่างมูลค่าตามบัญชี กับ FV หักต้นทุนการขาย","FV เสมอ","NRV"],a:1,ex:"วัดด้วย<b>ค่าที่ต่ำกว่า</b>ระหว่างมูลค่าตามบัญชี กับ (FV − ต้นทุนการขาย) และ<b>หยุดคิดค่าเสื่อม</b>"},
+{subj:"ac2",ch:13,std:"TFRS 5",q:"การดำเนินงานที่ยกเลิก (Discontinued Operation) แสดงในงบกำไรขาดทุนอย่างไร",opts:["รวมกับการดำเนินงานต่อเนื่อง","แสดงแยกเป็นรายการเดียว (กำไร/ขาดทุนสุทธิจากภาษี)","ไม่แสดง","แสดงใน OCI"],a:1,ex:"แสดง<b>แยกบรรทัดเดียว</b>หลังกำไรจากการดำเนินงานต่อเนื่อง (สุทธิจากภาษี) เพื่อให้ผู้ใช้งบเห็นผลจากส่วนที่จะเลิก"},
+{subj:"ac2",ch:14,std:"TFRS 2",q:"การจ่ายโดยใช้หุ้นเป็นเกณฑ์แบบ Equity-settled วัดมูลค่า ณ วันใด",opts:["วันที่จ่ายจริง","วันที่ให้สิทธิ (Grant Date) ด้วย FV","วันสิ้นรอบทุกปี","วันที่ใช้สิทธิ"],a:1,ex:"Equity-settled วัด FV ณ <b>วันที่ให้สิทธิ (Grant Date)</b> และไม่วัดใหม่ภายหลัง · ทยอยรับรู้ตลอดระยะเวลาได้สิทธิ"},
+{subj:"ac2",ch:15,std:"TFRS 13",q:"ลำดับชั้นมูลค่ายุติธรรม (Fair Value Hierarchy) ระดับ 1 หมายถึง",opts:["ราคาเสนอซื้อขายในตลาดที่มีสภาพคล่องของสินทรัพย์อย่างเดียวกัน","ข้อมูลที่สังเกตได้ทางอ้อม","ข้อมูลที่ไม่สามารถสังเกตได้","ราคาประเมินภายใน"],a:0,ex:"<b>Level 1</b> = ราคาตลาดที่มีสภาพคล่องของสินทรัพย์เดียวกัน (น่าเชื่อถือสุด) · Level 2 = สังเกตได้ทางอ้อม · Level 3 = สังเกตไม่ได้"},
+{subj:"ac2",ch:15,std:"TFRS 13",q:"FV ใช้แนวคิดราคาใด",opts:["ราคาที่จะจ่ายเพื่อซื้อ (Entry Price)","ราคาที่จะได้รับจากการขาย (Exit Price)","ราคาทุน","ราคาประเมิน"],a:1,ex:"FV = <b>Exit Price</b> = ราคาที่จะได้รับจากการขายสินทรัพย์ในรายการที่เป็นไปตามปกติระหว่างผู้ร่วมตลาด"},
+{subj:"ac2",ch:16,std:"TFRS 8",q:"ส่วนงานดำเนินงานที่ต้องรายงานแยก (Reportable Segment) ใช้เกณฑ์เชิงปริมาณใด",opts:["รายได้/กำไร/สินทรัพย์ ของส่วนงาน ≥ 10% ของยอดรวม","≥ 5%","≥ 25%","≥ 50%"],a:0,ex:"ใช้เกณฑ์ <b>10%</b> ของรายได้ หรือ กำไร(ขาดทุน) หรือ สินทรัพย์รวม · และส่วนงานที่รายงานต้องรวมกัน ≥ 75% ของรายได้ภายนอก"},
+{subj:"ac2",ch:17,std:"TAS 24",q:"รายการกับบุคคลหรือกิจการที่เกี่ยวข้องกันต้องปฏิบัติอย่างไร",opts:["เปิดเผยความสัมพันธ์และรายการเสมอ","ไม่ต้องเปิดเผยถ้าเป็นราคาตลาด","เปิดเผยเฉพาะบริษัทมหาชน","รับรู้เป็นค่าใช้จ่าย"],a:0,ex:"ต้อง<b>เปิดเผยความสัมพันธ์เสมอ</b>แม้ไม่มีรายการ · รวมผู้บริหารสำคัญ บริษัทแม่/ย่อย/ร่วม"},
+{subj:"ac2",ch:18,std:"TAS 21",q:"รายการที่เป็นเงินตราต่างประเทศ ณ วันสิ้นรอบ แปลงค่าด้วยอัตราใด (รายการที่เป็นตัวเงิน)",opts:["อัตรา ณ วันเกิดรายการ","อัตราปิด ณ วันสิ้นรอบ (Closing Rate)","อัตราเฉลี่ย","อัตราคงที่"],a:1,ex:"รายการ<b>ที่เป็นตัวเงิน</b> (Monetary) แปลงด้วย<b>อัตราปิด</b> ผลต่างเข้า P/L · รายการที่ไม่เป็นตัวเงินวัดด้วยราคาทุนใช้อัตรา ณ วันเกิดรายการ"},
+{subj:"ac2",ch:19,std:"TAS 29",q:"รายงานทางการเงินในภาวะเงินเฟ้อรุนแรง (Hyperinflation) ต้องทำอย่างไร",opts:["ปรับงบด้วยหน่วยวัดมูลค่า ณ วันสิ้นรอบ (Restate)","ใช้ราคาทุนเดิม","ไม่ต้องปรับ","แปลงเป็นเงินตราต่างประเทศ"],a:0,ex:"ต้อง<b>ปรับงบ (Restate)</b> ด้วยดัชนีราคาทั่วไปให้เป็นหน่วยวัด ณ วันสิ้นรอบ เพื่อให้เปรียบเทียบได้"},
+{subj:"ac2",ch:20,std:"TFRS 17",q:"สัญญาประกันภัยตาม TFRS 17 วัดภาระผูกพันด้วยแนวคิดหลักใด",opts:["ราคาทุนเบี้ยประกัน","กระแสเงินสดตามประมาณการ + ปรับความเสี่ยง + กำไรจากการให้บริการตามสัญญา (CSM)","ราคาตลาด","มูลค่าที่ตราไว้"],a:1,ex:"TFRS 17 ใช้ <b>Fulfilment Cash Flows + Risk Adjustment + CSM</b> (Contractual Service Margin) · CSM ทยอยรับรู้เป็นกำไรตลอดอายุสัญญา"},
+];
+
+const CH_NAMES = {
+  ac1:{1:"กรอบแนวคิด",2:"TAS 16 · PPE",3:"TAS 40 · IP",4:"TAS 23 · ต้นทุนกู้ยืม",5:"TAS 38 · ไม่มีตัวตน",6:"TAS 36 · ด้อยค่า",7:"TAS 2 · สินค้า",8:"TFRS 3 · รวมธุรกิจ",9:"TFRS 10 · งบรวม",10:"TFRS 11 · ร่วมการงาน",11:"TAS 28 · บ.ร่วม",12:"TFRS 9 · เครื่องมือเงิน",13:"TFRS 16 · เช่า",14:"TAS 37 · ประมาณการหนี้สิน",15:"TAS 12 · ภาษีรอตัด",16:"TAS 19 · ผลประโยชน์พนง."},
+  ac2:{1:"การบัญชีต้นทุน",2:"TFRS 15 · รายได้",3:"TFRS 16 · สัญญาเช่า",4:"TAS 20 · เงินอุดหนุน",5:"TAS 41 · เกษตรกรรม",6:"TAS 1 · นำเสนองบ",7:"TAS 34 · ระหว่างกาล",8:"TAS 7 · กระแสเงินสด",9:"TAS 8 · เปลี่ยนแปลงบัญชี",10:"TAS 10 · เหตุการณ์ภายหลัง",11:"TAS 33 · กำไรต่อหุ้น",12:"TFRS 7 · เปิดเผยเครื่องมือเงิน",13:"TFRS 5 · NCA ถือขาย",14:"TFRS 2 · จ่ายโดยหุ้น",15:"TFRS 13 · วัดมูลค่ายุติธรรม",16:"TFRS 8 · ส่วนงาน",17:"TAS 24 · บุคคลเกี่ยวข้อง",18:"TAS 21 · อัตราแลกเปลี่ยน",19:"TAS 29 · เงินเฟ้อรุนแรง",20:"TFRS 17 · ประกันภัย"}
+};
+
+// ===== state =====
+let cfg = {subj:'ac1', count:20, timer:true, chapters:new Set()};
+let session = {questions:[], answers:{}, idx:0, timeLeft:0, timerId:null};
+
+// ===== setup actions =====
+function setSubject(s){
+  cfg.subj=s;
+  document.getElementById('subj-ac1').classList.toggle('active', s==='ac1');
+  document.getElementById('subj-ac2').classList.toggle('active', s==='ac2');
+  cfg.chapters.clear();
+  renderChapters();
+  updateBankInfo();
+}
+function setCount(n){
+  cfg.count=n;
+  [10,20,40].forEach(c=>document.getElementById('cnt-'+c).classList.toggle('active', c===n));
+  syncTimerLabel();
+}
+function setTimer(on){
+  cfg.timer=on;
+  document.getElementById('tm-on').classList.toggle('active', on);
+  document.getElementById('tm-off').classList.toggle('active', !on);
+}
+function toggleChap(){
+  document.getElementById('chap-select').classList.toggle('open');
+}
+function renderChapters(){
+  const grid=document.getElementById('chap-grid');
+  const names=CH_NAMES[cfg.subj];
+  let html='';
+  Object.keys(names).forEach(ch=>{
+    const cnt=BANK.filter(q=>q.subj===cfg.subj && q.ch==ch).length;
+    html+=`<div class="chap-opt" data-ch="${ch}" onclick="toggleChapPick(${ch})"><div class="ck"></div><span>บท ${ch} · ${names[ch]}</span><span class="ch-std">${cnt} ข้อ</span></div>`;
+  });
+  grid.innerHTML=html;
+  updateChapSummary();
+}
+function toggleChapPick(ch){
+  if(cfg.chapters.has(ch)) cfg.chapters.delete(ch);
+  else cfg.chapters.add(ch);
+  const el=document.querySelector(`.chap-opt[data-ch="${ch}"]`);
+  el.classList.toggle('on', cfg.chapters.has(ch));
+  el.querySelector('.ck').textContent = cfg.chapters.has(ch)?'✓':'';
+  updateChapSummary();
+}
+function updateChapSummary(){
+  const s=document.getElementById('chap-summary');
+  s.textContent = cfg.chapters.size===0 ? 'ทุกบท ▾' : `${cfg.chapters.size} บท ▾`;
+}
+function syncTimerLabel(){ /* reserved */ }
+function updateBankInfo(){
+  const total=BANK.filter(q=>q.subj===cfg.subj).length;
+  document.getElementById('bank-info').textContent = `คลังข้อสอบ ${cfg.subj.toUpperCase()} ปัจจุบัน: ${total} ข้อ (เพิ่มได้เรื่อยๆ)`;
+}
+
+// ===== start quiz =====
+function startQuiz(){
+  let pool = BANK.filter(q=>q.subj===cfg.subj);
+  if(cfg.chapters.size>0) pool = pool.filter(q=>cfg.chapters.has(q.ch));
+  if(pool.length===0){ alert('ยังไม่มีข้อสอบในบทที่เลือก ลองเลือกบทอื่นหรือเลือกทุกบท'); return; }
+  // shuffle
+  pool = pool.slice();
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+  const n = Math.min(cfg.count, pool.length);
+  session.questions = pool.slice(0,n);
+  session.answers={}; session.idx=0;
+  // เวลา: 1.5 นาที/ข้อ
+  session.timeLeft = cfg.timer ? n*90 : 0;
+
+  document.getElementById('setup').style.display='none';
+  document.getElementById('result').classList.remove('active');
+  document.getElementById('quiz-wrap').classList.add('active');
+  document.getElementById('tot-q').textContent=n;
+  renderQuestions();
+  if(cfg.timer){ startTimer(); document.getElementById('timer').style.display='flex'; }
+  else { document.getElementById('timer').style.display='none'; }
+  updateProgress();
+  scrollTop();
+}
+
+function renderQuestions(){
+  const quiz=document.getElementById('quiz');
+  quiz.innerHTML='';
+  session.questions.forEach((q,i)=>{
+    const card=document.createElement('div');
+    card.className='q-card'; card.id='qc'+i;
+    let optsHtml='';
+    q.opts.forEach((opt,oi)=>{
+      const key=String.fromCharCode(65+oi);
+      optsHtml+=`<div class="opt" data-q="${i}" data-o="${oi}" onclick="pick(${i},${oi})"><div class="opt-key">${key}</div><div class="opt-body">${opt}</div></div>`;
+    });
+    card.innerHTML=
+      `<div class="q-meta"><span class="q-tag">บท ${q.ch}</span><span class="q-tag std">${q.std}</span><span class="q-num">#${i+1}</span></div>`+
+      `<div class="q-text">${q.q}</div><div class="opts">${optsHtml}</div>`+
+      `<div class="explain" id="ex${i}"><span class="ex-label">💡 คำอธิบาย</span>${q.ex}</div>`;
+    quiz.appendChild(card);
+  });
+}
+
+function pick(qi,oi){
+  if(session.answers.hasOwnProperty(qi)) return;
+  const q=session.questions[qi];
+  session.answers[qi]=oi;
+  const card=document.getElementById('qc'+qi);
+  card.querySelectorAll('.opt').forEach((el,idx)=>{
+    el.classList.add('disabled');
+    if(idx===q.a) el.classList.add('correct');
+    else if(idx===oi) el.classList.add('wrong');
+    else el.classList.add('dimmed');
+  });
+  document.getElementById('ex'+qi).classList.add('show');
+  updateProgress();
+}
+
+function updateProgress(){
+  const done=Object.keys(session.answers).length;
+  const correct=Object.entries(session.answers).filter(([qi,oi])=>session.questions[qi].a===oi).length;
+  document.getElementById('cur-q').textContent=Math.min(done+1,session.questions.length);
+  document.getElementById('cur-correct').textContent=correct;
+  document.getElementById('prog-fill').style.width=(done/session.questions.length*100)+'%';
+}
+
+// ===== timer =====
+function startTimer(){
+  clearInterval(session.timerId);
+  updateTimerDisplay();
+  session.timerId=setInterval(()=>{
+    session.timeLeft--;
+    updateTimerDisplay();
+    if(session.timeLeft<=0){ clearInterval(session.timerId); finishQuiz(true); }
+  },1000);
+}
+function updateTimerDisplay(){
+  const m=Math.floor(session.timeLeft/60), s=session.timeLeft%60;
+  const el=document.getElementById('timer');
+  el.textContent=`⏱️ ${m}:${String(s).padStart(2,'0')}`;
+  el.classList.toggle('warn', session.timeLeft<=60);
+}
+
+// ===== finish =====
+function finishQuiz(timeUp){
+  clearInterval(session.timerId);
+  const total=session.questions.length;
+  const correct=Object.entries(session.answers).filter(([qi,oi])=>session.questions[qi].a===oi).length;
+  const pct=Math.round(correct/total*100);
+  document.getElementById('quiz-wrap').classList.remove('active');
+  const res=document.getElementById('result');
+  res.classList.add('active');
+  document.getElementById('res-big').textContent=pct+'%';
+  document.getElementById('res-sub').textContent=`${correct}/${total} ข้อ`;
+  document.getElementById('res-title').textContent = timeUp?'หมดเวลา!':'ทำเสร็จแล้ว!';
+  const subjName = cfg.subj==='ac1'?'การบัญชี 1':'การบัญชี 2';
+  document.getElementById('res-detail').textContent=`${subjName} · ${total} ข้อ${cfg.timer?' · จับเวลา':''}`;
+  // ring
+  const circ=439.6;
+  document.getElementById('ring-fg').style.strokeDashoffset=circ-(circ*pct/100);
+  document.getElementById('ring-fg').style.stroke = pct>=60?'#22c55e':(pct>=40?'#fbbf24':'#ef4444');
+  // grade
+  const gw=document.getElementById('res-grade-wrap');
+  if(pct>=60) gw.innerHTML='<span class="res-grade pass">✓ ผ่านเกณฑ์ (≥60%)</span>';
+  else gw.innerHTML='<span class="res-grade fail">ยังไม่ผ่าน — สู้ต่อ!</span>';
+  // review
+  buildReview();
+  scrollTop();
+}
+
+function buildReview(){
+  const rl=document.getElementById('review-list');
+  let html='<h3 style="font-size:16px;margin-bottom:12px;color:var(--ink)">เฉลยรายข้อ</h3>';
+  session.questions.forEach((q,i)=>{
+    const picked=session.answers[i];
+    const ok=picked===q.a;
+    const pickedTxt = picked!==undefined ? String.fromCharCode(65+picked)+'. '+q.opts[picked] : 'ไม่ได้ตอบ';
+    html+=`<div class="review-item"><div class="ri-q">#${i+1} (บท ${q.ch}) ${q.q}</div>`+
+      `<div class="ri-status ${ok?'ok':'no'}">${ok?'✓ ถูก':'✕ ผิด'}</div>`+
+      `<div class="ri-ans">คุณตอบ: ${pickedTxt}</div>`+
+      (ok?'':`<div class="ri-ans" style="color:#86efac">เฉลย: ${String.fromCharCode(65+q.a)}. ${q.opts[q.a]}</div>`)+
+      `<div class="ri-ans" style="margin-top:6px;color:#dde6f5">${q.ex}</div></div>`;
+  });
+  rl.innerHTML=html;
+}
+function toggleReview(){
+  const rl=document.getElementById('review-list');
+  rl.style.display = rl.style.display==='none'?'block':'none';
+}
+
+function quitQuiz(){
+  if(!confirm('ออกจากการทำข้อสอบ? คะแนนจะไม่ถูกบันทึก')) return;
+  clearInterval(session.timerId);
+  goSetup();
+}
+function restart(){ goSetup(); }
+function goSetup(){
+  clearInterval(session.timerId);
+  document.getElementById('quiz-wrap').classList.remove('active');
+  document.getElementById('result').classList.remove('active');
+  document.getElementById('setup').style.display='block';
+  document.getElementById('review-list').style.display='none';
+  scrollTop();
+}
+function quickStart(){ goSetup(); startQuiz(); }
+function scrollTop(){ window.scrollTo({top:0,behavior:'smooth'}); }
+
+// init
+renderChapters();
+updateBankInfo();
+</script>
+</body>
+</html>

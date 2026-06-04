@@ -1,0 +1,23 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Local backups
+*.backup
+*.backup*.html
+*.placeholder-backup.html
+
+# Office source files (don't deploy — use HTML versions)
+*.docx
+*.xlsx
+*.pptx
+
+# Test / generated files
+gemini-code-*.html
+zi58FZzR

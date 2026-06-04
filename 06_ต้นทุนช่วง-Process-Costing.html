@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>การบัญชีต้นทุนช่วง | อ.สมศักดิ์</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'IBM Plex Sans Thai',sans-serif;background:#eef2f7;color:#1a1f2b;line-height:1.6;padding:16px}
+.wrap{max-width:820px;margin:0 auto}
+header{color:#fff;padding:22px;border-radius:14px;text-align:center;margin-bottom:14px}
+header h1{font-size:21px;font-weight:700}
+header p{font-size:13.5px;opacity:.92;margin-top:3px}
+.plan{display:inline-block;margin-top:9px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);
+border-radius:20px;padding:5px 14px;font-size:12.5px;font-weight:600}
+.scorebar{position:sticky;top:8px;z-index:10;background:#fff;border-radius:12px;padding:14px 18px;
+margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,.1);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.scorebar .big{font-size:22px;font-weight:700}
+.scorebar .l{font-size:12px;color:#6b7280}
+.card{background:#fff;border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 1px 5px rgba(0,0,0,.07)}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:10px;color:#fff;margin-bottom:6px}
+.ptitle{font-size:17px;font-weight:700;margin-bottom:8px}
+.stmt{background:#f4f6f9;border-left:4px solid #8E44AD;padding:11px 14px;border-radius:6px;font-size:14px;margin-bottom:14px}
+.blank{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:9px}
+.blank label{flex:1;min-width:230px;font-size:14.5px}
+.blank input{width:150px;padding:8px 10px;border:1.5px solid #d6dee8;border-radius:8px;font-family:inherit;font-size:14px;text-align:right}
+.blank input:focus{outline:none;border-color:#8E44AD}
+.blank input.ok{background:#d6f0db;border-color:#2e9e44}
+.blank input.no{background:#f8d7da;border-color:#c0392b}
+.fb{font-size:13px;font-weight:600;min-width:90px}
+.fb.ok{color:#2e9e44}.fb.no{color:#c0392b}
+.hint{font-size:12px;color:#8a93a3;display:none;width:100%;padding-left:4px}
+.hint.show{display:block}
+.btn{color:#fff;border:none;border-radius:9px;padding:9px 20px;font-family:inherit;
+font-size:14px;font-weight:600;cursor:pointer;margin-top:8px}
+.btn.sec{background:#fff;border:1.5px solid currentColor}
+.explain{margin-top:12px;background:#fff8e6;border-left:4px solid #e0a800;padding:11px 14px;border-radius:6px;font-size:13.5px;display:none}
+.explain.show{display:block}
+.explain b{color:#9a6b00}
+.nav{font-size:12.5px;color:#6b7280;text-align:center;margin-bottom:14px}
+footer{text-align:center;font-size:12px;color:#8a93a3;padding:16px}
+header{background:linear-gradient(135deg,#8B5A00,#D68910)}
+.tag{background:#8B5A00}
+.scorebar .big{color:#8B5A00}
+.btn{background:#8B5A00}
+.btn.sec{color:#8B5A00}
+.stmt{border-left-color:#D68910}
+.blank input:focus{border-color:#D68910}
+</style></head><body>
+<div class="wrap">
+<a href="00_ศูนย์รวมติว-CPA.html" style="display:inline-block;margin-bottom:12px;padding:7px 14px;background:#8E44AD;color:#fff;border-radius:8px;text-decoration:none;font-weight:700;font-size:13.5px">&larr; กลับศูนย์รวมติว</a>
+
+<header>
+<h1>การบัญชีต้นทุนช่วง</h1>
+<p>การบัญชี 2 — Process Costing | แบบทดสอบคำนวณ โดย อ.สมศักดิ์</p>
+<div class="plan">\u{1F4C5} ตามตารางอ่าน: สัปดาห์ 5 (22–28 มิ.ย.) \u00b7 แนะนำทำ 25 มิ.ย.</div>
+</header>
+<div class="scorebar">
+<div><span class="big" id="score">0</span><span class="l"> / 16 ช่อง</span></div>
+<div><span class="l">ความแม่น </span><span class="big" id="pct" style="font-size:18px">0%</span></div>
+<button class="btn" onclick="checkAll()">ตรวจคำตอบทั้งหมด</button>
+</div>
+<div class="nav">2 โจทย์ · 16 ช่อง — ข้อ 1 · ข้อ 2</div>
+<div id="quiz"></div>
+<footer>การบัญชีต้นทุนช่วง \u2014 ไฟล์ 06_ต้นทุนช่วง-Process-Costing.html \u00b7 ชุดติว CPA โดย อ.สมศักดิ์</footer>
+</div>
+<script>
+const SUBJ="AC2";
+const PROBLEMS=[{"title": "ข้อ 1 — ต้นทุนช่วง วิธี FIFO (บริษัทเอก)", "stmt": "WIP ต้นงวด 4,200 หน่วย (DM 25%, CC 20%) | เริ่มผลิต 35,000 | WIP ปลายงวด 5,200 (DM 30%, CC 25%) | ของเสียรวม 3,500 | ของเสียปกติ 5% ของหน่วยดีโอนออก | ต้นทุนระหว่างงวด: DM 483,140, ค่าแรง DL 578,750 | OH คิดอัตรา 2.9 เท่าของ DL", "blanks": [{"label": "หน่วยดีโอนออก (หน่วย)", "ans": 30500, "tol": 0, "hint": "(4,200+35,000) − 5,200 − 3,500"}, {"label": "หน่วยเริ่มและเสร็จในงวด (หน่วย)", "ans": 26300, "tol": 0, "hint": "39,200 − 5,200 − 3,500 − 4,200"}, {"label": "หน่วยเสียปกติ (หน่วย)", "ans": 1525, "tol": 0, "hint": "5% × 30,500"}, {"label": "หน่วยเสียไม่ปกติ (หน่วย)", "ans": 1975, "tol": 0, "hint": "3,500 − 1,525"}, {"label": "หน่วยเทียบเท่า DM (หน่วย)", "ans": 34510, "tol": 0, "hint": "4,200×0.75 + 26,300 + 1,525 + 1,975 + 5,200×0.30"}, {"label": "หน่วยเทียบเท่า CC (หน่วย)", "ans": 34460, "tol": 0, "hint": "4,200×0.80 + 26,300 + 1,525 + 1,975 + 5,200×0.25"}, {"label": "ต้นทุน CC ที่เกิดในงวด (บาท)", "ans": 2257125, "tol": 0, "hint": "578,750 × 3.9 (DL + OH 2.9 เท่า)"}, {"label": "ต้นทุนต่อหน่วย DM (บาท)", "ans": 14.0, "tol": 0.05, "hint": "483,140 ÷ 34,510"}, {"label": "ต้นทุนต่อหน่วย CC (บาท)", "ans": 65.5, "tol": 0.05, "hint": "2,257,125 ÷ 34,460"}, {"label": "ต้นทุนต่อหน่วยรวม (บาท)", "ans": 79.5, "tol": 0.05, "hint": "14.00 + 65.50"}], "exp": "FIFO: ดีโอนออก 30,500 | เสียปกติ 1,525 | เสียไม่ปกติ 1,975 | EU DM 34,510, CC 34,460 | CC = 2,257,125 | ต้นทุน/หน่วย 14.00 + 65.50 = 79.50"}, {"title": "ข้อ 2 — ต้นทุนช่วง วิธีถัวเฉลี่ยถ่วงน้ำหนัก", "stmt": "WIP ต้นงวด 2,000 หน่วย | เริ่มผลิต 18,000 | โอนออก 16,000 | WIP ปลายงวด 4,000 (วัตถุดิบ 100%, ค่าแปลงสภาพ 50%) | ไม่มีของเสีย | ต้นทุนวัตถุดิบรวม = 360,000 | ต้นทุนค่าแปลงสภาพรวม = 288,000", "blanks": [{"label": "หน่วยเทียบเท่าวัตถุดิบ (หน่วย)", "ans": 20000, "tol": 0, "hint": "16,000 + 4,000×100%"}, {"label": "หน่วยเทียบเท่าค่าแปลงสภาพ (หน่วย)", "ans": 18000, "tol": 0, "hint": "16,000 + 4,000×50%"}, {"label": "ต้นทุนต่อหน่วยวัตถุดิบ (บาท)", "ans": 18.0, "tol": 0.01, "hint": "360,000 ÷ 20,000"}, {"label": "ต้นทุนต่อหน่วยค่าแปลงสภาพ (บาท)", "ans": 16.0, "tol": 0.01, "hint": "288,000 ÷ 18,000"}, {"label": "ต้นทุนสินค้าที่โอนออก (บาท)", "ans": 544000, "tol": 0, "hint": "16,000 × (18 + 16)"}, {"label": "ต้นทุน WIP ปลายงวด (บาท)", "ans": 104000, "tol": 0, "hint": "4,000×18 + 2,000×16"}], "exp": "ถัวเฉลี่ย: EU วัตถุดิบ 20,000, ค่าแปลงสภาพ 18,000 | ต้นทุน/หน่วย 18.00 + 16.00 = 34.00 | โอนออก 544,000 | WIP ปลาย 104,000 | รวม 648,000 ✓"}];
+const quiz=document.getElementById('quiz');
+PROBLEMS.forEach((p,pi)=>{
+  const card=document.createElement('div');
+  card.className='card';
+  let blanksHtml='';
+  p.blanks.forEach((b,bi)=>{
+    blanksHtml+='<div class="blank">'+
+      '<label>'+(bi+1)+'. '+b.label+'</label>'+
+      '<input type="text" inputmode="text" id="in_'+pi+'_'+bi+'" placeholder="กรอกตัวเลข">'+
+      '<span class="fb" id="fb_'+pi+'_'+bi+'"></span>'+
+      '<span class="hint" id="ht_'+pi+'_'+bi+'">\u{1F4A1} '+b.hint+'</span>'+
+      '</div>';
+  });
+  card.innerHTML='<span class="tag">'+SUBJ+'</span>'+
+    '<div class="ptitle">'+p.title+'</div>'+
+    '<div class="stmt">'+p.stmt+'</div>'+
+    blanksHtml+
+    '<button class="btn" onclick="checkP('+pi+')">ตรวจข้อนี้</button> '+
+    '<button class="btn sec" onclick="showHint('+pi+')">ดูคำใบ้</button>'+
+    '<div class="explain" id="ex_'+pi+'"><b>เฉลย:</b> '+p.exp+'</div>';
+  quiz.appendChild(card);
+});
+function parseNum(s){ if(!s) return null; const n=parseFloat(s.replace(/,/g,'').trim()); return isNaN(n)?null:n; }
+function checkP(pi){
+  const p=PROBLEMS[pi];
+  p.blanks.forEach((b,bi)=>{
+    const inp=document.getElementById('in_'+pi+'_'+bi);
+    const fb=document.getElementById('fb_'+pi+'_'+bi);
+    const v=parseNum(inp.value);
+    inp.classList.remove('ok','no');
+    if(v===null){ fb.textContent='\u2014'; fb.className='fb'; return; }
+    if(Math.abs(v-b.ans)<=b.tol){
+      inp.classList.add('ok'); fb.textContent='\u2713 \u0E16\u0E39\u0E01'; fb.className='fb ok';
+    }else{
+      inp.classList.add('no'); fb.textContent='\u2717 \u0E17\u0E35\u0E48\u0E16\u0E39\u0E01: '+b.ans.toLocaleString(); fb.className='fb no';
+    }
+  });
+  document.getElementById('ex_'+pi).classList.add('show');
+  updateScore();
+}
+function checkAll(){ PROBLEMS.forEach((p,pi)=>checkP(pi)); window.scrollTo(0,0); }
+function showHint(pi){
+  PROBLEMS[pi].blanks.forEach((b,bi)=>{
+    document.getElementById('ht_'+pi+'_'+bi).classList.toggle('show');
+  });
+}
+function updateScore(){
+  let correct=0,total=0;
+  PROBLEMS.forEach((p,pi)=>{
+    p.blanks.forEach((b,bi)=>{
+      total++;
+      const inp=document.getElementById('in_'+pi+'_'+bi);
+      if(inp.classList.contains('ok')) correct++;
+    });
+  });
+  document.getElementById('score').textContent=correct;
+  document.getElementById('pct').textContent=Math.round(correct/total*100)+'%';
+}
+</script>
+</body></html>

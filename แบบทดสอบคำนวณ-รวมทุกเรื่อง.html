@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แบบทดสอบคำนวณ CPA — AC1 + AC2 | อ.สมศักดิ์</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'IBM Plex Sans Thai',sans-serif;background:#eef2f7;color:#1a1f2b;line-height:1.6;padding:16px}
+.wrap{max-width:820px;margin:0 auto}
+header{background:linear-gradient(135deg,#5B2C8D,#8E44AD);color:#fff;padding:24px;border-radius:14px;text-align:center;margin-bottom:16px}
+header h1{font-size:22px;font-weight:700}
+header p{font-size:14px;opacity:.9;margin-top:4px}
+.scorebar{position:sticky;top:8px;z-index:10;background:#fff;border-radius:12px;padding:14px 18px;
+margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,.1);display:flex;justify-content:space-between;align-items:center}
+.scorebar .big{font-size:22px;font-weight:700;color:#5B2C8D}
+.scorebar .l{font-size:12px;color:#6b7280}
+.card{background:#fff;border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 1px 5px rgba(0,0,0,.07)}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:10px;color:#fff;margin-bottom:6px}
+.tag.AC1{background:#1F4E79}.tag.AC2{background:#1F6E4E}
+.ptitle{font-size:17px;font-weight:700;margin-bottom:8px}
+.stmt{background:#f4f6f9;border-left:4px solid #8E44AD;padding:11px 14px;border-radius:6px;font-size:14px;margin-bottom:14px}
+.blank{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:9px}
+.blank label{flex:1;min-width:230px;font-size:14.5px}
+.blank input{width:150px;padding:8px 10px;border:1.5px solid #d6dee8;border-radius:8px;font-family:inherit;font-size:14px;text-align:right}
+.blank input:focus{outline:none;border-color:#8E44AD}
+.blank input.ok{background:#d6f0db;border-color:#2e9e44}
+.blank input.no{background:#f8d7da;border-color:#c0392b}
+.fb{font-size:13px;font-weight:600;min-width:90px}
+.fb.ok{color:#2e9e44}.fb.no{color:#c0392b}
+.hint{font-size:12px;color:#8a93a3;display:none;width:100%;padding-left:4px}
+.hint.show{display:block}
+.btn{background:#8E44AD;color:#fff;border:none;border-radius:9px;padding:9px 20px;font-family:inherit;
+font-size:14px;font-weight:600;cursor:pointer;margin-top:8px}
+.btn.sec{background:#fff;color:#8E44AD;border:1.5px solid #8E44AD}
+.explain{margin-top:12px;background:#fff8e6;border-left:4px solid #e0a800;padding:11px 14px;border-radius:6px;font-size:13.5px;display:none}
+.explain.show{display:block}
+.explain b{color:#9a6b00}
+footer{text-align:center;font-size:12px;color:#8a93a3;padding:16px}
+</style></head><body>
+<div class="wrap">
+<a href="00_ศูนย์รวมติว-CPA.html" style="display:inline-block;margin-bottom:12px;padding:7px 14px;background:#8E44AD;color:#fff;border-radius:8px;text-decoration:none;font-weight:700;font-size:13.5px">&larr; กลับศูนย์รวมติว</a>
+
+<header>
+<h1>แบบทดสอบคำนวณ CPA</h1>
+<p>การบัญชี 1 + การบัญชี 2 — ทดสอบความเข้าใจการคำนวณ | โดย อ.สมศักดิ์</p>
+</header>
+<div class="scorebar">
+<div><span class="big" id="score">0</span><span class="l"> / 26 ช่อง</span></div>
+<div><span class="l">ความแม่น </span><span class="big" id="pct" style="font-size:18px">0%</span></div>
+<button class="btn" onclick="checkAll()">ตรวจคำตอบทั้งหมด</button>
+</div>
+<div id="quiz"></div>
+<footer>แบบทดสอบคำนวณ CPA AC1+AC2 — กรอกตัวเลขแล้วกดตรวจ | อ.สมศักดิ์</footer>
+</div>
+<script>
+const PROBLEMS=[{"subj": "AC1", "title": "ข้อ 1 — ค่าความนิยม (TFRS 3)", "stmt": "บริษัท A ซื้อหุ้น 80% ของบริษัท B | จ่ายเงินสด 800 ล้านบาท | มูลค่ายุติธรรมของหุ้น NCI 20% = 180 ล้านบาท | มูลค่ายุติธรรมของสินทรัพย์สุทธิที่ระบุได้ = 740 ล้านบาท", "blanks": [{"label": "ค่าความนิยม วิธี Full Goodwill (ล้านบาท)", "ans": 240, "tol": 0, "hint": "(800 + 180) − 740"}, {"label": "NCI วิธี Partial Goodwill (ล้านบาท)", "ans": 148, "tol": 0, "hint": "20% × 740"}, {"label": "ค่าความนิยม วิธี Partial Goodwill (ล้านบาท)", "ans": 208, "tol": 0, "hint": "(800 + 148) − 740"}], "exp": "Full: (800+180)−740=240 | Partial: NCI=20%×740=148 → (800+148)−740=208 | ผลต่าง 32 = ส่วน Goodwill ของ NCI"}, {"subj": "AC1", "title": "ข้อ 2 — ภาษีเงินได้รอตัดบัญชี (TAS 12)", "stmt": "เครื่องจักรราคาทุน 100 ล้านบาท | ค่าเสื่อมสะสมทางบัญชี 20 | ค่าเสื่อมสะสมทางภาษี 30 | อัตราภาษี 20%", "blanks": [{"label": "มูลค่าตามบัญชี CA (ล้านบาท)", "ans": 80, "tol": 0, "hint": "100 − 20"}, {"label": "ฐานภาษี TB (ล้านบาท)", "ans": 70, "tol": 0, "hint": "100 − 30"}, {"label": "ผลแตกต่างชั่วคราว (ล้านบาท)", "ans": 10, "tol": 0, "hint": "CA − TB"}, {"label": "หนี้สินภาษีเงินได้รอตัด DTL (ล้านบาท)", "ans": 2, "tol": 0, "hint": "10 × 20%"}], "exp": "CA 80 > TB 70 → ผลแตกต่าง 10 (Taxable) → DTL = 10 × 20% = 2"}, {"subj": "AC1", "title": "ข้อ 3 — สัญญาเช่า ผู้เช่า (TFRS 16)", "stmt": "เช่าเครื่องจักร 3 ปี ค่าเช่า 100,000 บาท/ปี (จ่ายสิ้นปี) | อัตราดอกเบี้ย 6% | ต้นทุนทางตรงเริ่มแรก 10,000 บาท | PV รวม 3 ปี = 2.6730", "blanks": [{"label": "หนี้สินตามสัญญาเช่า ณ วันเริ่ม (บาท)", "ans": 267300, "tol": 0, "hint": "100,000 × 2.6730"}, {"label": "สินทรัพย์สิทธิการใช้ ROU (บาท)", "ans": 277300, "tol": 0, "hint": "267,300 + 10,000"}, {"label": "ค่าเสื่อมราคา ROU ต่อปี (บาท)", "ans": 92433, "tol": 1, "hint": "277,300 ÷ 3"}, {"label": "ดอกเบี้ยจ่ายปีที่ 1 (บาท)", "ans": 16038, "tol": 0, "hint": "267,300 × 6%"}, {"label": "ตัดเงินต้นปีที่ 1 (บาท)", "ans": 83962, "tol": 0, "hint": "100,000 − 16,038"}], "exp": "Lease Liability = PV ค่าเช่า = 267,300 | ROU = 267,300 + IDC 10,000 = 277,300 | ค่าเสื่อม = 277,300/3 ≈ 92,433 | ดอกเบี้ย = 267,300×6% = 16,038 | ตัดต้น = 100,000−16,038 = 83,962"}, {"subj": "AC2", "title": "ข้อ 4 — ต้นทุนช่วง FIFO (บริษัทเอก)", "stmt": "WIP ต้นงวด 4,200 หน่วย (DM 25%, CC 20%) | เริ่มผลิต 35,000 | WIP ปลายงวด 5,200 (DM 30%, CC 25%) | ของเสียรวม 3,500 | ของเสียปกติ 5% ของหน่วยดีโอนออก | ต้นทุนระหว่างงวด: DM 483,140, CC (DL) 578,750 | OH คิดอัตรา 2.9 เท่าของ DL", "blanks": [{"label": "หน่วยดีโอนออก (หน่วย)", "ans": 30500, "tol": 0, "hint": "(4,200+35,000) − 5,200 − 3,500"}, {"label": "หน่วยเริ่มและเสร็จในงวด (หน่วย)", "ans": 26300, "tol": 0, "hint": "39,200 − 5,200 − 3,500 − 4,200"}, {"label": "หน่วยเสียปกติ (หน่วย)", "ans": 1525, "tol": 0, "hint": "5% × 30,500"}, {"label": "หน่วยเสียไม่ปกติ (หน่วย)", "ans": 1975, "tol": 0, "hint": "3,500 − 1,525"}, {"label": "หน่วยเทียบเท่า DM (หน่วย)", "ans": 34510, "tol": 0, "hint": "4,200×0.75 + 26,300 + 1,525 + 1,975 + 5,200×0.30"}, {"label": "หน่วยเทียบเท่า CC (หน่วย)", "ans": 34460, "tol": 0, "hint": "4,200×0.80 + 26,300 + 1,525 + 1,975 + 5,200×0.25"}, {"label": "ต้นทุน CC ที่เกิดในงวด (บาท)", "ans": 2257125, "tol": 0, "hint": "578,750 × 3.9 (DL + OH 2.9 เท่า)"}, {"label": "ต้นทุนต่อหน่วย DM (บาท)", "ans": 14.0, "tol": 0.05, "hint": "483,140 ÷ 34,510"}, {"label": "ต้นทุนต่อหน่วย CC (บาท)", "ans": 65.5, "tol": 0.05, "hint": "2,257,125 ÷ 34,460 (ปัด 2 ตำแหน่ง)"}, {"label": "ต้นทุนต่อหน่วยรวม (บาท)", "ans": 79.5, "tol": 0.05, "hint": "14.00 + 65.50"}], "exp": "FIFO: หน่วยดีโอนออก 30,500 | เสียปกติ 5%×30,500=1,525 | เสียไม่ปกติ 3,500−1,525=1,975 | EU DM=34,510, CC=34,460 | CC incurred = 578,750×3.9=2,257,125 | ต้นทุน/หน่วย DM 14.00 + CC 65.50 = 79.50"}, {"subj": "AC2", "title": "ข้อ 5 — กำไรต่อหุ้น Basic EPS (TAS 33)", "stmt": "กำไรสุทธิ 2,400,000 บาท | เงินปันผลหุ้นบุริมสิทธิ 400,000 บาท | หุ้นสามัญต้นปี 100,000 หุ้น | 1 ก.ค. ออกหุ้นเพิ่ม (รับเงินสด) 24,000 หุ้น", "blanks": [{"label": "หุ้นสามัญถัวเฉลี่ยถ่วงน้ำหนัก (หุ้น)", "ans": 112000, "tol": 0, "hint": "100,000 + 24,000 × 6/12"}, {"label": "Basic EPS (บาท/หุ้น)", "ans": 17.86, "tol": 0.02, "hint": "(2,400,000 − 400,000) ÷ 112,000"}], "exp": "หุ้นถัวเฉลี่ย = 100,000 + 24,000×(6/12) = 112,000 | Basic EPS = (2,400,000−400,000)/112,000 = 17.86"}, {"subj": "AC2", "title": "ข้อ 6 — งบกระแสเงินสด ดำเนินงาน (TAS 7)", "stmt": "กำไรก่อนภาษี 500,000 | ค่าเสื่อมราคา 80,000 | กำไรจากการขายเครื่องจักร 20,000 | ลูกหนี้เพิ่ม 30,000 | สินค้าคงเหลือลด 15,000 | เจ้าหนี้เพิ่ม 25,000 | จ่ายภาษีเงินได้ 40,000", "blanks": [{"label": "เงินสดจากดำเนินงานก่อนภาษี (บาท)", "ans": 570000, "tol": 0, "hint": "500,000+80,000−20,000−30,000+15,000+25,000"}, {"label": "กระแสเงินสดสุทธิจากกิจกรรมดำเนินงาน (บาท)", "ans": 530000, "tol": 0, "hint": "570,000 − 40,000"}], "exp": "กำไร 500,000 +ค่าเสื่อม 80,000 −กำไรขาย 20,000 −ลูกหนี้เพิ่ม 30,000 +สินค้าลด 15,000 +เจ้าหนี้เพิ่ม 25,000 = 570,000 −ภาษี 40,000 = 530,000"}];
+const quiz=document.getElementById('quiz');
+PROBLEMS.forEach((p,pi)=>{
+  const card=document.createElement('div');
+  card.className='card';
+  let blanksHtml='';
+  p.blanks.forEach((b,bi)=>{
+    blanksHtml+='<div class="blank">'+
+      '<label>'+(bi+1)+'. '+b.label+'</label>'+
+      '<input type="text" inputmode="decimal" id="in_'+pi+'_'+bi+'" placeholder="กรอกตัวเลข">'+
+      '<span class="fb" id="fb_'+pi+'_'+bi+'"></span>'+
+      '<span class="hint" id="ht_'+pi+'_'+bi+'">💡 '+b.hint+'</span>'+
+      '</div>';
+  });
+  card.innerHTML='<span class="tag '+p.subj+'">'+p.subj+'</span>'+
+    '<div class="ptitle">'+p.title+'</div>'+
+    '<div class="stmt">'+p.stmt+'</div>'+
+    blanksHtml+
+    '<button class="btn" onclick="checkP('+pi+')">ตรวจข้อนี้</button> '+
+    '<button class="btn sec" onclick="showHint('+pi+')">ดูคำใบ้</button>'+
+    '<div class="explain" id="ex_'+pi+'"><b>เฉลย:</b> '+p.exp+'</div>';
+  quiz.appendChild(card);
+});
+function parseNum(s){ if(!s) return null; const n=parseFloat(s.replace(/,/g,'').trim()); return isNaN(n)?null:n; }
+function checkP(pi){
+  const p=PROBLEMS[pi];
+  p.blanks.forEach((b,bi)=>{
+    const inp=document.getElementById('in_'+pi+'_'+bi);
+    const fb=document.getElementById('fb_'+pi+'_'+bi);
+    const v=parseNum(inp.value);
+    inp.classList.remove('ok','no');
+    if(v===null){ fb.textContent='—'; fb.className='fb'; return; }
+    if(Math.abs(v-b.ans)<=b.tol){
+      inp.classList.add('ok'); fb.textContent='✓ ถูก'; fb.className='fb ok';
+    }else{
+      inp.classList.add('no'); fb.textContent='✗ ที่ถูก: '+b.ans.toLocaleString(); fb.className='fb no';
+    }
+  });
+  document.getElementById('ex_'+pi).classList.add('show');
+  updateScore();
+}
+function checkAll(){ PROBLEMS.forEach((p,pi)=>checkP(pi)); window.scrollTo(0,0); }
+function showHint(pi){
+  PROBLEMS[pi].blanks.forEach((b,bi)=>{
+    document.getElementById('ht_'+pi+'_'+bi).classList.toggle('show');
+  });
+}
+function updateScore(){
+  let correct=0,total=0;
+  PROBLEMS.forEach((p,pi)=>{
+    p.blanks.forEach((b,bi)=>{
+      total++;
+      const inp=document.getElementById('in_'+pi+'_'+bi);
+      if(inp.classList.contains('ok')) correct++;
+    });
+  });
+  document.getElementById('score').textContent=correct;
+  document.getElementById('pct').textContent=Math.round(correct/total*100)+'%';
+}
+</script>
+</body></html>

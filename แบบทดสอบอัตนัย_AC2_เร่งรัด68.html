@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>โจทย์อัตนัย AC2 เร่งรัด 3/2568</title>
+<style>
+  :root{
+    --primary:#7c3aed; --accent:#0891b2; --bg:#fafaf9; --card:#ffffff;
+    --correct:#10b981; --line:#e5e7eb; --gray:#6b7280;
+    --problem-bg:#f3f4f6; --solution-bg:#ecfdf5;
+  }
+  *{box-sizing:border-box}
+  body{font-family:'Sarabun',-apple-system,'Segoe UI',Tahoma,sans-serif;margin:0;background:var(--bg);color:#111827;line-height:1.6}
+  header{background:linear-gradient(135deg,#7c3aed 0%,#0891b2 100%);color:white;padding:18px 16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+  header h1{margin:0;font-size:1.4em}
+  header .sub{opacity:.9;margin-top:4px;font-size:.92em}
+  .container{max-width:920px;margin:0 auto;padding:14px 12px 80px}
+  .controls{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:50;border-bottom:1px solid var(--line)}
+  .nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center}
+  .nav button,.nav select{padding:8px 12px;border:1px solid #d1d5db;background:white;border-radius:8px;font-size:14px;cursor:pointer;font-family:inherit}
+  .nav button:hover{background:#f3f4f6}
+  .nav button.primary{background:var(--primary);color:white;border-color:var(--primary)}
+  .chapter-title{background:white;border-left:4px solid var(--primary);padding:12px 14px;margin:14px 0 8px;border-radius:0 8px 8px 0;font-weight:700;color:var(--primary);font-size:1.1em}
+  .problem{background:var(--card);padding:16px 18px;margin:12px 0;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.05);border:1px solid var(--line)}
+  .problem-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+  .problem-num{font-weight:700;color:var(--primary);min-width:42px}
+  .problem-title{flex:1;font-weight:600;font-size:1.05em}
+  .problem-ref{font-size:.85em;color:var(--gray);background:#f1f5f9;padding:3px 10px;border-radius:6px;white-space:nowrap}
+  .problem-body{background:var(--problem-bg);padding:12px 14px;border-radius:8px;margin:8px 0;font-size:.95em;white-space:pre-wrap;line-height:1.7}
+  .show-answer{display:inline-block;margin-top:10px;padding:8px 16px;background:var(--correct);color:white;border:none;border-radius:8px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:600}
+  .show-answer:hover{background:#059669}
+  .solution{display:none;margin-top:12px;padding:14px 16px;background:var(--solution-bg);border-left:4px solid var(--correct);border-radius:0 8px 8px 0;font-size:.95em}
+  .solution.shown{display:block}
+  .solution h4{margin:0 0 8px;color:var(--correct)}
+  .solution table{border-collapse:collapse;margin:8px 0;font-size:.9em;width:100%}
+  .solution table th,.solution table td{border:1px solid #d1fae5;padding:6px 10px;text-align:right}
+  .solution table th{background:#d1fae5;text-align:center}
+  .solution table td:first-child{text-align:left}
+  .key-concept{background:#fef3c7;padding:8px 12px;border-radius:6px;border-left:3px solid #ca8a04;margin:8px 0;font-size:.9em}
+  .formula{background:white;padding:6px 10px;border-radius:6px;font-family:monospace;display:inline-block;margin:2px 0;border:1px solid #d1d5db}
+  .notice{background:#fef9c3;border-left:4px solid #ca8a04;padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;font-size:.93em}
+  @media (max-width:600px){
+    header h1{font-size:1.1em}
+    .nav button,.nav select{padding:6px 10px;font-size:13px}
+    .problem{padding:12px 14px}
+    .problem-head{flex-wrap:wrap}
+    .problem-ref{margin-left:0;font-size:.78em}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>โจทย์อัตนัย AC2 เร่งรัด 3/2568</h1>
+  <div class="sub">โจทย์ Longform / Calculation พร้อมเฉลยและแนวทาง</div>
+</header>
+
+<div class="container">
+
+  <div class="notice">
+    <strong>📚 ไฟล์นี้:</strong> โจทย์อัตนัย (essay/longform) จาก PDF AC2 เร่งรัด 3/2568 พร้อมแนวทางแก้และเฉลยสำคัญ <br>
+    <span style="font-size:.88em;color:#475569">คลิก "▼ ดูเฉลย" ที่แต่ละข้อเพื่อดูคำตอบและขั้นตอนการคำนวณ — ขณะนี้มี <b id="problemCount">0</b> ข้อ — เพิ่มเติมในรอบถัดไป</span>
+  </div>
+
+  <div class="controls" id="ctrl">
+    <div class="nav">
+      <select id="chapSelect" onchange="gotoChapter(this.value)">
+        <option value="0">บท: ต้นทุน (ต้นทุนการผลิต / ABC / ต้นทุนช่วง / ต้นทุนร่วม)</option>
+        <option value="1">บท: TFRS 15 - การรับรู้รายได้</option>
+        <option value="2">บท: TFRS 16 - สัญญาเช่า</option>
+        <option value="3">บท: TAS 21 - ผลกระทบจากอัตราแลกเปลี่ยน</option>
+        <option value="4">บท: TAS 33 - กำไรต่อหุ้น (EPS)</option>
+        <option value="5">บท: TAS 32 - การนำเสนอเครื่องมือทางการเงิน</option>
+        <option value="6">บท: TFRS 5 - สินทรัพย์ไม่หมุนเวียนถือไว้เพื่อขาย</option>
+        <option value="7">บท: TFRS 13 - การวัดมูลค่ายุติธรรม</option>
+        <option value="8">บท: TFRS 2 - การจ่ายโดยใช้หุ้นเป็นเกณฑ์</option>
+        <option value="9">บท: TAS 10 - เหตุการณ์ภายหลังรอบรายงาน</option>
+        <option value="10">บท: TAS 41 - เกษตรกรรม</option>
+        <option value="11">บท: TAS 20 - การบัญชีสำหรับเงินอุดหนุนรัฐ</option>
+      </select>
+      <button onclick="toggleAll(true)">📖 เปิดเฉลยทั้งหมด</button>
+      <button onclick="toggleAll(false)">📕 ปิดเฉลยทั้งหมด</button>
+    </div>
+  </div>
+
+  <div id="problemArea"></div>
+
+</div>
+
+<script>
+const PROBLEMS = [
+  // ===== ต้นทุนมาตรฐาน =====
+  {
+    chap: 0,
+    num: 1,
+    ref: "AC2 2/2566 ข้อ 1",
+    title: "ต้นทุนมาตรฐาน (Standard Costing)",
+    body: `บริษัทผลิตสินค้าโดยใช้ระบบต้นทุนมาตรฐาน ในการคำนวณต้นทุนการผลิตสินค้าจะคิดเป็นต้นทุนมาตรฐานต่อหน่วยการผลิตสินค้า 1 หน่วย โดยมีข้อมูลต้นทุนมาตรฐานต่อหน่วย/อัตรามาตรฐานสำหรับการผลิตสินค้า 1 หน่วย ดังนี้
+
+                                       ปริมาณต่อผลิต        จำนวนใช้จริง         ราคาต่อหน่วย/อัตรา
+DM (กก./ผลิต)                              1                        ?                  2
+DL (ชม.)                                   0.25                     ?                  30
+OH ผันแปร (ชม.)                            0.25                     ?                  20
+OH คงที่ (ชม.)                             0.25                     ?                  25
+
+บริษัทใช้กำลังการผลิตปกติ 10,000 หน่วย และค่าใช้จ่ายการผลิตคงที่ในการคำนวณต้นทุนมาตรฐานสำหรับการผลิตสินค้าทั้งหมด ในเดือนที่ผ่านมาบริษัทมีรายละเอียดของการผลิตสินค้าดังนี้
+
+• ผลิตสินค้าเสร็จและขายไป 10,000 หน่วย และมีของเสียจากการผลิตสินค้า 0.3 กก./หน่วย
+• DM 15,000 หน่วย ซื้อ 3,000 บาท (ผลผลิตค่าจ้างแต่ละชื่อและจำนวนเข้าใช้สำเร็จ)
+• DL 3,800 ชม. 110,200 บาท
+• OH ผันแปร 2,800 ชม. 83,600 บาท
+• OH คงที่ 64,000 บาท
+
+ให้ทำ:
+1. คำนวณผลต่างต้นทุนมาตรฐานดังต่อไปนี้
+   1.1 ผลต่างราคาวัตถุดิบ
+   1.2 ผลต่างปริมาณการใช้วัตถุดิบ
+   1.3 ผลต่างค่าแรงงานทางตรง
+   1.4 ผลต่างประสิทธิภาพแรงงาน
+   1.5 ผลต่างจ่ายเงินค่าใช้จ่ายผลิตผันแปร
+   1.6 ผลต่างประสิทธิภาพค่าใช้จ่ายผลิตผันแปร
+   1.7 ผลต่างประมาณ ค่าใช้จ่ายผลิตคงที่
+   1.8 ผลต่างกำลังการผลิต ค่าใช้จ่ายผลิตคงที่
+2. เนื่องจากผู้ปฏิบัติงานในงานบัญชีรับใช้ผู้บริหารยังให้คำแนะนำกล่าวข้อเสนอแนะดังต่อไปนี้ใช่หรือไม่
+   2.1 บริษัทเชื่อซื้อวัตถุดิบทางตรงปกติ จะทำให้ความสามารถของพนักงานสำหรับการดำเนินการคิดต้นทุนสูงขึ้น อย่างไรก็ตาม
+   2.2 กรณีบริษัทยังเชื่อให้บริษัทตามต้นทุนเอกชนต่ำ ในการนำผลที่ดำเนินการของบริษัทเป็นแนวคิดในการ`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ</h4>
+<p><strong>หัวใจของโจทย์ต้นทุนมาตรฐาน:</strong> เปรียบเทียบ Actual กับ Standard ใน 8 ผลต่าง (DM, DL, VOH, FOH)</p>
+
+<div class="key-concept">
+<strong>สูตรหลัก:</strong><br>
+<span class="formula">DM Price Variance = (AP − SP) × AQ</span><br>
+<span class="formula">DM Quantity Variance = (AQ − SQ) × SP</span><br>
+<span class="formula">DL Rate Variance = (AR − SR) × AH</span><br>
+<span class="formula">DL Efficiency Variance = (AH − SH) × SR</span><br>
+<span class="formula">VOH Spending = AVOH − (AH × SR)</span> | <span class="formula">VOH Efficiency = (AH − SH) × SR</span><br>
+<span class="formula">FOH Budget = AFOH − Budgeted FOH</span> | <span class="formula">FOH Volume = Budgeted FOH − Applied FOH</span>
+</div>
+
+<p><strong>คำนวณ Standard Cost per Unit:</strong></p>
+<table>
+<tr><th>รายการ</th><th>ปริมาณมาตรฐาน/หน่วย</th><th>ราคา/อัตรา</th><th>ต้นทุน/หน่วย</th></tr>
+<tr><td>DM</td><td>1 กก.</td><td>2 บาท</td><td>2 บาท</td></tr>
+<tr><td>DL</td><td>0.25 ชม.</td><td>30 บาท</td><td>7.50 บาท</td></tr>
+<tr><td>VOH</td><td>0.25 ชม.</td><td>20 บาท</td><td>5.00 บาท</td></tr>
+<tr><td>FOH</td><td>0.25 ชม.</td><td>25 บาท</td><td>6.25 บาท</td></tr>
+<tr><th>รวม</th><th></th><th></th><th>20.75 บาท</th></tr>
+</table>
+
+<p><strong>1.1 DM Price Variance:</strong> (AP − SP) × AQ = (3,000/15,000 − 2) × 15,000 = (0.2 − 2) × 15,000 = -27,000 = F (Favorable)</p>
+<p><em>หรือ AP = 3,000 ÷ 15,000 = 0.2 บาท/กก. — บริษัทซื้อถูกกว่ามาตรฐาน</em></p>
+
+<p><strong>1.2 DM Quantity Variance:</strong> AQ − SQ = 15,000 − (10,000 × 1) = 5,000 กก. ส่วนต่าง × SP = 5,000 × 2 = 10,000 U (Unfavorable)</p>
+<p><em>ใช้วัตถุดิบเกินมาตรฐาน (มีของเสีย 0.3 กก./หน่วย × 10,000 = 3,000 กก. ผนวกการใช้ปกติ)</em></p>
+
+<p><strong>1.3 DL Rate Variance:</strong> Actual Rate = 110,200 ÷ 3,800 = 29 บาท/ชม. | (29 − 30) × 3,800 = -3,800 = F</p>
+
+<p><strong>1.4 DL Efficiency Variance:</strong> AH − SH = 3,800 − (10,000 × 0.25) = 3,800 − 2,500 = 1,300 ชม. × 30 = 39,000 U</p>
+
+<p><strong>1.5 VOH Spending:</strong> Actual VOH 83,600 − (AH × Standard Rate) = 83,600 − (2,800 × 20) = 83,600 − 56,000 = 27,600 U</p>
+
+<p><strong>1.6 VOH Efficiency:</strong> (AH − SH) × SR = (2,800 − 2,500) × 20 = 300 × 20 = 6,000 U</p>
+
+<p><strong>1.7 FOH Budget Variance:</strong> Actual FOH 64,000 − Budgeted FOH (10,000 × 0.25 × 25) = 64,000 − 62,500 = 1,500 U</p>
+
+<p><strong>1.8 FOH Volume Variance:</strong> Budgeted Capacity − Standard Hours × Rate = Budgeted FOH 62,500 − Applied (2,500 × 25) = 62,500 − 62,500 = 0</p>
+
+<div class="key-concept">
+<strong>ข้อ 2 — เสนอแนะผู้บริหาร:</strong><br>
+• การซื้อวัตถุดิบถูกอาจทำให้คุณภาพต่ำ — เห็นได้จาก DM Quantity Variance ที่เป็น Unfavorable มาก (10,000 U) สอดคล้องกับ Price F<br>
+• ควรพิจารณาคุณภาพวัตถุดิบและกำหนดมาตรฐานใหม่ให้สะท้อนสภาพการผลิตจริง<br>
+• ประสิทธิภาพแรงงานก็มีปัญหา (DL Efficiency U = 39,000) ต้องสืบสวนเหตุ
+</div>
+`
+  },
+
+  // ===== ต้นทุนช่วง =====
+  {
+    chap: 0,
+    num: 2,
+    ref: "AC2 1/2567 ข้อ 1",
+    title: "ต้นทุนช่วง (Process Costing) — FIFO Method",
+    body: `บริษัทผลิตสินค้ามีต้นทุนการผลิตที่จะนำไปคำนวณต้นทุนต่อหน่วย โดยใช้ระบบต้นทุนช่วงและใช้วิธี FIFO ในการคำนวณ ในเดือนกุมภาพันธ์ บริษัทมีข้อมูลการผลิตดังนี้
+
+• งานระหว่างทำต้นงวด 20,000 หน่วย (DM เสร็จ 100%, Conversion เสร็จ 60%)
+• ผลิตเสร็จระหว่างงวด 100,000 หน่วย
+• งานระหว่างทำสิ้นงวด 30,000 หน่วย (DM เสร็จ 100%, Conversion เสร็จ 40%)
+
+ต้นทุนการผลิต:
+• WIP ต้นงวด: DM 80,000 บาท, Conversion 76,000 บาท
+• ต้นทุนเดือนนี้: DM 480,000 บาท, Conversion 540,000 บาท
+
+ให้ทำ:
+1. คำนวณ Equivalent Units of Production ตามวิธี FIFO
+2. คำนวณต้นทุนต่อหน่วย Equivalent Unit
+3. คำนวณต้นทุนของสินค้าที่ผลิตเสร็จและโอนออก
+4. คำนวณต้นทุนของ WIP สิ้นงวด`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ — FIFO Method</h4>
+
+<div class="key-concept">
+<strong>หลัก FIFO:</strong> แยกต้นทุน WIP ต้นงวดออกจากต้นทุนงวดปัจจุบัน — คำนวณ EUP สำหรับงานที่ทำในงวดนี้เท่านั้น
+</div>
+
+<p><strong>1. คำนวณ Equivalent Units (FIFO):</strong></p>
+<table>
+<tr><th>รายการ</th><th>หน่วย</th><th>DM EU</th><th>Conv EU</th></tr>
+<tr><td>WIP ต้นงวด ทำให้เสร็จในงวดนี้</td><td>20,000</td><td>0 (เสร็จแล้ว)</td><td>8,000 (เสร็จเพิ่ม 40%)</td></tr>
+<tr><td>เริ่มและเสร็จในงวดนี้ (100,000 − 20,000)</td><td>80,000</td><td>80,000</td><td>80,000</td></tr>
+<tr><td>WIP สิ้นงวด</td><td>30,000</td><td>30,000 (DM 100%)</td><td>12,000 (Conv 40%)</td></tr>
+<tr><th>EUP รวม</th><th></th><th>110,000</th><th>100,000</th></tr>
+</table>
+
+<p><strong>2. ต้นทุนต่อหน่วย Equivalent Unit (เฉพาะต้นทุนงวดนี้):</strong></p>
+<p>DM: 480,000 ÷ 110,000 = 4.3636 บาท/EU</p>
+<p>Conversion: 540,000 ÷ 100,000 = 5.40 บาท/EU</p>
+<p>รวม: 9.7636 บาท/EU</p>
+
+<p><strong>3. ต้นทุนสินค้าผลิตเสร็จและโอนออก (Cost of Goods Manufactured & Transferred Out):</strong></p>
+<table>
+<tr><th>รายการ</th><th>จำนวนเงิน</th></tr>
+<tr><td>WIP ต้นงวด (รับมา)</td><td>156,000</td></tr>
+<tr><td>+ ค่าทำให้เสร็จ WIP ต้นงวด: 8,000 × 5.40</td><td>43,200</td></tr>
+<tr><td>+ เริ่มและเสร็จ: 80,000 × 9.7636</td><td>781,088</td></tr>
+<tr><th>รวม COGS</th><th>980,288</th></tr>
+</table>
+
+<p><strong>4. ต้นทุน WIP สิ้นงวด:</strong></p>
+<p>DM: 30,000 × 4.3636 = 130,908 บาท</p>
+<p>Conv: 12,000 × 5.40 = 64,800 บาท</p>
+<p>รวม WIP สิ้นงวด ≈ 195,708 บาท</p>
+`
+  },
+
+  // ===== ต้นทุนร่วม =====
+  {
+    chap: 0,
+    num: 3,
+    ref: "AC2 3/2565 ข้อ 1",
+    title: "ต้นทุนร่วม (Joint Cost)",
+    body: `บริษัทผลิตสินค้า M และสินค้า N โดยมีต้นทุนร่วมในแผนกผลิตที่ 1 เพื่อไปผลิตเป็นสินค้าสำเร็จรูปต่อ โดยสินค้า M นำไปผลิตต่อที่แผนก 2 และสินค้า N นำไปผลิตต่อที่แผนก 3
+
+                              แผนกผลิต 1         แผนกผลิต 2 (M)      แผนกผลิต 3 (N)
+วัตถุดิบทางตรง                30,000             4,000               8,000
+ต้นทุนแปลงสภาพ                20,000             1,000               2,000
+
+                              สินค้า M           สินค้า N
+ปริมาณหน่วยผลิต               400 หน่วย          100 หน่วย
+น้ำหนักผลิต (กิโลกรัม)        1,200              800
+ราคาขายต่อหน่วย               200                350
+
+หมายเหตุ: M เป็นสินค้าที่ผลิตมานานได้รับส่งเสริมยกเว้นภาษีเงินได้นิติบุคคล แต่ N เป็นสินค้าใหม่ที่ผลิตมาเหมือน M แต่คงทนกว่าไม่ได้รับส่งเสริมยกเว้นภาษีเงินได้นิติบุคคล
+
+ให้ทำ:
+1.1 ปันส่วนต้นทุนร่วม และต้นทุนผลิตต่อหน่วย โดยวิธีดังนี้
+   1.1.1 ปริมาณการผลิต (4 คะแนน)
+   1.1.2 น้ำหนัก (4 คะแนน)
+   1.1.3 มูลค่าขายที่คาดว่าจะได้รับสุทธิ (NRV) (7 คะแนน)
+1.2 นักบัญชีควรแนะนำ บริษัทให้เลือกใช้วิธีปันส่วนใดเหมาะสม เพราะเหตุ (5 คะแนน)`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ — Joint Cost Allocation</h4>
+
+<div class="key-concept">
+<strong>ต้นทุนร่วมรวม:</strong> 30,000 + 20,000 = 50,000 บาท<br>
+<strong>3 วิธีปันส่วน:</strong> ปริมาณ, น้ำหนัก, NRV
+</div>
+
+<p><strong>1.1.1 วิธีปริมาณการผลิต:</strong></p>
+<table>
+<tr><th>สินค้า</th><th>หน่วย</th><th>สัดส่วน</th><th>ต้นทุนร่วม</th></tr>
+<tr><td>M</td><td>400</td><td>80%</td><td>40,000</td></tr>
+<tr><td>N</td><td>100</td><td>20%</td><td>10,000</td></tr>
+<tr><th>รวม</th><th>500</th><th>100%</th><th>50,000</th></tr>
+</table>
+<p>ต้นทุนผลิต/หน่วย: M = (40,000 + 4,000 + 1,000) ÷ 400 = 112.50 บาท | N = (10,000 + 8,000 + 2,000) ÷ 100 = 200 บาท</p>
+
+<p><strong>1.1.2 วิธีน้ำหนัก:</strong></p>
+<table>
+<tr><th>สินค้า</th><th>กก.</th><th>สัดส่วน</th><th>ต้นทุนร่วม</th></tr>
+<tr><td>M</td><td>1,200</td><td>60%</td><td>30,000</td></tr>
+<tr><td>N</td><td>800</td><td>40%</td><td>20,000</td></tr>
+<tr><th>รวม</th><th>2,000</th><th>100%</th><th>50,000</th></tr>
+</table>
+<p>ต้นทุนผลิต/หน่วย: M = (30,000 + 5,000) ÷ 400 = 87.50 บาท | N = (20,000 + 10,000) ÷ 100 = 300 บาท</p>
+
+<p><strong>1.1.3 วิธี NRV (Net Realizable Value):</strong></p>
+<table>
+<tr><th>สินค้า</th><th>Sales</th><th>− ต้นทุนแยก</th><th>NRV</th><th>สัดส่วน</th><th>ต้นทุนร่วม</th></tr>
+<tr><td>M</td><td>80,000</td><td>5,000</td><td>75,000</td><td>72.46%</td><td>36,232</td></tr>
+<tr><td>N</td><td>35,000</td><td>10,000</td><td>25,000</td><td>24.15%</td><td>13,768</td></tr>
+<tr><th>รวม</th><th>115,000</th><th></th><th>103,500</th><th>100%</th><th>50,000</th></tr>
+</table>
+<p>หมายเหตุ: คำนวณตัวเลขอาจมีความคลาดเคลื่อนเล็กน้อย ขอให้คำนวณตามวิธี Step-by-step</p>
+
+<p><strong>1.2 คำแนะนำ:</strong></p>
+<div class="key-concept">
+ควรใช้ <strong>วิธี NRV</strong> เพราะ:<br>
+• สะท้อนความสามารถในการสร้างรายได้ของสินค้าแต่ละชนิด<br>
+• เหมาะสมในสถานการณ์ที่สินค้ามีราคาขายแตกต่างกัน<br>
+• ป้องกันการให้กำไรขาดทุนเทียมจากการปันส่วนตามปริมาณ/น้ำหนัก เมื่อสินค้ามีมูลค่าต่างกัน<br>
+• ในกรณีนี้ M ได้รับยกเว้นภาษี การปันส่วนต้นทุนเข้า M น้อยจะทำให้รายงานกำไรของกิจการดูดี — แต่ NRV ให้ผลปันส่วนกลางๆ ไม่เอนเอียง
+</div>
+`
+  },
+
+  // ===== ABC =====
+  {
+    chap: 0,
+    num: 4,
+    ref: "AC2 ตัวอย่าง ABC",
+    title: "ต้นทุนตามฐานกิจกรรม (Activity-Based Costing)",
+    body: `บริษัทผลิตสินค้า 2 ชนิด คือ X (ผลิตจำนวนมาก) และ Y (ผลิตจำนวนน้อย พิเศษ) มีข้อมูลกิจกรรมและต้นทุน FOH ดังนี้
+
+กิจกรรม              ตัวผลักดัน           ปริมาณ X    ปริมาณ Y    ต้นทุน
+ตั้งเครื่องจักร      จำนวนครั้ง           20          80          100,000
+ตรวจสอบคุณภาพ        จำนวนรอบ             50          150         60,000
+จัดส่งวัตถุดิบ        จำนวนเที่ยว           40          60          50,000
+
+ปริมาณการผลิต: X = 10,000 หน่วย, Y = 1,000 หน่วย
+
+ให้ทำ:
+1. คำนวณอัตรา Activity Rate ของแต่ละกิจกรรม
+2. ปันส่วน FOH ให้สินค้า X และ Y ตาม ABC
+3. เปรียบเทียบกับการปันส่วนแบบดั้งเดิม (ใช้จำนวนหน่วยผลิตเป็นฐาน)
+4. เห็นความแตกต่างและอธิบายเหตุ`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ — ABC</h4>
+
+<p><strong>1. Activity Rates:</strong></p>
+<table>
+<tr><th>กิจกรรม</th><th>ต้นทุน</th><th>ปริมาณรวม</th><th>อัตรา</th></tr>
+<tr><td>ตั้งเครื่องจักร</td><td>100,000</td><td>100 ครั้ง</td><td>1,000/ครั้ง</td></tr>
+<tr><td>ตรวจสอบคุณภาพ</td><td>60,000</td><td>200 รอบ</td><td>300/รอบ</td></tr>
+<tr><td>จัดส่งวัตถุดิบ</td><td>50,000</td><td>100 เที่ยว</td><td>500/เที่ยว</td></tr>
+<tr><th>FOH รวม</th><th>210,000</th><th></th><th></th></tr>
+</table>
+
+<p><strong>2. ปันส่วน FOH ตาม ABC:</strong></p>
+<table>
+<tr><th>กิจกรรม</th><th>สินค้า X</th><th>สินค้า Y</th></tr>
+<tr><td>ตั้งเครื่อง (1,000)</td><td>20 × 1,000 = 20,000</td><td>80 × 1,000 = 80,000</td></tr>
+<tr><td>ตรวจสอบ (300)</td><td>50 × 300 = 15,000</td><td>150 × 300 = 45,000</td></tr>
+<tr><td>จัดส่ง (500)</td><td>40 × 500 = 20,000</td><td>60 × 500 = 30,000</td></tr>
+<tr><th>FOH รวม</th><th>55,000</th><th>155,000</th></tr>
+<tr><th>FOH/หน่วย</th><th>55,000 ÷ 10,000 = 5.50</th><th>155,000 ÷ 1,000 = 155</th></tr>
+</table>
+
+<p><strong>3. ปันส่วนแบบดั้งเดิม (ตามจำนวนหน่วย):</strong></p>
+<p>X = 210,000 × (10,000/11,000) = 190,909 → 19.09/หน่วย</p>
+<p>Y = 210,000 × (1,000/11,000) = 19,091 → 19.09/หน่วย</p>
+
+<p><strong>4. การเปรียบเทียบ:</strong></p>
+<table>
+<tr><th>วิธี</th><th>X (10,000 หน่วย)</th><th>Y (1,000 หน่วย)</th></tr>
+<tr><td>ABC</td><td>5.50/หน่วย (รวม 55,000)</td><td>155/หน่วย (รวม 155,000)</td></tr>
+<tr><td>ดั้งเดิม</td><td>19.09/หน่วย (รวม 190,909)</td><td>19.09/หน่วย (รวม 19,091)</td></tr>
+</table>
+
+<div class="key-concept">
+<strong>สรุป:</strong> วิธีดั้งเดิมทำให้สินค้า X (Mass Production) "รับภาระต้นทุน FOH มากเกินจริง" และสินค้า Y (Specialty) "รับภาระน้อยกว่าจริง" — เรียกว่า <strong>Product Cost Distortion</strong><br>
+ABC สะท้อนต้นทุนตามที่ใช้กิจกรรมจริง — Y ใช้กิจกรรมเยอะกว่า (Setup 80 ครั้ง vs 20, Inspection 150 vs 50) จึงได้ FOH สูงตามจริง<br>
+การใช้ ABC ช่วยให้ผู้บริหารตัดสินใจ Product Mix, Pricing ได้ถูกต้องมากขึ้น
+</div>
+`
+  },
+
+  // ===== TFRS 15 =====
+  {
+    chap: 1,
+    num: 1,
+    ref: "AC2 1/2568 ข้อ 2.1",
+    title: "TFRS 15 — Tablet ผ่อนชำระ + ค่าบริการ (Multiple Performance Obligation)",
+    body: `บริษัทขาย Tablet พร้อมบริการเสริม 2 ปี ราคารวมในสัญญา 48,000 บาท ดังนี้:
+• Tablet ราคาเงินสด 36,000 บาท
+• ค่าบริการเสริม 2 ปี (ราคาขายแยก) 12,000 บาท
+• ลูกค้าจ่ายค่าจัดส่ง 500 บาท (รวมในสัญญา)
+ลูกค้าตกลงผ่อนชำระ 12 งวด งวดละ 4,000 บาท ตั้งแต่ มกราคม 25x1
+หาก Stand-alone Price: Tablet 36,000 บาท, บริการ 12,000 บาท
+
+ให้ทำ:
+1. ระบุภาระที่ต้องปฏิบัติ (Performance Obligations) ในสัญญา
+2. ปันส่วนราคาธุรกรรมให้แต่ละ PO
+3. บันทึกบัญชี ณ วันส่งมอบ Tablet (มกราคม 25x1)
+4. บันทึกบัญชี ณ วันสิ้นเดือน (รับรู้รายได้บริการ)`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ</h4>
+
+<div class="key-concept">
+<strong>5-Step Model:</strong> ระบุสัญญา → ระบุ PO → กำหนดราคา → ปันส่วน → รับรู้รายได้
+</div>
+
+<p><strong>1. Performance Obligations:</strong></p>
+<ul>
+<li>PO1: ส่งมอบ Tablet (Point in Time — ณ วันส่งมอบ)</li>
+<li>PO2: บริการเสริม 2 ปี (Over Time — ตลอด 24 เดือน)</li>
+<li>ค่าจัดส่ง 500 บาท — กิจกรรมเสริม ไม่ถือเป็น PO แยก (หรือถ้ารวมกับ Tablet ก็เป็นส่วนของ PO1)</li>
+</ul>
+
+<p><strong>2. ปันส่วนราคาตาม Stand-alone Price:</strong></p>
+<table>
+<tr><th>PO</th><th>SSP</th><th>สัดส่วน</th><th>ราคาที่ปันส่วน (จาก 48,000)</th></tr>
+<tr><td>Tablet</td><td>36,000</td><td>75%</td><td>36,000</td></tr>
+<tr><td>บริการ 2 ปี</td><td>12,000</td><td>25%</td><td>12,000</td></tr>
+<tr><th>รวม</th><th>48,000</th><th>100%</th><th>48,000</th></tr>
+</table>
+
+<p><strong>3. บันทึกบัญชี ณ วันส่งมอบ Tablet (มกราคม 25x1):</strong></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>เงินสด/ลูกหนี้</td><td>48,000</td><td></td></tr>
+<tr><td>รายได้ค่าขาย Tablet</td><td></td><td>36,000</td></tr>
+<tr><td>รายได้รอตัดบัญชี — บริการ (Contract Liability)</td><td></td><td>12,000</td></tr>
+</table>
+
+<p><strong>4. ทุกสิ้นเดือน — รับรู้รายได้บริการ:</strong></p>
+<p>รายได้บริการต่อเดือน = 12,000 ÷ 24 = 500 บาท/เดือน</p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>รายได้รอตัดบัญชี — บริการ</td><td>500</td><td></td></tr>
+<tr><td>รายได้ค่าบริการ</td><td></td><td>500</td></tr>
+</table>
+
+<div class="key-concept">
+<strong>หมายเหตุ:</strong> หากค่าจัดส่ง 500 ถือเป็น PO แยก (Distinct shipping service) ต้องแยกปันส่วน — กรณีนี้ส่วนใหญ่ถือเป็น Fulfillment Activity ที่รวมกับ Tablet
+</div>
+`
+  },
+
+  {
+    chap: 1,
+    num: 2,
+    ref: "AC2 2/2567 ข้อ 2.2",
+    title: "TFRS 15 — Right of Return / Restock Fee",
+    body: `บริษัทเป็นผู้ค้าปลีก Tablet ราคาขาย 60,000 บาท/เครื่อง ต้นทุน 36,000 บาท/เครื่อง นโยบายคืนสินค้า 30 วัน คิด Restock Fee 2% ของราคาขาย ในเดือนที่ผ่านมา:
+• ขายสินค้าได้ 1,000 เครื่อง (รวม 60,000,000 บาท)
+• ประมาณการคืนสินค้า 10% หรือ 100 เครื่อง
+
+ให้ทำ:
+1. การรับรู้รายได้ ณ วันขาย
+2. การบันทึกบัญชี Contract Asset และ Refund Liability
+3. การบันทึกเมื่อมีลูกค้าคืนสินค้า 100 เครื่อง พร้อมหัก Restock Fee`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ — Right of Return + Restock Fee</h4>
+
+<div class="key-concept">
+<strong>TFRS 15.B20-B27:</strong> รับรู้รายได้เฉพาะส่วนที่คาดว่าจะไม่ถูกคืน + ตั้ง Refund Liability และ Asset for Right to Recover Returned Goods
+</div>
+
+<p><strong>1. การรับรู้รายได้ ณ วันขาย:</strong></p>
+<p>ส่วนที่คาดว่าจะไม่ถูกคืน 90% × 1,000 = 900 เครื่อง</p>
+<p>รายได้ที่รับรู้ = 900 × 60,000 = 54,000,000 บาท</p>
+<p>ส่วนที่คาดว่าจะถูกคืน 100 เครื่อง × 60,000 = 6,000,000 บาท → ตั้ง Refund Liability</p>
+<p>แต่ Restock Fee 2% × 6,000,000 = 120,000 บาท → ยังคงรับรู้เป็นรายได้</p>
+
+<p><strong>2. บันทึกบัญชี ณ วันขาย:</strong></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>เงินสด/ลูกหนี้</td><td>60,000,000</td><td></td></tr>
+<tr><td>รายได้ขาย (900 × 60,000 + Restock 120,000)</td><td></td><td>54,120,000</td></tr>
+<tr><td>Refund Liability (100 × 60,000 − 120,000)</td><td></td><td>5,880,000</td></tr>
+</table>
+
+<p>ด้านต้นทุน:</p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>ต้นทุนสินค้าขาย (900 × 36,000)</td><td>32,400,000</td><td></td></tr>
+<tr><td>Asset for Right to Recover Returned Goods (100 × 36,000)</td><td>3,600,000</td><td></td></tr>
+<tr><td>สินค้าคงเหลือ</td><td></td><td>36,000,000</td></tr>
+</table>
+
+<p><strong>3. เมื่อลูกค้าคืน 100 เครื่อง:</strong></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>Refund Liability</td><td>5,880,000</td><td></td></tr>
+<tr><td>เงินสด (จ่ายคืนลูกค้า)</td><td></td><td>5,880,000</td></tr>
+</table>
+<p>+ คืนสินค้ากลับเข้าคลัง:</p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>สินค้าคงเหลือ</td><td>3,600,000</td><td></td></tr>
+<tr><td>Asset for Right to Recover</td><td></td><td>3,600,000</td></tr>
+</table>
+
+<div class="key-concept">
+<strong>หมายเหตุ:</strong> Restock Fee ถือเป็นค่าธรรมเนียมที่กิจการเก็บได้แน่นอน → รวมในรายได้ตั้งแต่ต้น ไม่อยู่ใน Refund Liability
+</div>
+`
+  },
+
+  {
+    chap: 1,
+    num: 3,
+    ref: "AC2 1/2566 ข้อ 2",
+    title: "TFRS 15 — สัญญาบริการระยะยาว (Over Time Revenue Recognition)",
+    body: `บริษัทเข้าทำสัญญาให้บริการลูกค้าเป็นเวลา 5 ปี (1 มกราคม 25x1 ถึง 31 ธันวาคม 25x5) ค่าบริการรวมในสัญญา 1,000,000 บาท ลูกค้าจ่ายเงินสดเต็มจำนวนในวันเริ่มสัญญา
+
+ในแต่ละปี กิจการได้รับและบริโภคประโยชน์ของบริการอย่างสม่ำเสมอ (ลูกค้าได้รับและบริโภคพร้อมกัน)
+
+ให้ทำ:
+1. ระบุประเภทการรับรู้รายได้ (Over Time vs Point in Time)
+2. บันทึกบัญชี ณ วันเริ่มสัญญา
+3. การรับรู้รายได้แต่ละปี
+4. ยอด Contract Liability ณ สิ้นปีที่ 1, 2, 3, 4`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ — Over Time Revenue</h4>
+
+<p><strong>1. ประเภทการรับรู้:</strong> Over Time — เนื่องจากลูกค้าได้รับและบริโภคประโยชน์ของบริการพร้อมกับที่กิจการปฏิบัติงาน (TFRS 15.35(a))</p>
+
+<p><strong>2. บันทึกบัญชี ณ วันเริ่มสัญญา (1 ม.ค. 25x1):</strong></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>เงินสด</td><td>1,000,000</td><td></td></tr>
+<tr><td>หนี้สินจากสัญญา (Contract Liability)</td><td></td><td>1,000,000</td></tr>
+</table>
+
+<p><strong>3. การรับรู้รายได้แต่ละปี:</strong></p>
+<p>รายได้/ปี = 1,000,000 ÷ 5 = 200,000 บาท (Straight-line)</p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>หนี้สินจากสัญญา</td><td>200,000</td><td></td></tr>
+<tr><td>รายได้ค่าบริการ</td><td></td><td>200,000</td></tr>
+</table>
+
+<p><strong>4. ยอด Contract Liability:</strong></p>
+<table>
+<tr><th>สิ้นปี</th><th>ยอดเริ่ม</th><th>หัก (รับรู้รายได้)</th><th>ยอดคงเหลือ</th></tr>
+<tr><td>25x1</td><td>1,000,000</td><td>200,000</td><td>800,000</td></tr>
+<tr><td>25x2</td><td>800,000</td><td>200,000</td><td>600,000</td></tr>
+<tr><td>25x3</td><td>600,000</td><td>200,000</td><td>400,000</td></tr>
+<tr><td>25x4</td><td>400,000</td><td>200,000</td><td>200,000</td></tr>
+<tr><td>25x5</td><td>200,000</td><td>200,000</td><td>0</td></tr>
+</table>
+
+<div class="key-concept">
+<strong>หมายเหตุ:</strong> ในกรณีที่ระยะเวลามากกว่า 1 ปี และมีองค์ประกอบดอกเบี้ยที่มีสาระสำคัญ (Significant Financing Component) ต้องคิดลด Present Value และแยกรายได้ดอกเบี้ยตาม TFRS 15.60-65
+</div>
+`
+  },
+
+  // ===== TFRS 16 =====
+  {
+    chap: 2,
+    num: 1,
+    ref: "AC2 1/2567 ข้อ 1",
+    title: "TFRS 16 — บันทึกบัญชี Right-of-Use Asset และหนี้สินตามสัญญาเช่า",
+    body: `บริษัท A ทำสัญญาเช่าอาคารระยะเวลา 5 ปี (1 ม.ค. 25x1 ถึง 31 ธ.ค. 25x5) เงื่อนไข:
+• ค่าเช่าปีละ 200,000 บาท ปลายปีจ่าย
+• ค่าเช่าจ่ายล่วงหน้า ณ วันเริ่มสัญญา 50,000 บาท
+• ต้นทุนทางตรงเริ่มแรก 20,000 บาท
+• ประมาณการต้นทุนรื้อถอนเมื่อสิ้นสุดสัญญา (Present Value) 30,000 บาท
+• อัตราดอกเบี้ยส่วนเพิ่ม (Incremental Borrowing Rate) 6%
+• PVA(6%, 5 ปี) = 4.2124
+
+ให้ทำ:
+1. คำนวณ Lease Liability ณ วันเริ่มสัญญา
+2. คำนวณ Right-of-Use Asset
+3. ตารางการตัดจำหน่ายหนี้สิน (Amortization Schedule) ปี 25x1
+4. บันทึกบัญชีปี 25x1`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ</h4>
+
+<p><strong>1. Lease Liability ณ วันเริ่มสัญญา:</strong></p>
+<p>PV ของค่าเช่ารายปี = 200,000 × 4.2124 = <strong>842,480 บาท</strong></p>
+
+<p><strong>2. Right-of-Use Asset:</strong></p>
+<table>
+<tr><th>รายการ</th><th>จำนวน</th></tr>
+<tr><td>Lease Liability</td><td>842,480</td></tr>
+<tr><td>+ ค่าเช่าจ่ายล่วงหน้า</td><td>50,000</td></tr>
+<tr><td>+ ต้นทุนทางตรงเริ่มแรก</td><td>20,000</td></tr>
+<tr><td>+ ประมาณการต้นทุนรื้อถอน (PV)</td><td>30,000</td></tr>
+<tr><th>ROU Asset รวม</th><th>942,480</th></tr>
+</table>
+
+<p><strong>3. Amortization Schedule ปี 25x1:</strong></p>
+<table>
+<tr><th>วันที่</th><th>ยอดต้น</th><th>ดอกเบี้ย (6%)</th><th>ชำระ</th><th>ลดเงินต้น</th><th>ยอดปลาย</th></tr>
+<tr><td>31/12/x1</td><td>842,480</td><td>50,549</td><td>200,000</td><td>149,451</td><td>693,029</td></tr>
+</table>
+
+<p><strong>4. บันทึกบัญชีปี 25x1:</strong></p>
+
+<p><em>ณ วันเริ่มสัญญา (1 ม.ค. 25x1):</em></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>Right-of-Use Asset</td><td>942,480</td><td></td></tr>
+<tr><td>เงินสด (ค่าเช่าล่วงหน้า + IDC)</td><td></td><td>70,000</td></tr>
+<tr><td>Lease Liability</td><td></td><td>842,480</td></tr>
+<tr><td>ประมาณการหนี้สินรื้อถอน</td><td></td><td>30,000</td></tr>
+</table>
+
+<p><em>ณ 31 ธ.ค. 25x1 — รับรู้ค่าเสื่อมและดอกเบี้ย:</em></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>ค่าเสื่อมราคา ROU (942,480/5)</td><td>188,496</td><td></td></tr>
+<tr><td>ค่าเสื่อมราคาสะสม ROU</td><td></td><td>188,496</td></tr>
+<tr><td>ดอกเบี้ยจ่าย</td><td>50,549</td><td></td></tr>
+<tr><td>Lease Liability</td><td>149,451</td><td></td></tr>
+<tr><td>เงินสด</td><td></td><td>200,000</td></tr>
+</table>
+
+<div class="key-concept">
+<strong>หมายเหตุ:</strong> ค่าเสื่อม ROU ใช้ Straight-line ตลอดอายุที่สั้นกว่า: อายุสัญญา หรือ อายุการใช้งานสินทรัพย์
+</div>
+`
+  },
+
+  // ===== TAS 21 =====
+  {
+    chap: 3,
+    num: 1,
+    ref: "AC2 ตัวอย่าง",
+    title: "TAS 21 — รายการเป็นเงินตราต่างประเทศ + การแปลงค่า",
+    body: `บริษัทไทย (Functional Currency: บาท) ซื้อสินค้าจากต่างประเทศ:
+• 1 พ.ย. 25x1: ซื้อสินค้า 100,000 USD (อัตรา 35 บาท/USD)
+• 31 ธ.ค. 25x1: ยังไม่จ่ายเงิน (อัตรา 36 บาท/USD)
+• 28 ก.พ. 25x2: จ่ายชำระ (อัตรา 34 บาท/USD)
+
+ให้ทำ:
+1. บันทึกบัญชี ณ วันซื้อสินค้า
+2. การปรับปรุงสิ้นปี 25x1 (FX adjustment)
+3. บันทึก ณ วันจ่ายชำระ
+4. คำนวณ FX Gain/Loss รวม`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ</h4>
+
+<div class="key-concept">
+<strong>หลัก TAS 21:</strong> Monetary Items แปลงค่าด้วย Closing Rate ทุกสิ้นงวด → FX Gain/Loss รับรู้ใน P&L
+</div>
+
+<p><strong>1. ณ 1 พ.ย. 25x1 (ใช้ Spot Rate):</strong></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>สินค้าคงเหลือ (100,000 × 35)</td><td>3,500,000</td><td></td></tr>
+<tr><td>เจ้าหนี้การค้าต่างประเทศ</td><td></td><td>3,500,000</td></tr>
+</table>
+
+<p><strong>2. 31 ธ.ค. 25x1 (Closing Rate 36):</strong></p>
+<p>เจ้าหนี้ใหม่ = 100,000 × 36 = 3,600,000 บาท</p>
+<p>ส่วนต่าง = 3,600,000 − 3,500,000 = 100,000 บาท → <strong>FX Loss</strong> (หนี้สินเพิ่ม)</p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>ขาดทุนจากอัตราแลกเปลี่ยน (FX Loss)</td><td>100,000</td><td></td></tr>
+<tr><td>เจ้าหนี้การค้าต่างประเทศ</td><td></td><td>100,000</td></tr>
+</table>
+
+<p><strong>3. 28 ก.พ. 25x2 — จ่ายชำระ (อัตรา 34):</strong></p>
+<p>จ่ายจริง = 100,000 × 34 = 3,400,000 บาท</p>
+<p>ยอดเจ้าหนี้ในบัญชี = 3,600,000 บาท</p>
+<p>ส่วนต่าง = 3,600,000 − 3,400,000 = 200,000 บาท → <strong>FX Gain</strong></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>เจ้าหนี้การค้าต่างประเทศ</td><td>3,600,000</td><td></td></tr>
+<tr><td>เงินสด</td><td></td><td>3,400,000</td></tr>
+<tr><td>กำไรจากอัตราแลกเปลี่ยน (FX Gain)</td><td></td><td>200,000</td></tr>
+</table>
+
+<p><strong>4. FX Gain/Loss รวม:</strong></p>
+<table>
+<tr><th>งวด</th><th>Gain/(Loss)</th></tr>
+<tr><td>ปี 25x1</td><td>(100,000)</td></tr>
+<tr><td>ปี 25x2</td><td>200,000</td></tr>
+<tr><th>รวม</th><th>100,000 (Gain)</th></tr>
+</table>
+
+<div class="key-concept">
+<strong>หมายเหตุ:</strong> สินค้าคงเหลือ (Non-monetary Item) ที่วัดด้วยราคาทุน — ไม่ต้องแปลงค่าใหม่ คงไว้ที่อัตรา ณ วันที่เกิดรายการ (35 บาท/USD)
+</div>
+`
+  },
+
+  // ===== TAS 33 =====
+  {
+    chap: 4,
+    num: 1,
+    ref: "AC2 ตัวอย่าง EPS",
+    title: "TAS 33 — Basic EPS และ Diluted EPS",
+    body: `บริษัท A จำกัด (มหาชน) มีข้อมูลปี 25x1:
+• กำไรสุทธิ (หลังภาษี) 1,000,000 บาท
+• เงินปันผลหุ้นบุริมสิทธิ (Cumulative) 100,000 บาท
+• หุ้นสามัญต้นปี 100,000 หุ้น
+• 1 เม.ย. 25x1: ออกหุ้นสามัญใหม่ 30,000 หุ้น
+• 1 ต.ค. 25x1: ซื้อหุ้นคืน (Treasury) 12,000 หุ้น
+• Stock Options พนักงาน 20,000 หุ้น Strike Price 50 บาท
+• ราคาตลาดเฉลี่ย 100 บาท/หุ้น
+
+ให้ทำ:
+1. คำนวณ Weighted Average หุ้นสามัญ
+2. คำนวณ Basic EPS
+3. คำนวณ Diluted EPS (Treasury Stock Method)`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ</h4>
+
+<p><strong>1. Weighted Average Number of Shares:</strong></p>
+<table>
+<tr><th>วันที่</th><th>หุ้น</th><th>ระยะเวลา</th><th>Weighted</th></tr>
+<tr><td>1 ม.ค. (ต้นปี)</td><td>100,000</td><td>12/12</td><td>100,000</td></tr>
+<tr><td>1 เม.ย. (เพิ่ม)</td><td>+30,000</td><td>9/12</td><td>22,500</td></tr>
+<tr><td>1 ต.ค. (หัก Treasury)</td><td>(12,000)</td><td>3/12</td><td>(3,000)</td></tr>
+<tr><th>Weighted Average</th><th></th><th></th><th>119,500</th></tr>
+</table>
+
+<p><strong>2. Basic EPS:</strong></p>
+<p>กำไรที่จัดสรรให้หุ้นสามัญ = 1,000,000 − 100,000 (ปันผลหุ้นบุริมสิทธิ) = 900,000 บาท</p>
+<p>Basic EPS = 900,000 ÷ 119,500 ≈ <strong>7.53 บาท/หุ้น</strong></p>
+
+<p><strong>3. Diluted EPS — Treasury Stock Method สำหรับ Stock Options:</strong></p>
+<p>หาก Exercise → ได้เงิน 20,000 × 50 = 1,000,000 บาท</p>
+<p>ใช้เงินซื้อหุ้นคืนที่ราคาตลาด = 1,000,000 ÷ 100 = 10,000 หุ้น</p>
+<p>หุ้นเพิ่มสุทธิ = 20,000 − 10,000 = <strong>10,000 หุ้น (Dilutive)</strong></p>
+<p>Diluted Weighted Avg = 119,500 + 10,000 = 129,500 หุ้น</p>
+<p>Diluted EPS = 900,000 ÷ 129,500 ≈ <strong>6.95 บาท/หุ้น</strong></p>
+
+<div class="key-concept">
+<strong>หมายเหตุ:</strong><br>
+• หาก Strike Price > Average Market Price → Antidilutive — ไม่นำมารวมใน Diluted EPS<br>
+• Treasury Stock จริง (ซื้อคืน 12,000 หุ้น) ใช้สัดส่วนระยะเวลา weighted ใน Basic EPS<br>
+• Cumulative Preferred Dividend หักจากกำไรไม่ว่าจะประกาศจ่ายหรือไม่
+</div>
+`
+  },
+
+  // ===== TAS 32 - Compound Instrument =====
+  {
+    chap: 5,
+    num: 1,
+    ref: "AC2 1/2566 ข้อ 6",
+    title: "TAS 32 — หุ้นกู้แปลงสภาพ (Convertible Bond) แยกองค์ประกอบหนี้สิน/ทุน",
+    body: `บริษัท ก. จำกัด ออกหุ้นกู้แปลงสภาพ ในวันที่ 1/1/25x1 มูลค่าตามตรา (Face Value) 500,000 บาท อัตราดอกเบี้ยจ่ายปกติ 5% ปลายปี อายุ 3 ปี ตลาดมีอัตราดอกเบี้ยสำหรับหุ้นกู้ลักษณะใกล้เคียงโดยไม่มีสิทธิแปลงสภาพ 8% (Effective Rate) บริษัทได้รับเงินสด 500,000 บาท
+
+PVA(8%, 3 ปี) = 2.5771
+PV(8%, 3 ปี) = 0.7938
+
+ให้ทำ:
+1. คำนวณองค์ประกอบ Liability และ Equity ณ วันที่ออก
+2. บันทึกบัญชี ณ วันที่ 1/1/25x1
+3. ตารางการตัดจำหน่ายดอกเบี้ย (Effective Interest Method)
+4. บันทึกบัญชีจ่ายดอกเบี้ย ณ 31/12/25x1
+5. บันทึกบัญชีเมื่อใช้สิทธิแปลงสภาพ ณ ครบกำหนด`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ — Compound Instrument</h4>
+
+<div class="key-concept">
+<strong>หลัก TAS 32.28-32:</strong> แยกองค์ประกอบ Liability (PV ของ Cash Flow) และ Equity (ส่วนที่เหลือ)
+</div>
+
+<p><strong>1. แยกองค์ประกอบ:</strong></p>
+<table>
+<tr><th>รายการ</th><th>จำนวนเงิน</th></tr>
+<tr><td>PV ของดอกเบี้ย: 500,000 × 5% × 2.5771</td><td>64,428</td></tr>
+<tr><td>PV ของเงินต้น: 500,000 × 0.7938</td><td>396,900</td></tr>
+<tr><th>Liability Component (PV รวม)</th><th>461,328</th></tr>
+<tr><td>เงินที่ได้รับทั้งหมด</td><td>500,000</td></tr>
+<tr><th>Equity Component (ส่วนต่าง)</th><th>38,672</th></tr>
+</table>
+
+<p><strong>2. บันทึกบัญชี ณ วันที่ 1/1/25x1:</strong></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>เงินสด</td><td>500,000</td><td></td></tr>
+<tr><td>หุ้นกู้แปลงสภาพ (Liability)</td><td></td><td>461,328</td></tr>
+<tr><td>ส่วนของเจ้าของ — สิทธิแปลงสภาพ (Equity)</td><td></td><td>38,672</td></tr>
+</table>
+
+<p><strong>3. Amortization Schedule (Effective Rate 8%):</strong></p>
+<table>
+<tr><th>ปี</th><th>ยอดต้น</th><th>ดอกเบี้ย 8%</th><th>จ่าย 5%</th><th>เพิ่ม</th><th>ยอดปลาย</th></tr>
+<tr><td>25x1</td><td>461,328</td><td>36,906</td><td>25,000</td><td>11,906</td><td>473,234</td></tr>
+<tr><td>25x2</td><td>473,234</td><td>37,859</td><td>25,000</td><td>12,859</td><td>486,093</td></tr>
+<tr><td>25x3</td><td>486,093</td><td>38,907*</td><td>25,000</td><td>13,907</td><td>500,000</td></tr>
+</table>
+<p><em>* ปรับเล็กน้อยให้ตรง Face Value</em></p>
+
+<p><strong>4. บันทึกบัญชีจ่ายดอกเบี้ย ณ 31/12/25x1:</strong></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>ดอกเบี้ยจ่าย</td><td>36,906</td><td></td></tr>
+<tr><td>หุ้นกู้แปลงสภาพ</td><td></td><td>11,906</td></tr>
+<tr><td>เงินสด</td><td></td><td>25,000</td></tr>
+</table>
+
+<p><strong>5. ใช้สิทธิแปลงสภาพ ณ ครบกำหนด (สมมติแปลงเป็นหุ้นสามัญ Par 10 จำนวน 5,000 หุ้น):</strong></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>หุ้นกู้แปลงสภาพ</td><td>500,000</td><td></td></tr>
+<tr><td>ส่วนของเจ้าของ — สิทธิแปลงสภาพ</td><td>38,672</td><td></td></tr>
+<tr><td>หุ้นสามัญ (5,000 × 10)</td><td></td><td>50,000</td></tr>
+<tr><td>ส่วนเกินมูลค่าหุ้นสามัญ</td><td></td><td>488,672</td></tr>
+</table>
+
+<div class="key-concept">
+<strong>หมายเหตุ:</strong><br>
+• ตอนแปลงสภาพ ไม่มีกำไรขาดทุน — เป็นการโอนระหว่างองค์ประกอบของส่วนของเจ้าของ<br>
+• Equity Component คงไว้ตลอดอายุไม่เปลี่ยน — ไม่ Amortize<br>
+• ดอกเบี้ยจ่ายในงบ P&L ใช้ Effective Rate 8% (ไม่ใช่ Coupon 5%)
+</div>
+`
+  },
+
+  {
+    chap: 5,
+    num: 2,
+    ref: "AC2 2/2565 ข้อ 1.1",
+    title: "TAS 32 — หุ้นบุริมสิทธิที่ต้องไถ่ถอน (Mandatorily Redeemable Preferred Shares)",
+    body: `บริษัท ข. จำกัด ออกหุ้นบุริมสิทธิเมื่อ 1/1/25x1 มูลค่าตามตรา 10,000,000 บาท (1,000 หุ้น × 10,000 บาท) อัตราเงินปันผล 5% จ่ายปลายปี เงื่อนไข: บริษัทต้องไถ่ถอนคืนเป็นเงินสดเต็มจำนวน ณ 31/12/25x5 (5 ปี) อัตราตลาด (Effective Rate) 8%
+
+PVA(8%, 5 ปี) = 3.9927
+PV(8%, 5 ปี) = 0.6806
+
+ให้ทำ:
+1. จัดประเภทเครื่องมือนี้ — เป็น Liability หรือ Equity?
+2. คำนวณ Liability ณ วันที่ออก
+3. บันทึกบัญชี ณ วันออก
+4. การจ่ายเงินปันผล — รับรู้เป็นอะไร?`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ</h4>
+
+<p><strong>1. การจัดประเภท:</strong></p>
+<div class="key-concept">
+หุ้นบุริมสิทธิที่ <strong>ต้องไถ่ถอนคืน</strong> (Mandatorily Redeemable) ณ วันที่กำหนด → <strong>เข้านิยามหนี้สินทางการเงิน (Financial Liability)</strong> ตาม TAS 32.18(a) — เพราะผู้ออกมีภาระต้องส่งมอบเงินสดในเวลาที่กำหนด — เป็นการใช้ <strong>Substance over Form</strong>
+</div>
+
+<p><strong>2. คำนวณ Liability:</strong></p>
+<table>
+<tr><th>รายการ</th><th>จำนวนเงิน</th></tr>
+<tr><td>PV ของเงินปันผล: 10,000,000 × 5% × 3.9927</td><td>1,996,350</td></tr>
+<tr><td>PV ของเงินไถ่ถอน: 10,000,000 × 0.6806</td><td>6,806,000</td></tr>
+<tr><th>Liability ณ วันออก</th><th>8,802,350</th></tr>
+</table>
+
+<p><em>หมายเหตุ: ในทางปฏิบัติ หากเงินที่ได้รับ = 10,000,000 ส่วนต่าง 1,197,650 จะถูกจัดการตามลักษณะ (หากเป็นการลดหย่อน Equity ก็ไม่เกิด หาก Bond at Premium ก็ Amortize)</em></p>
+
+<p><strong>3. บันทึกบัญชี ณ วันออก:</strong></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>เงินสด</td><td>10,000,000</td><td></td></tr>
+<tr><td>หุ้นบุริมสิทธิ (Liability)</td><td></td><td>10,000,000</td></tr>
+</table>
+
+<p><strong>4. เงินปันผลที่จ่าย:</strong></p>
+<div class="key-concept">
+เนื่องจากจัดเป็น Liability → เงินปันผล <strong>ต้องรับรู้เป็นดอกเบี้ยจ่ายใน P&L</strong> (ไม่ใช่ Distribution ของกำไรสะสม)
+</div>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>ดอกเบี้ยจ่าย (5% × 10,000,000)</td><td>500,000</td><td></td></tr>
+<tr><td>เงินสด</td><td></td><td>500,000</td></tr>
+</table>
+
+<div class="key-concept">
+<strong>เปรียบเทียบ:</strong><br>
+• <strong>หุ้นบุริมสิทธิทั่วไป (ไม่มี Mandatory Redemption):</strong> เป็น Equity — เงินปันผลหักจากกำไรสะสม<br>
+• <strong>หุ้นบุริมสิทธิที่ต้องไถ่ถอนภาคบังคับ:</strong> เป็น Liability — เงินปันผลเป็น Finance Cost ใน P&L<br>
+• <strong>หุ้นบุริมสิทธิที่ผู้ถือมีสิทธิ์ขอไถ่ถอน (Puttable):</strong> โดยทั่วไปเป็น Liability ยกเว้นเข้าข้อยกเว้น TAS 32.16A
+</div>
+`
+  },
+
+  {
+    chap: 5,
+    num: 3,
+    ref: "AC2 ตัวอย่าง",
+    title: "TAS 32 — ตราสารผสม (Hybrid Instrument) แยกอนุพันธ์",
+    body: `บริษัท ค. ออกหุ้นกู้ในวันที่ 1/1/25x1 มูลค่าตามตรา 1,000,000 บาท อายุ 5 ปี อัตราดอกเบี้ย 6% จ่ายปลายปี เงื่อนไขพิเศษ: ผู้ถือมีสิทธิ์เลือกแปลงเป็นหุ้นสามัญในอัตรา 100 หุ้น/หน่วย 1,000 บาท หรือรับเงินคืนตามตรา
+
+อัตราตลาดสำหรับหุ้นกู้ปกติ (ไม่มี Option) = 8%
+PVA(8%, 5 ปี) = 3.9927
+PV(8%, 5 ปี) = 0.6806
+
+ให้ทำ:
+1. ระบุว่าเป็น Compound Instrument หรือ Hybrid Instrument?
+2. แยกองค์ประกอบ Liability และ Equity
+3. หาก Option ในการแปลงสภาพเป็นอนุพันธ์ฝังตัว (Embedded Derivative) ที่ต้องแยก — ต้องบันทึกอย่างไร?`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ</h4>
+
+<p><strong>1. ประเภทตราสาร:</strong></p>
+<div class="key-concept">
+เนื่องจากการแปลงสภาพเป็นจำนวนหุ้นคงที่ (Fixed-for-Fixed: 100 หุ้น/1,000 บาท) → จัดเป็น <strong>Compound Instrument (TAS 32)</strong> ไม่ใช่ Hybrid<br>
+หากเป็น Variable Conversion Ratio (เช่น แปลงเป็นจำนวนหุ้นมูลค่าเท่ากับ 1,200 บาทเสมอ) → จะเป็น Embedded Derivative ภายใต้ TFRS 9
+</div>
+
+<p><strong>2. แยกองค์ประกอบ (Compound Instrument):</strong></p>
+<table>
+<tr><th>รายการ</th><th>จำนวนเงิน</th></tr>
+<tr><td>PV ของดอกเบี้ย: 1,000,000 × 6% × 3.9927</td><td>239,562</td></tr>
+<tr><td>PV ของเงินต้น: 1,000,000 × 0.6806</td><td>680,600</td></tr>
+<tr><th>Liability (PV รวม)</th><th>920,162</th></tr>
+<tr><td>เงินที่ได้รับทั้งหมด</td><td>1,000,000</td></tr>
+<tr><th>Equity Component (Conversion Option)</th><th>79,838</th></tr>
+</table>
+
+<p><strong>3. บันทึกบัญชี ณ วันออก:</strong></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>เงินสด</td><td>1,000,000</td><td></td></tr>
+<tr><td>หุ้นกู้แปลงสภาพ (Liability)</td><td></td><td>920,162</td></tr>
+<tr><td>ส่วนของเจ้าของ — สิทธิแปลงสภาพ</td><td></td><td>79,838</td></tr>
+</table>
+
+<div class="key-concept">
+<strong>เปรียบเทียบหลักการ:</strong><br>
+• <strong>Compound Instrument (TAS 32):</strong> Host = หนี้สิน + Option ที่เป็น Equity ปริมาณหุ้นคงที่<br>
+• <strong>Hybrid Instrument (TFRS 9):</strong> Host = หนี้สิน/สินทรัพย์ + Embedded Derivative ที่ไม่เป็น Equity (เช่น แปลงเป็นจำนวนหุ้นแปรผัน, Index-linked) → ต้องแยกอนุพันธ์มาวัดที่ FV<br>
+• Compound แยกได้ครั้งเดียวที่ Initial Recognition แล้วไม่ Amortize Equity Component<br>
+• Embedded Derivative ใน Hybrid ต้องวัด FV ทุกสิ้นรอบ การเปลี่ยน FV รับรู้ใน P&L
+</div>
+`
+  },
+
+  // ===== TFRS 5 =====
+  {
+    chap: 6,
+    num: 1,
+    ref: "AC2 1/2567 ข้อ 5",
+    title: "TFRS 5 — การจัดประเภทเป็นสินทรัพย์ถือไว้เพื่อขาย + การวัดมูลค่า",
+    body: `บริษัท ก จำกัด ตัดสินใจที่จะขายโรงงานในจังหวัดสมุทรปราการเมื่อ 1 ม.ค. 25x1 เพื่อย้ายการผลิตเครื่องจักรไปต่างประเทศ ผู้บริหารได้ดำเนินการเสนอขายให้ตัวแทนซื้อขายอสังหาริมทรัพย์โดยเสนอราคาขายในตลาด คาดว่าจะขายภายใน 6 เดือน
+
+ข้อมูล ณ วันที่ 1 ม.ค. 25x1:
+• โรงงาน — มูลค่าตามบัญชี 8,000,000 บาท (ราคาทุน 12,000,000 หัก ค่าเสื่อมสะสม 4,000,000)
+• อายุการใช้งานคงเหลือ 10 ปี
+• ตลาดประเมินมูลค่ายุติธรรม 7,500,000 บาท
+• ต้นทุนการขายโดยตรง 200,000 บาท
+
+ณ 31 ธ.ค. 25x1: ยังไม่ได้ขาย ตลาดประเมินมูลค่ายุติธรรมลดเหลือ 6,800,000 บาท ต้นทุนการขายโดยตรง 250,000 บาท
+
+ให้ทำ:
+1. การจัดประเภทสินทรัพย์ ณ 1 ม.ค. 25x1
+2. การวัดมูลค่าเริ่มแรกตาม TFRS 5
+3. รับรู้ผลกระทบ ณ 31 ธ.ค. 25x1 (Impairment)
+4. กรณีเปลี่ยนแผนไม่ขาย — ต้องวัดมูลค่าอย่างไร?`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ</h4>
+
+<div class="key-concept">
+<strong>TFRS 5.7-8:</strong> เงื่อนไข Held for Sale: (1) พร้อมขายทันที (2) ขายภายใน 12 เดือน (3) ผู้บริหารตกลง + มีแผน (4) ราคาสมเหตุสมผล (5) ไม่น่าจะเปลี่ยนแผน
+</div>
+
+<p><strong>1. การจัดประเภท ณ 1 ม.ค. 25x1:</strong></p>
+<p>เข้าเงื่อนไขทั้งหมด → จัดประเภทเป็น <strong>Non-current Asset Held for Sale</strong></p>
+
+<p><strong>2. การวัดมูลค่าเริ่มแรก:</strong></p>
+<p><span class="formula">Carrying Amount = 8,000,000</span></p>
+<p><span class="formula">FVLCTS = 7,500,000 − 200,000 = 7,300,000</span></p>
+<p>ใช้ <strong>Lower of: 7,300,000</strong> บาท → รับรู้ขาดทุนจากการด้อยค่า 700,000 บาท</p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>สินทรัพย์ถือไว้เพื่อขาย</td><td>7,300,000</td><td></td></tr>
+<tr><td>ค่าเสื่อมราคาสะสม</td><td>4,000,000</td><td></td></tr>
+<tr><td>ขาดทุนจากการด้อยค่า (P/L)</td><td>700,000</td><td></td></tr>
+<tr><td>ที่ดิน อาคารและอุปกรณ์ (ราคาทุน)</td><td></td><td>12,000,000</td></tr>
+</table>
+<p><em>หมายเหตุ: หยุดคิดค่าเสื่อมราคาตั้งแต่จัดประเภทเป็น HFS</em></p>
+
+<p><strong>3. ผลกระทบ ณ 31 ธ.ค. 25x1:</strong></p>
+<p>FVLCTS ใหม่ = 6,800,000 − 250,000 = 6,550,000 บาท</p>
+<p>ลดลงจาก 7,300,000 → 6,550,000 = 750,000 บาท → รับรู้ขาดทุนเพิ่ม</p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>ขาดทุนจากการด้อยค่า</td><td>750,000</td><td></td></tr>
+<tr><td>สินทรัพย์ถือไว้เพื่อขาย</td><td></td><td>750,000</td></tr>
+</table>
+
+<p><strong>4. กรณีเปลี่ยนแผนไม่ขาย (TFRS 5.27):</strong></p>
+<p>วัดด้วย Lower of:</p>
+<ul>
+<li>(a) Carrying Amount ก่อนจัดประเภทใหม่ ปรับด้วยค่าเสื่อมราคาที่จะเกิดถ้าไม่ได้จัดประเภทใหม่ — เช่น สมมติเปลี่ยนใจสิ้นปี 25x1: 8,000,000 − (8,000,000/10) = 7,200,000 บาท</li>
+<li>(b) Recoverable Amount (Higher of FVLCTS หรือ Value in Use) ณ วันที่ตัดสินใจไม่ขาย</li>
+</ul>
+<p>หากเลือก (a) = 7,200,000 และ FVLCTS = 6,550,000 → ใช้ค่าที่ต่ำกว่า (Lower of) คือ 6,550,000 บาท</p>
+
+<div class="key-concept">
+<strong>หมายเหตุ:</strong><br>
+• สินทรัพย์ Held for Sale แสดงเป็นรายการเดียวในงบฐานะการเงิน ภายใต้สินทรัพย์หมุนเวียน<br>
+• หยุดคิดค่าเสื่อมราคาทันที (TFRS 5.25)<br>
+• การกลับรายการขาดทุนจากการด้อยค่าได้ — แต่ไม่เกินยอดที่เคยรับรู้
+</div>
+`
+  },
+
+  {
+    chap: 6,
+    num: 2,
+    ref: "AC2 3/2566 ข้อ 2",
+    title: "TFRS 5 — การกลับรายการขาดทุนจากการด้อยค่า + Discontinued Operations",
+    body: `บริษัท ข จำกัด มีสายการผลิตที่ตัดสินใจหยุดการดำเนินงานเมื่อ 1 ม.ค. 25x1 ข้อมูลสายผลิต A:
+• มูลค่าตามบัญชีรวม 11,500,000 บาท
+• ผู้บริหารเสนอขายเป็น Disposal Group
+• FVLCTS ณ 1 ม.ค. 25x1 = 9,400,000 บาท
+• FVLCTS ณ 31 ธ.ค. 25x1 = 10,200,000 บาท (ปรับขึ้น)
+• ในปี 25x1 สาย A มีรายได้ 5,000,000 ค่าใช้จ่าย 5,800,000 (ขาดทุนจากการดำเนินงาน 800,000)
+• ภาษีเงินได้ 20%
+
+ให้ทำ:
+1. รับรู้ขาดทุนจากการด้อยค่า ณ 1 ม.ค. 25x1
+2. การกลับรายการขาดทุน ณ 31 ธ.ค. 25x1
+3. การแสดงผลของ Discontinued Operations ในงบ P&L`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ</h4>
+
+<p><strong>1. ขาดทุนจากการด้อยค่า ณ 1 ม.ค. 25x1:</strong></p>
+<p>Carrying Amount 11,500,000 vs FVLCTS 9,400,000 → ใช้ FVLCTS</p>
+<p>ขาดทุน = 11,500,000 − 9,400,000 = <strong>2,100,000 บาท</strong></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>ขาดทุนจากการด้อยค่า</td><td>2,100,000</td><td></td></tr>
+<tr><td>กลุ่มสินทรัพย์ที่จัดประเภทเพื่อขาย</td><td></td><td>2,100,000</td></tr>
+</table>
+
+<p><strong>2. การกลับรายการขาดทุน ณ 31 ธ.ค. 25x1:</strong></p>
+<p>FVLCTS เพิ่มจาก 9,400,000 → 10,200,000 = เพิ่ม 800,000 บาท</p>
+<div class="key-concept">
+<strong>TFRS 5.21-22:</strong> กลับรายการได้แต่ไม่เกินขาดทุนที่เคยรับรู้ทั้งหมด (2,100,000) → กลับ 800,000 บาทได้ทั้งหมด
+</div>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>กลุ่มสินทรัพย์ที่จัดประเภทเพื่อขาย</td><td>800,000</td><td></td></tr>
+<tr><td>กลับรายการขาดทุนจากการด้อยค่า (P/L)</td><td></td><td>800,000</td></tr>
+</table>
+
+<p><strong>3. การแสดง Discontinued Operations ในงบ P&L:</strong></p>
+<p>คำนวณกำไร/ขาดทุนของ Discontinued Operations:</p>
+<table>
+<tr><th>รายการ</th><th>จำนวนเงิน</th></tr>
+<tr><td>ขาดทุนจากการดำเนินงาน</td><td>(800,000)</td></tr>
+<tr><td>ขาดทุนจากการด้อยค่าสุทธิ: (2,100,000) + 800,000</td><td>(1,300,000)</td></tr>
+<tr><th>ขาดทุนก่อนภาษี</th><th>(2,100,000)</th></tr>
+<tr><td>ภาษีคืนได้ (20%)</td><td>420,000</td></tr>
+<tr><th>ขาดทุนจาก Discontinued Operations หลังภาษี</th><th>(1,680,000)</th></tr>
+</table>
+
+<p>แสดงในงบ P&L:</p>
+<div class="problem-body">
+งบกำไรขาดทุนเบ็ดเสร็จ — บางส่วน:
+
+   กำไรจากการดำเนินงานต่อเนื่อง (Continuing Operations)        xxx
+   ─────────────────────────────────────────────────
+   ขาดทุนจาก Discontinued Operations (สุทธิจากภาษี)        (1,680,000)
+   ─────────────────────────────────────────────────
+   กำไรสุทธิรวม                                                xxx
+</div>
+
+<div class="key-concept">
+<strong>หลักการ:</strong><br>
+• Discontinued Operation = ส่วนงานที่ขายแล้ว/จัดประเภท HFS + เป็นส่วนหลักของธุรกิจ<br>
+• แสดงเป็นรายการเดียวสุทธิจากภาษีในงบ P&L (TFRS 5.33)<br>
+• แยกผลของกระแสเงินสดจาก Discontinued Operations ในงบกระแสเงินสดได้
+</div>
+`
+  },
+
+  {
+    chap: 6,
+    num: 3,
+    ref: "AC2 2/2566 ข้อ 3.2",
+    title: "TFRS 5 — การกลับรายการขาดทุนจากการด้อยค่า + ค่าเสื่อมราคาสะสม",
+    body: `บริษัท ค จำกัด มีสินทรัพย์ที่เคยจัดประเภทเป็น Held for Sale แล้วเปลี่ยนใจไม่ขายเมื่อ 31 ธ.ค. 25x1 ข้อมูล:
+• ราคาทุนเดิม 14,000,000 บาท (ก่อนจัดประเภทใหม่ ณ 1 ม.ค. 25x0)
+• ค่าเสื่อมราคาสะสม ณ 1 ม.ค. 25x0 = 4,000,000 บาท
+• Carrying Amount ณ 1 ม.ค. 25x0 = 10,000,000 บาท
+• FVLCTS ณ 1 ม.ค. 25x0 = 9,000,000 บาท → รับรู้ขาดทุน 1,000,000
+• อายุการใช้งานคงเหลือ 10 ปี วิธีเส้นตรง
+• Recoverable Amount ณ 31 ธ.ค. 25x1 = 8,500,000 บาท
+
+ให้ทำ:
+1. คำนวณ Carrying Amount หากไม่ได้จัดประเภทใหม่ (Hypothetical)
+2. คำนวณค่าเสื่อมราคาที่หายไประหว่างเป็น HFS
+3. การวัดมูลค่าเมื่อเปลี่ยนแผนไม่ขาย`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ</h4>
+
+<p><strong>1. Hypothetical Carrying Amount (ถ้าไม่ HFS):</strong></p>
+<p>ค่าเสื่อมที่ควรคิดในช่วง HFS (2 ปี: 25x0, 25x1):</p>
+<p>= (10,000,000 / 10) × 2 = 2,000,000 บาท</p>
+<table>
+<tr><th>รายการ</th><th>จำนวน</th></tr>
+<tr><td>Carrying Amount ณ 1 ม.ค. 25x0</td><td>10,000,000</td></tr>
+<tr><td>− ค่าเสื่อม 2 ปี (Hypothetical)</td><td>(2,000,000)</td></tr>
+<tr><th>Hypothetical CA ณ 31 ธ.ค. 25x1</th><th>8,000,000</th></tr>
+</table>
+
+<p><strong>2. การวัดมูลค่าเมื่อเปลี่ยนแผนไม่ขาย (TFRS 5.27):</strong></p>
+<div class="key-concept">
+<strong>วัดด้วย Lower of:</strong><br>
+(a) Hypothetical Carrying Amount (ปรับค่าเสื่อมราคา) = <strong>8,000,000</strong><br>
+(b) Recoverable Amount (Higher of FVLCTS หรือ VIU) = <strong>8,500,000</strong>
+</div>
+<p>ใช้ Lower of 8,000,000 บาท</p>
+
+<p><strong>3. การปรับปรุงบัญชี:</strong></p>
+<p>ยอดสินทรัพย์ HFS ในบัญชี = 9,000,000 บาท (ที่เคยปรับลด)</p>
+<p>ต้องปรับเป็น 8,000,000 → ลดลง 1,000,000 บาท</p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>ที่ดิน อาคารและอุปกรณ์ (Reclassify กลับ)</td><td>14,000,000</td><td></td></tr>
+<tr><td>ขาดทุนจากการเปลี่ยนแผน (P/L)</td><td>1,000,000</td><td></td></tr>
+<tr><td>ค่าเสื่อมราคาสะสม</td><td></td><td>6,000,000*</td></tr>
+<tr><td>สินทรัพย์ Held for Sale</td><td></td><td>9,000,000</td></tr>
+</table>
+<p><em>* ค่าเสื่อมสะสมเดิม 4,000,000 + ปรับเพิ่ม 2,000,000 = 6,000,000</em></p>
+
+<div class="key-concept">
+<strong>หลักสำคัญ:</strong><br>
+• เมื่อเปลี่ยนแผน — ปรับ Carrying Amount เสมือนไม่เคยจัดประเภทใหม่<br>
+• กลับเข้าคิดค่าเสื่อมราคาตามปกติ<br>
+• ผลต่างจากการปรับปรุงรับรู้ใน P&L ในงวดที่ตัดสินใจไม่ขาย<br>
+• ค่าเสื่อมราคาในช่วง HFS — ไม่คิดในตอนนั้น แต่นำมาคิดย้อนเมื่อกลับเข้าใช้
+</div>
+`
+  },
+
+  // ===== TFRS 13 - Fair Value =====
+  {
+    chap: 7,
+    num: 1,
+    ref: "AC2 ตัวอย่าง TFRS 13",
+    title: "TFRS 13 — Principal Market vs Most Advantageous Market",
+    body: `บริษัทมีสินทรัพย์ทางการเงินที่ต้องการวัดมูลค่ายุติธรรม สินทรัพย์นี้ซื้อขายใน 2 ตลาด:
+
+ตลาด A (ตลาดหลัก — ปริมาณกิจกรรมสูงสุด):
+• ราคาเสนอขาย 200 บาท
+• ต้นทุนการทำธุรกรรม 5 บาท
+• ค่าใช้จ่ายในการขนส่ง 3 บาท
+
+ตลาด B (ตลาดที่ได้เปรียบกว่า):
+• ราคาเสนอขาย 210 บาท
+• ต้นทุนการทำธุรกรรม 8 บาท
+• ค่าใช้จ่ายในการขนส่ง 4 บาท
+
+ให้ทำ:
+1. คำนวณราคาขายสุทธิแต่ละตลาด
+2. กิจการเข้าถึงได้ทั้ง 2 ตลาด — ต้องใช้ตลาดใดในการวัด FV?
+3. คำนวณ Fair Value
+4. จะเปลี่ยนคำตอบหรือไม่ หากเข้าถึงได้เฉพาะตลาด B?`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ</h4>
+
+<div class="key-concept">
+<strong>TFRS 13.16:</strong> ใช้ Principal Market ก่อน หากไม่มีจึงใช้ Most Advantageous Market<br>
+<strong>FV = ราคา − ค่าใช้จ่ายในการขนส่ง</strong> (ไม่หัก Transaction Cost)<br>
+Transaction Cost ใช้เพื่อ <strong>เปรียบเทียบ</strong> ตลาดเท่านั้น
+</div>
+
+<p><strong>1. ราคาขายสุทธิแต่ละตลาด (เพื่อเปรียบเทียบ):</strong></p>
+<table>
+<tr><th>ตลาด</th><th>ราคา</th><th>− Transaction Cost</th><th>− ค่าขนส่ง</th><th>สุทธิ</th></tr>
+<tr><td>A (หลัก)</td><td>200</td><td>5</td><td>3</td><td>192</td></tr>
+<tr><td>B (ได้เปรียบ)</td><td>210</td><td>8</td><td>4</td><td>198</td></tr>
+</table>
+
+<p><strong>2. ตลาดที่ใช้วัด FV:</strong></p>
+<p>เนื่องจากกิจการเข้าถึงตลาด A ซึ่งเป็น <strong>Principal Market</strong> ได้ → ต้องใช้ตลาด A เป็นหลัก ไม่ว่าตลาด B จะให้ราคาสูงกว่าก็ตาม</p>
+
+<p><strong>3. Fair Value:</strong></p>
+<p>FV = ราคาในตลาด A − ค่าใช้จ่ายในการขนส่ง = 200 − 3 = <strong>197 บาท</strong></p>
+<p><em>(หัก Transport Cost ออกจาก FV เพราะเป็นคุณลักษณะของสินทรัพย์ที่ตำแหน่งปัจจุบัน; ไม่หัก Transaction Cost จาก FV)</em></p>
+
+<p><strong>4. หากเข้าถึงได้เฉพาะตลาด B:</strong></p>
+<p>เนื่องจากไม่มี Principal Market ที่เข้าถึงได้ → ใช้ <strong>Most Advantageous Market = ตลาด B</strong></p>
+<p>FV = 210 − 4 = <strong>206 บาท</strong></p>
+
+<div class="key-concept">
+<strong>หลักการสำคัญ:</strong><br>
+• Principal Market พิจารณาจากปริมาณ Volume สูงสุด ไม่ใช่ราคาดีที่สุด<br>
+• Most Advantageous Market พิจารณาจาก Net Price หลังหัก Transaction + Transport Cost<br>
+• FV หัก Transport Cost (ทำให้สินทรัพย์อยู่ที่ตำแหน่งซื้อขาย) แต่ไม่หัก Transaction Cost<br>
+• กิจการต้องเข้าถึงตลาดนั้นได้จริง ณ วันวัดมูลค่า
+</div>
+`
+  },
+
+  {
+    chap: 7,
+    num: 2,
+    ref: "AC2 ตัวอย่าง Fair Value Hierarchy",
+    title: "TFRS 13 — ลำดับชั้นข้อมูล (Fair Value Hierarchy) Level 1/2/3",
+    body: `บริษัทต้องวัดมูลค่ายุติธรรมของสินทรัพย์ 4 รายการ ณ 31 ธ.ค. 25x1:
+
+A. หุ้นสามัญของ บริษัท X ในตลาดหลักทรัพย์ (Active Market) — ราคาปิด 100 บาท/หุ้น
+B. หุ้นกู้บริษัท Y — ไม่มีตลาดซื้อขาย แต่มีข้อมูล Yield Curve ของหุ้นกู้คล้ายกัน
+C. หุ้นในกิจการที่ไม่มีตลาดซื้อขาย (Private Company) — ใช้ DCF Model
+D. อาคารสำนักงาน — ใช้ราคาประเมินอ้างอิงข้อมูลตลาดอสังหาริมทรัพย์เพื่ออาคารคล้ายกัน
+
+ให้ทำ:
+1. จัดประเภทแต่ละรายการเข้า Level 1/2/3
+2. อธิบายเกณฑ์การจัดประเภท
+3. การเปิดเผยข้อมูลที่จำเป็น`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ</h4>
+
+<p><strong>1. การจัดประเภท:</strong></p>
+<table>
+<tr><th>รายการ</th><th>Level</th><th>เหตุผล</th></tr>
+<tr><td>A. หุ้น X ในตลาดหลักทรัพย์</td><td><strong>Level 1</strong></td><td>Quoted Price ในตลาด Active สำหรับสินทรัพย์เหมือนกัน ที่กิจการเข้าถึงได้</td></tr>
+<tr><td>B. หุ้นกู้ Y ใช้ Yield Curve คล้าย</td><td><strong>Level 2</strong></td><td>Observable Inputs อื่นที่ไม่ใช่ Quoted Price ใน Level 1 (เช่น ราคาสินทรัพย์คล้าย Yield Curve)</td></tr>
+<tr><td>C. หุ้น Private (DCF)</td><td><strong>Level 3</strong></td><td>Unobservable Inputs — ประมาณการเอง (เช่น Growth Rate, Discount Rate)</td></tr>
+<tr><td>D. อาคารใช้ข้อมูลตลาดอ้างอิง</td><td><strong>Level 2</strong></td><td>ราคาที่สังเกตได้ของสินทรัพย์คล้ายในตลาด</td></tr>
+</table>
+
+<p><strong>2. เกณฑ์การจัดประเภทตาม TFRS 13.72-90:</strong></p>
+<div class="key-concept">
+<strong>Level 1 (น่าเชื่อถือสูงสุด):</strong> Quoted Price ในตลาด Active สำหรับสินทรัพย์/หนี้สิน <em>เหมือนกัน</em> — ห้ามปรับแต่ง<br><br>
+<strong>Level 2:</strong> Observable Inputs อื่น เช่น<br>
+• Quoted Price ในตลาด Active สำหรับสินทรัพย์ <em>คล้ายกัน</em><br>
+• Quoted Price ในตลาด <em>ไม่ Active</em> สำหรับสินทรัพย์เหมือนกัน<br>
+• Observable Inputs อื่น เช่น Interest Rates, Yield Curves, Volatilities<br><br>
+<strong>Level 3:</strong> Unobservable Inputs — ใช้เมื่อไม่มี Observable Inputs ที่เหมาะสม<br>
+• กิจการประมาณการเอง ใช้ข้อมูลภายในที่ดีที่สุด
+</div>
+
+<p><strong>3. การเปิดเผยข้อมูล TFRS 13.91-99:</strong></p>
+<ul>
+<li>Level ของข้อมูลที่ใช้</li>
+<li>วิธีการประเมินมูลค่า (Valuation Techniques) — Market, Cost, Income Approach</li>
+<li>Inputs ที่ใช้และข้อมูลทางคุณภาพ</li>
+<li>Sensitivity Analysis สำหรับ Level 3</li>
+<li>การโอนระหว่าง Levels ในงวด</li>
+<li>Reconciliation ของ Level 3 (ยอดเริ่ม → เปลี่ยนแปลง → ยอดสิ้น)</li>
+</ul>
+`
+  },
+
+  // ===== TFRS 2 =====
+  {
+    chap: 8,
+    num: 1,
+    ref: "AC2 ตัวอย่าง ESOP",
+    title: "TFRS 2 — Equity-settled Share Options (ESOP) ตลอด Vesting Period",
+    body: `บริษัท ก จำกัด (มหาชน) ให้สิทธิซื้อหุ้น (Stock Options) แก่พนักงาน 50 คน เมื่อ 1 ม.ค. 25x1 มีเงื่อนไข:
+• สิทธิซื้อหุ้น 1,000 หุ้น/คน รวม 50,000 หุ้น
+• Strike Price 50 บาท/หุ้น
+• Service Condition: ทำงาน 3 ปี
+• Fair Value ของ Option ณ Grant Date (Black-Scholes) = 20 บาท/Option
+• ประมาณการลาออก ณ ต้น Vesting Period: 5 คน
+
+ข้อมูลจริง:
+• สิ้นปี 25x1: ลาออกจริง 2 คน คาดว่าอีก 4 คนลาออกในอนาคต
+• สิ้นปี 25x2: ลาออกจริงสะสม 5 คน คาดว่าอีก 1 คนลาออก
+• สิ้นปี 25x3: ลาออกจริงสะสม 6 คน
+
+ให้ทำ:
+1. คำนวณค่าใช้จ่ายในแต่ละปี
+2. บันทึกบัญชีสิ้นปี 25x1, 25x2, 25x3
+3. บันทึกบัญชีเมื่อใช้สิทธิจริง 35,000 หุ้น ในปี 25x4`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ — TFRS 2 Equity-settled</h4>
+
+<div class="key-concept">
+<strong>หลัก TFRS 2:</strong> วัด FV ณ Grant Date — ตลอด Vesting Period ปรับ <em>เฉพาะ Service Condition</em> ไม่ปรับ FV
+</div>
+
+<p><strong>1. คำนวณค่าใช้จ่ายแต่ละปี:</strong></p>
+<table>
+<tr><th>สิ้นปี</th><th>คาดเหลือ</th><th>หุ้น</th><th>Total Cost</th><th>สะสม %</th><th>สะสม</th><th>ค่าใช้จ่ายงวดนี้</th></tr>
+<tr><td>25x1</td><td>50−6=44 คน</td><td>44,000</td><td>880,000</td><td>1/3</td><td>293,333</td><td>293,333</td></tr>
+<tr><td>25x2</td><td>50−6=44 คน</td><td>44,000</td><td>880,000</td><td>2/3</td><td>586,667</td><td>293,333</td></tr>
+<tr><td>25x3</td><td>50−6=44 คน (จริง)</td><td>44,000</td><td>880,000</td><td>3/3</td><td>880,000</td><td>293,333</td></tr>
+</table>
+<p><em>คำนวณ Total Cost = หุ้น × FV ต่อ Option = 44,000 × 20 = 880,000 บาท</em></p>
+
+<p><strong>2. บันทึกบัญชี:</strong></p>
+<p><em>สิ้นปี 25x1:</em></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>ค่าใช้จ่ายพนักงาน (เงินเดือน/ผลตอบแทน)</td><td>293,333</td><td></td></tr>
+<tr><td>ส่วนของเจ้าของ — สิทธิซื้อหุ้น</td><td></td><td>293,333</td></tr>
+</table>
+
+<p><em>สิ้นปี 25x2 และ 25x3:</em> บันทึกเหมือนกัน 293,333 บาท/ปี (สมมติว่าประมาณการคงที่)</p>
+
+<p><strong>3. การใช้สิทธิจริงในปี 25x4 (35,000 หุ้น Par 10 บาท):</strong></p>
+<p>เงินที่กิจการได้รับ = 35,000 × 50 = 1,750,000 บาท</p>
+<p>โอนจาก Stock Option Reserve = 880,000 × (35,000/44,000) = 700,000 บาท</p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>เงินสด</td><td>1,750,000</td><td></td></tr>
+<tr><td>ส่วนของเจ้าของ — สิทธิซื้อหุ้น</td><td>700,000</td><td></td></tr>
+<tr><td>หุ้นสามัญ (35,000 × 10)</td><td></td><td>350,000</td></tr>
+<tr><td>ส่วนเกินมูลค่าหุ้น</td><td></td><td>2,100,000</td></tr>
+</table>
+
+<p><strong>สิทธิที่ไม่ใช้ (9,000 หุ้น = 180,000):</strong> โอนภายใน Equity ไปยัง Retained Earnings หรือคงไว้ตามนโยบาย — ไม่กลับเข้า P&L</p>
+
+<div class="key-concept">
+<strong>สรุปหลัก:</strong><br>
+• Equity-settled: ค่าใช้จ่าย + Equity Reserve — วัดที่ Grant Date FV<br>
+• ปรับเฉพาะจำนวนพนักงานที่ผ่าน Service Condition (Estimate Update)<br>
+• ไม่ปรับ Fair Value แม้ราคาตลาดเปลี่ยน<br>
+• Vesting Period — ทยอยรับรู้ตาม % สะสม
+</div>
+`
+  },
+
+  {
+    chap: 8,
+    num: 2,
+    ref: "AC2 ตัวอย่าง Cash-settled",
+    title: "TFRS 2 — Cash-settled SAR (Stock Appreciation Rights)",
+    body: `บริษัท ข จำกัด ให้ Stock Appreciation Rights (SAR) แก่ผู้บริหาร 10 คน เมื่อ 1 ม.ค. 25x1:
+• SAR 1,000 หน่วย/คน รวม 10,000 หน่วย
+• ระยะเวลา 3 ปี Service Condition
+• กิจการต้องจ่ายเป็นเงินสด = (Market Price − Base Price 50) × SAR ที่ Vest
+
+ข้อมูลมูลค่ายุติธรรมของ SAR:
+• 31 ธ.ค. 25x1: 8 บาท/SAR
+• 31 ธ.ค. 25x2: 15 บาท/SAR
+• 31 ธ.ค. 25x3: 12 บาท/SAR (Vesting Date)
+• Market Price ณ Settlement Date 25x4 = 70 บาท (Intrinsic 20 บาท)
+
+สมมติพนักงานครบทั้ง 10 คน
+
+ให้ทำ:
+1. คำนวณ Liability และค่าใช้จ่ายในแต่ละปี
+2. บันทึกบัญชี ณ Settlement Date
+3. ผลกระทบจากการเปลี่ยน FV ของ Liability`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ — Cash-settled SAR</h4>
+
+<div class="key-concept">
+<strong>หลัก TFRS 2.30-33:</strong> Cash-settled — รับรู้เป็น Liability และวัดด้วย FV ทุกสิ้นรอบ จนกระทั่งชำระจริง<br>
+การเปลี่ยน FV รับรู้ใน P&L
+</div>
+
+<p><strong>1. คำนวณ Liability และค่าใช้จ่ายแต่ละปี:</strong></p>
+<table>
+<tr><th>สิ้นปี</th><th>FV/SAR</th><th>SAR รวม</th><th>Total FV</th><th>% Vested</th><th>Liability สะสม</th><th>ค่าใช้จ่ายงวด</th></tr>
+<tr><td>25x1</td><td>8</td><td>10,000</td><td>80,000</td><td>1/3</td><td>26,667</td><td>26,667</td></tr>
+<tr><td>25x2</td><td>15</td><td>10,000</td><td>150,000</td><td>2/3</td><td>100,000</td><td>73,333</td></tr>
+<tr><td>25x3</td><td>12</td><td>10,000</td><td>120,000</td><td>3/3</td><td>120,000</td><td>20,000</td></tr>
+</table>
+
+<p><strong>2. บันทึกบัญชี:</strong></p>
+<p><em>สิ้นปี 25x1 (Dr. ค่าใช้จ่าย Cr. Liability):</em></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>ค่าใช้จ่ายพนักงาน — SAR</td><td>26,667</td><td></td></tr>
+<tr><td>หนี้สิน — SAR</td><td></td><td>26,667</td></tr>
+</table>
+
+<p><em>สิ้นปี 25x2:</em> Dr. 73,333 / Cr. Liability 73,333 (เพิ่มเพราะ FV เพิ่ม)</p>
+<p><em>สิ้นปี 25x3:</em> Dr. 20,000 / Cr. Liability 20,000 (เพิ่มเล็กน้อยเพราะ FV ลด แต่ % Vest เพิ่ม)</p>
+
+<p><strong>3. Settlement Date 25x4 (จ่ายตาม Intrinsic Value 20 บาท):</strong></p>
+<p>เงินจ่าย = 10,000 × 20 = 200,000 บาท</p>
+<p>ปรับ Liability จาก 120,000 → 200,000 = ต้องปรับเพิ่ม 80,000</p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>ค่าใช้จ่ายพนักงาน — SAR (FV เปลี่ยน)</td><td>80,000</td><td></td></tr>
+<tr><td>หนี้สิน — SAR</td><td></td><td>80,000</td></tr>
+<tr><td>หนี้สิน — SAR</td><td>200,000</td><td></td></tr>
+<tr><td>เงินสด</td><td></td><td>200,000</td></tr>
+</table>
+
+<div class="key-concept">
+<strong>เปรียบเทียบ Equity-settled vs Cash-settled:</strong><br>
+• <strong>Equity-settled:</strong> วัด FV <em>ครั้งเดียว</em> ณ Grant Date → ไม่ปรับ FV<br>
+• <strong>Cash-settled:</strong> วัด FV <em>ทุกสิ้นรอบ</em> → ปรับ FV ใน P&L ทุกปี<br>
+• Cash-settled ทำให้ผลกำไรขาดทุนผันผวนตาม Market Price ของหุ้น
+</div>
+`
+  },
+
+  // ===== TAS 10 =====
+  {
+    chap: 9,
+    num: 1,
+    ref: "AC2 ตัวอย่าง Events After",
+    title: "TAS 10 — Adjusting vs Non-adjusting Events",
+    body: `บริษัท ค จำกัด มีรอบบัญชีสิ้นสุด 31 ธ.ค. 25x1 งบการเงินจะได้รับอนุมัติให้ออก 28 ก.พ. 25x2 ระหว่าง 1 ม.ค. ถึง 28 ก.พ. 25x2 เกิดเหตุการณ์ต่อไปนี้:
+
+(1) 15 ม.ค. 25x2: ลูกหนี้รายใหญ่ A ล้มละลาย ค้างชำระ 5,000,000 บาท บริษัท A มีปัญหาทางการเงินตั้งแต่ พ.ย. 25x1
+(2) 20 ม.ค. 25x2: ไฟไหม้คลังสินค้า เสียหาย 3,000,000 บาท
+(3) 25 ม.ค. 25x2: ตัดสินคดี — บริษัทต้องจ่ายชดเชย 2,000,000 บาท คดีเริ่ม มิ.ย. 25x1
+(4) 31 ม.ค. 25x2: ประกาศจ่ายเงินปันผล 4,000,000 บาทสำหรับปี 25x1
+(5) 5 ก.พ. 25x2: ราคาหุ้นในเงินลงทุนลดลงเนื่องจากความผันผวนของตลาด
+(6) 15 ก.พ. 25x2: ผู้บริหารตัดสินใจปิดสายผลิตบางส่วน
+(7) 20 ก.พ. 25x2: สินค้าคงเหลือมีคุณภาพต่ำกว่าที่คาด — มูลค่าลดเหลือ 60% (สินค้าผลิตปี 25x1)
+
+ให้ทำ:
+จำแนกเหตุการณ์เป็น Adjusting หรือ Non-adjusting + อธิบายเหตุผล + ผลกระทบต่องบ`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ — TAS 10</h4>
+
+<div class="key-concept">
+<strong>หลักการ:</strong><br>
+• <strong>Adjusting:</strong> ยืนยันสถานการณ์ที่มีอยู่ ณ วันสิ้นรอบ → ปรับงบ<br>
+• <strong>Non-adjusting:</strong> เหตุการณ์ใหม่หลังสิ้นรอบ → เปิดเผยในหมายเหตุ
+</div>
+
+<table>
+<tr><th>เหตุการณ์</th><th>ประเภท</th><th>เหตุผล + ผลกระทบ</th></tr>
+<tr><td>(1) ลูกหนี้ A ล้มละลาย</td><td><strong>Adjusting</strong></td><td>ปัญหามีอยู่ก่อน 31 ธ.ค. (พ.ย.) — ตั้งค่าเผื่อหนี้สงสัยจะสูญเต็มจำนวน 5,000,000</td></tr>
+<tr><td>(2) ไฟไหม้คลังสินค้า</td><td><strong>Non-adjusting</strong></td><td>เหตุการณ์ใหม่ — เปิดเผยเหตุการณ์ + ประมาณการความเสียหาย 3,000,000 ในหมายเหตุ</td></tr>
+<tr><td>(3) ตัดสินคดี</td><td><strong>Adjusting</strong></td><td>คดีฟ้องร้องก่อน 31 ธ.ค. — ยืนยันภาระ ปรับงบ ตั้งหนี้สิน 2,000,000</td></tr>
+<tr><td>(4) ประกาศจ่ายปันผล</td><td><strong>Non-adjusting</strong></td><td>การประกาศหลังสิ้นรอบ — ไม่ตั้งหนี้สิน เปิดเผยในหมายเหตุ (TAS 10.12-13)</td></tr>
+<tr><td>(5) ราคาหุ้นลดลง</td><td><strong>Non-adjusting</strong></td><td>การเปลี่ยนแปลงตลาดหลังสิ้นรอบ — เปิดเผยเท่านั้น</td></tr>
+<tr><td>(6) ปิดสายผลิต</td><td><strong>Non-adjusting</strong></td><td>การตัดสินใจใหม่หลังสิ้นรอบ — เปิดเผยรายละเอียดและผลกระทบ</td></tr>
+<tr><td>(7) สินค้าคุณภาพต่ำ</td><td><strong>Adjusting</strong></td><td>สภาพสินค้ามีอยู่แล้ว ณ 31 ธ.ค. — ปรับลดมูลค่าสินค้าคงเหลือเป็น NRV ตาม TAS 2</td></tr>
+</table>
+
+<div class="key-concept">
+<strong>การปรับงบสำหรับ Adjusting Events (รวม):</strong><br>
+Dr. ค่าใช้จ่ายหนี้สงสัยจะสูญ 5,000,000 / Cr. ค่าเผื่อหนี้สงสัย 5,000,000<br>
+Dr. ค่าใช้จ่ายตามคดี 2,000,000 / Cr. หนี้สินค้างจ่าย 2,000,000<br>
+Dr. ขาดทุนจากการลดมูลค่าสินค้า / Cr. สินค้าคงเหลือ (ตาม NRV)
+</div>
+`
+  },
+
+  {
+    chap: 9,
+    num: 2,
+    ref: "AC2 ตัวอย่าง Going Concern",
+    title: "TAS 10 — กรณีไม่สามารถดำเนินงานต่อเนื่อง (Going Concern)",
+    body: `บริษัท ง จำกัด มีรอบบัญชีสิ้นสุด 31 ธ.ค. 25x1 ในเดือน ก.พ. 25x2 ก่อนงบจะออก:
+• คู่ค้ารายใหญ่ยกเลิกสัญญา ทำให้รายได้ลดลง 70%
+• ธนาคารปฏิเสธการต่ออายุวงเงินสินเชื่อ
+• ผู้บริหารประเมินว่าไม่สามารถดำเนินงานต่อเนื่องได้
+
+ข้อมูลงบฐานะการเงิน ณ 31 ธ.ค. 25x1 (Going Concern Basis):
+• สินทรัพย์รวม 50,000,000 บาท (รวมที่ดิน 10 ล้าน, อาคาร 15 ล้าน, เครื่องจักร 12 ล้าน, สินค้าคงเหลือ 8 ล้าน, ลูกหนี้/เงินสด 5 ล้าน)
+• หนี้สินรวม 35,000,000 บาท
+• ส่วนของเจ้าของ 15,000,000 บาท
+
+ในกรณี Liquidation Basis: สินทรัพย์ขายได้ 32,000,000 บาท ค่าใช้จ่ายในการชำระบัญชี 3,000,000 บาท
+
+ให้ทำ:
+1. ผู้บริหารควรปฏิบัติอย่างไรกับงบการเงินปี 25x1?
+2. ต้องเปิดเผยข้อมูลอะไรบ้าง?
+3. ผลกระทบต่อมูลค่าสินทรัพย์/หนี้สิน`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ — TAS 10.14-16</h4>
+
+<div class="key-concept">
+<strong>TAS 10.14:</strong> หากเหตุการณ์หลังสิ้นรอบบ่งชี้ว่ากิจการไม่สามารถดำเนินงานต่อเนื่อง (Going Concern Assumption ไม่เหมาะสม) ต้องเปลี่ยน Basis ของการจัดทำงบ
+</div>
+
+<p><strong>1. การปฏิบัติกับงบการเงิน:</strong></p>
+<ul>
+<li>ต้องเปลี่ยนเกณฑ์การจัดทำงบจาก <strong>Going Concern Basis → Break-up/Liquidation Basis</strong></li>
+<li>แม้เหตุการณ์เกิดหลังวันสิ้นรอบก็ตาม</li>
+<li>จัดทำงบใหม่ทั้งหมด — เพราะส่งผลกระทบต่อสมมติฐานพื้นฐานของงบ</li>
+</ul>
+
+<p><strong>2. การเปิดเผยข้อมูล:</strong></p>
+<ul>
+<li>ลักษณะของเหตุการณ์และเหตุผลที่นำไปสู่การเปลี่ยน Basis</li>
+<li>ผลกระทบทางการเงินที่เป็นจำนวนเงิน</li>
+<li>แผนการชำระบัญชี/ขายสินทรัพย์</li>
+<li>ความไม่แน่นอนที่อาจเกิดขึ้น</li>
+</ul>
+
+<p><strong>3. ผลกระทบต่อมูลค่า:</strong></p>
+<table>
+<tr><th>รายการ</th><th>Going Concern</th><th>Liquidation</th><th>ผลกระทบ</th></tr>
+<tr><td>สินทรัพย์</td><td>50,000,000</td><td>32,000,000</td><td>(18,000,000)</td></tr>
+<tr><td>+ ค่าใช้จ่ายชำระบัญชี</td><td>−</td><td>(3,000,000)</td><td>(3,000,000)</td></tr>
+<tr><td>หนี้สิน</td><td>35,000,000</td><td>35,000,000</td><td>−</td></tr>
+<tr><th>ส่วนของเจ้าของ</th><th>15,000,000</th><th>(6,000,000)</th><th>(21,000,000)</th></tr>
+</table>
+
+<div class="key-concept">
+<strong>หลัก Break-up Basis:</strong><br>
+• สินทรัพย์วัดด้วย Net Realizable Value (ราคาขายสุทธิ)<br>
+• หนี้สินทั้งหมดถือเป็นหมุนเวียน (เพราะต้องชำระทั้งหมด)<br>
+• ค่าใช้จ่ายที่คาดว่าจะเกิดในการชำระบัญชี ตั้งเป็นหนี้สิน<br>
+• กิจการแสดงผลเป็น Deficit หากหนี้สินเกินสินทรัพย์
+</div>
+`
+  },
+
+  // ===== TAS 41 - Agriculture =====
+  {
+    chap: 10,
+    num: 1,
+    ref: "AC2 ตัวอย่าง TAS 41",
+    title: "TAS 41 — การวัดมูลค่าสินทรัพย์ชีวภาพ + ผลผลิตทางการเกษตร",
+    body: `บริษัทฟาร์ม จำกัด เลี้ยงโคนม ข้อมูลปี 25x1:
+• ต้นปี: โคนม 100 ตัว มูลค่าตามบัญชี 2,000,000 บาท
+• ระหว่างปี: เกิดลูกโคใหม่ 20 ตัว (FV ณ วันเกิด 5,000 บาท/ตัว) ขายโคเก่า 5 ตัว
+• สิ้นปี: โคที่เหลือ 115 ตัว FVLCTS 25,000 บาท/ตัว
+• น้ำนมที่ผลิตและรีดในระหว่างปี 100,000 ลิตร FVLCTS ณ จุดรีด 30 บาท/ลิตร
+• ขายน้ำนม 90,000 ลิตร ราคา 35 บาท/ลิตร
+• น้ำนมคงเหลือสิ้นปี 10,000 ลิตร (ราคาตลาด 30 บาท/ลิตร — ราคา ณ จุดเก็บเกี่ยว)
+
+ให้ทำ:
+1. คำนวณการเปลี่ยนแปลงมูลค่าโคนม (Biological Asset)
+2. คำนวณรายได้จากผลผลิตทางการเกษตร (น้ำนม)
+3. มูลค่าสินค้าคงเหลือ (น้ำนมคงเหลือ) ณ สิ้นปี
+4. บันทึกบัญชีหลัก ๆ`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ — TAS 41</h4>
+
+<div class="key-concept">
+<strong>หลัก TAS 41:</strong><br>
+• Biological Asset (โคนม) วัดด้วย FVLCTS — ผลต่างรับรู้ใน P&L<br>
+• Agricultural Produce (น้ำนม) ณ จุดเก็บเกี่ยว วัดด้วย FVLCTS — รับรู้รายได้<br>
+• หลังจุดเก็บเกี่ยว สินค้าอยู่ใต้ TAS 2 (Inventory)
+</div>
+
+<p><strong>1. การเปลี่ยนแปลงมูลค่าโคนม:</strong></p>
+<table>
+<tr><th>รายการ</th><th>จำนวนเงิน</th></tr>
+<tr><td>มูลค่าโคนมต้นปี (100 ตัว)</td><td>2,000,000</td></tr>
+<tr><td>+ ลูกโคใหม่ (20 × 5,000)</td><td>100,000</td></tr>
+<tr><td>− ขายโค (5 ตัว) — สมมติ Carrying 20,000/ตัว</td><td>(100,000)</td></tr>
+<tr><th>ยอดก่อนปรับ FV</th><th>2,000,000</th></tr>
+<tr><td>มูลค่า FV สิ้นปี (115 × 25,000)</td><td>2,875,000</td></tr>
+<tr><th>กำไรจากการเปลี่ยนแปลง FV</th><th>875,000</th></tr>
+</table>
+
+<p><strong>2. รายได้จากผลผลิตน้ำนม:</strong></p>
+<p>รับรู้รายได้ ณ จุดเก็บเกี่ยว — ตลอดปี:</p>
+<table>
+<tr><th>รายการ</th><th>จำนวนเงิน</th></tr>
+<tr><td>กำไรจากผลผลิต ณ จุดรีด (100,000 × 30)</td><td>3,000,000</td></tr>
+<tr><td>กำไรจากการขายน้ำนม (90,000 × 35) − ต้นทุน (90,000 × 30)</td><td>450,000</td></tr>
+</table>
+
+<p><strong>3. สินค้าคงเหลือ (น้ำนม) สิ้นปี:</strong></p>
+<p>ต้นทุนน้ำนมที่อยู่ใน Inventory (FVLCTS ณ จุดรีด) = 10,000 × 30 = <strong>300,000 บาท</strong></p>
+<p>เปรียบเทียบกับ NRV (TAS 2) — ใช้ Lower of Cost and NRV</p>
+
+<p><strong>4. บันทึกบัญชีหลัก:</strong></p>
+<p><em>เกิดลูกโค:</em></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>โคนม (Biological Asset)</td><td>100,000</td><td></td></tr>
+<tr><td>กำไรจากการรับรู้สินทรัพย์ชีวภาพใหม่</td><td></td><td>100,000</td></tr>
+</table>
+
+<p><em>รีดน้ำนม:</em></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>น้ำนม (Inventory)</td><td>3,000,000</td><td></td></tr>
+<tr><td>กำไรจากผลผลิต ณ จุดเก็บเกี่ยว</td><td></td><td>3,000,000</td></tr>
+</table>
+
+<p><em>ขายน้ำนม:</em></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>เงินสด/ลูกหนี้</td><td>3,150,000</td><td></td></tr>
+<tr><td>รายได้จากการขายน้ำนม</td><td></td><td>3,150,000</td></tr>
+<tr><td>ต้นทุนน้ำนมที่ขาย</td><td>2,700,000</td><td></td></tr>
+<tr><td>น้ำนม (Inventory)</td><td></td><td>2,700,000</td></tr>
+</table>
+
+<p><em>ปรับ FV สิ้นปี:</em></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>โคนม (Biological Asset)</td><td>875,000</td><td></td></tr>
+<tr><td>กำไรจากการเปลี่ยนแปลง FV ของสินทรัพย์ชีวภาพ</td><td></td><td>875,000</td></tr>
+</table>
+`
+  },
+
+  {
+    chap: 10,
+    num: 2,
+    ref: "AC2 ตัวอย่าง Bearer Plants",
+    title: "TAS 41 — Bearer Plants กับ Produce — สวนทุเรียน",
+    body: `บริษัทสวนผลไม้ จำกัด มีสวนทุเรียน — ปลูกต้นทุเรียนเพื่อเก็บเกี่ยวผลทุเรียน (ผลผลิต)
+ข้อมูล:
+• ราคาทุนสะสมของต้นทุเรียน (รวมค่าปลูกและบำรุงจนพร้อมให้ผล) 5,000,000 บาท
+• อายุการให้ผล 20 ปี
+• สิ้นปีเก็บเกี่ยวทุเรียนได้ 50,000 กก. FVLCTS ณ จุดเก็บเกี่ยว 80 บาท/กก.
+• ขายทุเรียน 45,000 กก. ราคา 120 บาท/กก.
+• ทุเรียนคงเหลือ 5,000 กก. ราคาตลาด 100 บาท/กก. ต้นทุนการขาย 10 บาท/กก.
+
+ให้ทำ:
+1. การจัดประเภทต้นทุเรียน
+2. ค่าเสื่อมราคาต้นทุเรียน
+3. การรับรู้ผลผลิตทุเรียน
+4. มูลค่าทุเรียนคงเหลือสิ้นปี`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ</h4>
+
+<div class="key-concept">
+<strong>การแก้ไข TAS 41 (2014):</strong><br>
+• <strong>Bearer Plants</strong> (พืชยืนต้นที่ใช้เก็บเกี่ยวผลผลิตซ้ำๆ) → ย้ายไปอยู่ใน <strong>TAS 16 (PPE)</strong> — ใช้ Cost Model + คิดค่าเสื่อมราคา<br>
+• <strong>Agricultural Produce</strong> (ผลทุเรียนที่เก็บได้) → ยังอยู่ใน TAS 41 — วัดด้วย FVLCTS ณ จุดเก็บเกี่ยว
+</div>
+
+<p><strong>1. การจัดประเภท:</strong></p>
+<ul>
+<li>ต้นทุเรียน = Bearer Plant → <strong>TAS 16 (PPE)</strong> ราคาทุน 5,000,000 บาท</li>
+<li>ผลทุเรียน = Agricultural Produce → <strong>TAS 41</strong> วัดด้วย FVLCTS</li>
+</ul>
+
+<p><strong>2. ค่าเสื่อมราคาต้นทุเรียน (เส้นตรง 20 ปี):</strong></p>
+<p>ค่าเสื่อม/ปี = 5,000,000 ÷ 20 = <strong>250,000 บาท/ปี</strong></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>ค่าเสื่อมราคา — ต้นทุเรียน</td><td>250,000</td><td></td></tr>
+<tr><td>ค่าเสื่อมราคาสะสม</td><td></td><td>250,000</td></tr>
+</table>
+
+<p><strong>3. การรับรู้ผลผลิต (น้ำหนัก 50,000 กก.):</strong></p>
+<p>FVLCTS ณ จุดเก็บเกี่ยว = 50,000 × 80 = <strong>4,000,000 บาท</strong></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>ผลทุเรียน (Inventory)</td><td>4,000,000</td><td></td></tr>
+<tr><td>กำไรจากผลผลิตทางการเกษตร</td><td></td><td>4,000,000</td></tr>
+</table>
+
+<p><em>ขายทุเรียน 45,000 กก.:</em></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>เงินสด (45,000 × 120)</td><td>5,400,000</td><td></td></tr>
+<tr><td>รายได้จากการขาย</td><td></td><td>5,400,000</td></tr>
+<tr><td>ต้นทุนสินค้าขาย (45,000 × 80)</td><td>3,600,000</td><td></td></tr>
+<tr><td>ผลทุเรียน (Inventory)</td><td></td><td>3,600,000</td></tr>
+</table>
+
+<p><strong>4. ผลทุเรียนคงเหลือ:</strong></p>
+<p>5,000 กก. × FVLCTS 80 = 400,000 บาท (ต้นทุนตาม TAS 41 → Inventory ตาม TAS 2)</p>
+<p>NRV = 5,000 × (100 − 10) = 450,000 บาท</p>
+<p>ใช้ Lower of Cost (400,000) and NRV (450,000) → <strong>400,000 บาท</strong></p>
+
+<div class="key-concept">
+<strong>กำไรรวม:</strong><br>
+• กำไรจากผลผลิต ณ จุดเก็บเกี่ยว: 4,000,000<br>
+• กำไรขั้นต้นจากการขาย: 5,400,000 − 3,600,000 = 1,800,000<br>
+• ค่าเสื่อมราคา Bearer Plant: (250,000)<br>
+รวม: 5,550,000 บาท
+</div>
+`
+  },
+
+  // ===== TAS 20 =====
+  {
+    chap: 11,
+    num: 1,
+    ref: "AC2 ตัวอย่าง TAS 20",
+    title: "TAS 20 — เงินอุดหนุนรัฐสำหรับซื้อสินทรัพย์ (Asset-related Grant)",
+    body: `บริษัท ก จำกัด ได้รับเงินอุดหนุนรัฐ 200,000 บาท ณ 1 ม.ค. 25x1 เพื่อซื้อเครื่องจักร ราคา 1,000,000 บาท อายุการใช้งาน 5 ปี ไม่มีมูลค่าซาก คิดค่าเสื่อมแบบเส้นตรง
+
+ให้ทำ:
+1. คำนวณค่าเสื่อมราคารายปีและกำไรสุทธิจากเงินอุดหนุน — ทั้ง 2 วิธี
+   (a) Deduction Approach (หักจากต้นทุนสินทรัพย์)
+   (b) Deferred Income Approach (ตั้งรายได้รอตัดบัญชี)
+2. บันทึกบัญชีในปี 25x1 ทั้ง 2 วิธี
+3. การแสดงในงบฐานะการเงิน
+4. หากรัฐสั่งคืนเงินอุดหนุน 200,000 บาทในปีที่ 4 — ปฏิบัติอย่างไร?`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ</h4>
+
+<p><strong>1. คำนวณค่าเสื่อมและรายได้:</strong></p>
+
+<p><strong>(a) Deduction Approach:</strong></p>
+<p>มูลค่าสินทรัพย์ที่บันทึก = 1,000,000 − 200,000 = 800,000 บาท</p>
+<p>ค่าเสื่อม/ปี = 800,000 ÷ 5 = <strong>160,000 บาท</strong></p>
+
+<p><strong>(b) Deferred Income Approach:</strong></p>
+<p>มูลค่าสินทรัพย์ = 1,000,000 บาท → ค่าเสื่อม/ปี = 200,000 บาท</p>
+<p>รายได้รอตัด/ปี = 200,000 ÷ 5 = <strong>40,000 บาท</strong></p>
+<p>ผลกำไรสุทธิ = ค่าเสื่อม 200,000 − รายได้ 40,000 = 160,000 บาท (เท่ากัน)</p>
+
+<p><strong>2. บันทึกบัญชีในปี 25x1:</strong></p>
+
+<p><em>(a) Deduction Approach — ณ 1 ม.ค.:</em></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>เครื่องจักร (1,000,000 − 200,000)</td><td>800,000</td><td></td></tr>
+<tr><td>เงินสด</td><td>200,000</td><td></td></tr>
+<tr><td>เงินสด (จ่ายค่าเครื่อง)</td><td></td><td>1,000,000</td></tr>
+</table>
+<p><em>หรือ:</em> Dr. เครื่องจักร 1,000,000 / Cr. เงินสด 1,000,000 + Dr. เงินสด 200,000 / Cr. เครื่องจักร 200,000</p>
+
+<p><em>(a) สิ้นปี:</em></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>ค่าเสื่อมราคา</td><td>160,000</td><td></td></tr>
+<tr><td>ค่าเสื่อมราคาสะสม</td><td></td><td>160,000</td></tr>
+</table>
+
+<p><em>(b) Deferred Income Approach — ณ 1 ม.ค.:</em></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>เครื่องจักร</td><td>1,000,000</td><td></td></tr>
+<tr><td>เงินสด</td><td>200,000</td><td></td></tr>
+<tr><td>เงินสด (จ่ายเครื่อง)</td><td></td><td>1,000,000</td></tr>
+<tr><td>รายได้รอตัดบัญชี — เงินอุดหนุน</td><td></td><td>200,000</td></tr>
+</table>
+
+<p><em>(b) สิ้นปี:</em></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>ค่าเสื่อมราคา</td><td>200,000</td><td></td></tr>
+<tr><td>ค่าเสื่อมราคาสะสม</td><td></td><td>200,000</td></tr>
+<tr><td>รายได้รอตัดบัญชี — เงินอุดหนุน</td><td>40,000</td><td></td></tr>
+<tr><td>รายได้จากเงินอุดหนุนรัฐ</td><td></td><td>40,000</td></tr>
+</table>
+
+<p><strong>3. การแสดงในงบฐานะการเงิน (สิ้นปี 25x1):</strong></p>
+<table>
+<tr><th>รายการ</th><th>Deduction</th><th>Deferred Income</th></tr>
+<tr><td>เครื่องจักร (ราคาทุน)</td><td>800,000</td><td>1,000,000</td></tr>
+<tr><td>− ค่าเสื่อมสะสม</td><td>(160,000)</td><td>(200,000)</td></tr>
+<tr><th>Net Carrying Value</th><th>640,000</th><th>800,000</th></tr>
+<tr><td>รายได้รอตัด − หมุนเวียน</td><td>−</td><td>40,000</td></tr>
+<tr><td>รายได้รอตัด − ไม่หมุนเวียน</td><td>−</td><td>120,000</td></tr>
+</table>
+
+<p><strong>4. หากรัฐสั่งคืนเงินอุดหนุนในปีที่ 4:</strong></p>
+<div class="key-concept">
+<strong>TAS 20.32-33:</strong> ปรับเป็น Change in Estimate ใช้ Prospective
+</div>
+
+<p>ณ สิ้นปีที่ 3:</p>
+<ul>
+<li>(a) Deduction: เครื่องจักร Carrying = 1,000,000 − 200,000 − 480,000 = 320,000 → กลับเพิ่ม Carrying เป็น 320,000 + 200,000 = 520,000 และคิดค่าเสื่อมใหม่ตามอายุคงเหลือ</li>
+<li>(b) Deferred: หักจากรายได้รอตัดที่เหลือ (80,000) ส่วนเกิน 120,000 รับรู้เป็นค่าใช้จ่ายทันที</li>
+</ul>
+`
+  },
+
+  {
+    chap: 11,
+    num: 2,
+    ref: "AC2 ตัวอย่าง",
+    title: "TAS 20 — เงินอุดหนุนชดเชยค่าใช้จ่าย (Income-related Grant)",
+    body: `บริษัท ข จำกัด ได้รับเงินอุดหนุนรัฐสำหรับโครงการพัฒนาบุคลากร ดังนี้:
+
+(1) 1 ม.ค. 25x1: ได้รับเงินอุดหนุน 500,000 บาท สำหรับใช้จ่ายในการฝึกอบรมพนักงาน ตลอดปี 25x1-25x2 (2 ปี)
+(2) 1 ก.ค. 25x1: ได้รับเงินอุดหนุน 200,000 บาท ชดเชยค่าใช้จ่ายในการฝึกอบรมที่เกิดขึ้นแล้วในปี 25x0
+(3) 31 ธ.ค. 25x1: ได้รับเงินอุดหนุน 100,000 บาท ชดเชยค่าใช้จ่ายในการสร้างงานใหม่ มีเงื่อนไขให้รักษาตำแหน่งอีก 3 ปี
+
+ค่าใช้จ่ายการฝึกอบรมจริง:
+• ปี 25x1: 300,000 บาท
+• ปี 25x2: 350,000 บาท
+
+ให้ทำ:
+1. การรับรู้รายได้แต่ละ Grant
+2. บันทึกบัญชี
+3. แสดงในงบ`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ</h4>
+
+<p><strong>(1) Grant 500,000 — ใช้สำหรับค่าใช้จ่ายในอนาคต:</strong></p>
+<div class="key-concept">
+<strong>TAS 20.12:</strong> รับรู้เป็นรายได้ในงวดที่กิจการรับรู้ค่าใช้จ่ายที่เกี่ยวข้อง (Matching)
+</div>
+<p>ปันส่วนตามสัดส่วนค่าใช้จ่าย: รวม 650,000 บาท</p>
+<table>
+<tr><th>ปี</th><th>ค่าใช้จ่าย</th><th>สัดส่วน</th><th>รายได้รับรู้</th></tr>
+<tr><td>25x1</td><td>300,000</td><td>46.15%</td><td>230,769</td></tr>
+<tr><td>25x2</td><td>350,000</td><td>53.85%</td><td>269,231</td></tr>
+<tr><th>รวม</th><th>650,000</th><th>100%</th><th>500,000</th></tr>
+</table>
+
+<p><strong>(2) Grant 200,000 — ชดเชยค่าใช้จ่ายในอดีต:</strong></p>
+<div class="key-concept">
+<strong>TAS 20.20:</strong> หากเป็นการชดเชยค่าใช้จ่ายที่เกิดขึ้นแล้ว → รับรู้เป็นรายได้ในงวดที่ได้รับการอนุมัติ
+</div>
+<p>รับรู้ทั้งหมด 200,000 บาทในปี 25x1 (ก.ค. 25x1)</p>
+
+<p><strong>(3) Grant 100,000 — มีเงื่อนไขต้องรักษาตำแหน่ง 3 ปี:</strong></p>
+<p>รับรู้ตลอด 3 ปี = 100,000 ÷ 3 ≈ 33,333 บาท/ปี (ตั้งแต่ปี 25x2-25x4 หากเงื่อนไขเริ่มที่ปลายปี 25x1)</p>
+
+<p><strong>บันทึกบัญชีปี 25x1:</strong></p>
+<p><em>รับเงิน Grant 1 (500,000):</em></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>เงินสด</td><td>500,000</td><td></td></tr>
+<tr><td>รายได้รอตัด — เงินอุดหนุน</td><td></td><td>500,000</td></tr>
+</table>
+
+<p><em>สิ้นปี 25x1 — รับรู้สัดส่วน Grant 1:</em></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>รายได้รอตัด — เงินอุดหนุน</td><td>230,769</td><td></td></tr>
+<tr><td>รายได้จากเงินอุดหนุน</td><td></td><td>230,769</td></tr>
+</table>
+
+<p><em>ก.ค. 25x1 — Grant 2 (200,000):</em></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>เงินสด</td><td>200,000</td><td></td></tr>
+<tr><td>รายได้จากเงินอุดหนุน</td><td></td><td>200,000</td></tr>
+</table>
+
+<p><em>31 ธ.ค. 25x1 — Grant 3 (100,000):</em></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>เงินสด</td><td>100,000</td><td></td></tr>
+<tr><td>รายได้รอตัด — เงินอุดหนุน</td><td></td><td>100,000</td></tr>
+</table>
+
+<div class="key-concept">
+<strong>สรุปรายได้จากเงินอุดหนุนในปี 25x1:</strong><br>
+Grant 1: 230,769 + Grant 2: 200,000 = 430,769 บาท<br>
+(Grant 3 ยังไม่เริ่มรับรู้เพราะอยู่ในช่วงเงื่อนไข)
+</div>
+`
+  }
+];
+
+const CHAPTERS = [
+  {name: "บท: ต้นทุน (ต้นทุนการผลิต / ABC / ต้นทุนช่วง / ต้นทุนร่วม)", idx: 0},
+  {name: "บท: TFRS 15 - การรับรู้รายได้จากสัญญาที่ทำกับลูกค้า", idx: 1},
+  {name: "บท: TFRS 16 - สัญญาเช่า", idx: 2},
+  {name: "บท: TAS 21 - ผลกระทบจากอัตราแลกเปลี่ยน", idx: 3},
+  {name: "บท: TAS 33 - กำไรต่อหุ้น (EPS)", idx: 4},
+  {name: "บท: TAS 32 - การนำเสนอเครื่องมือทางการเงิน", idx: 5},
+  {name: "บท: TFRS 5 - สินทรัพย์ไม่หมุนเวียนถือไว้เพื่อขาย", idx: 6},
+  {name: "บท: TFRS 13 - การวัดมูลค่ายุติธรรม", idx: 7},
+  {name: "บท: TFRS 2 - การจ่ายโดยใช้หุ้นเป็นเกณฑ์", idx: 8},
+  {name: "บท: TAS 10 - เหตุการณ์ภายหลังรอบรายงาน", idx: 9},
+  {name: "บท: TAS 41 - เกษตรกรรม", idx: 10},
+  {name: "บท: TAS 20 - การบัญชีสำหรับเงินอุดหนุนรัฐ", idx: 11}
+];
+
+let currentChap = 0;
+
+function render() {
+  const area = document.getElementById('problemArea');
+  area.innerHTML = '';
+  const problems = PROBLEMS.filter(p => p.chap === currentChap);
+
+  const title = document.createElement('div');
+  title.className = 'chapter-title';
+  title.textContent = CHAPTERS[currentChap].name + ` (${problems.length} ข้อ)`;
+  area.appendChild(title);
+
+  problems.forEach((p, i) => {
+    const div = document.createElement('div');
+    div.className = 'problem';
+    div.dataset.idx = i;
+    div.innerHTML = `
+      <div class="problem-head">
+        <span class="problem-num">${p.num}.</span>
+        <span class="problem-title">${escapeHtml(p.title)}</span>
+        <span class="problem-ref">${escapeHtml(p.ref)}</span>
+      </div>
+      <div class="problem-body">${escapeHtml(p.body)}</div>
+      <button class="show-answer" onclick="toggleSolution(this)">▼ ดูเฉลย</button>
+      <div class="solution">${p.solution}</div>
+    `;
+    area.appendChild(div);
+  });
+
+  document.getElementById('problemCount').textContent = PROBLEMS.length;
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function escapeHtml(s) {
+  if (!s) return '';
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function toggleSolution(btn) {
+  const sol = btn.nextElementSibling;
+  if (sol.classList.contains('shown')) {
+    sol.classList.remove('shown');
+    btn.textContent = '▼ ดูเฉลย';
+  } else {
+    sol.classList.add('shown');
+    btn.textContent = '▲ ซ่อนเฉลย';
+  }
+}
+
+function toggleAll(show) {
+  document.querySelectorAll('.solution').forEach(sol => {
+    if (show) sol.classList.add('shown');
+    else sol.classList.remove('shown');
+  });
+  document.querySelectorAll('.show-answer').forEach(btn => {
+    btn.textContent = show ? '▲ ซ่อนเฉลย' : '▼ ดูเฉลย';
+  });
+}
+
+function gotoChapter(idx) {
+  currentChap = parseInt(idx) || 0;
+  render();
+}
+
+document.addEventListener('DOMContentLoaded', render);
+</script>
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ตะลุยโจทย์ปรนัย AC1 — อ.สมศักดิ์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f1729;--bg2:#16213e;--card:#1c2a4a;--card2:#22335a;
+    --ink:#e8edf7;--ink-soft:#9aa8c4;--line:#2d3f63;
+    --blue:#3b82f6;--blue-deep:#1d4ed8;--green:#22c55e;--green-soft:#16361f;
+    --red:#ef4444;--red-soft:#3a1a1d;--gold:#fbbf24;--radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'IBM Plex Sans Thai',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px;padding-bottom:90px;
+    background-image:radial-gradient(circle at 15% 5%, rgba(59,130,246,.10), transparent 45%),radial-gradient(circle at 85% 95%, rgba(34,197,94,.07), transparent 45%);}
+
+  header{background:linear-gradient(135deg,#1d4ed8 0%,#1e3a8a 55%,#0f1729 130%);padding:34px 22px 26px;position:relative;overflow:hidden;border-bottom:3px solid var(--blue);}
+  header::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle, rgba(255,255,255,.06) 1px, transparent 1px);background-size:18px 18px;opacity:.5;}
+  .brand{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#bfdbfe;font-weight:600;position:relative;}
+  header h1{font-size:27px;font-weight:700;margin:6px 0 4px;position:relative;color:#fff;}
+  header p{font-size:13.5px;color:#c7d6f5;position:relative;}
+
+  /* score bar */
+  #scorebar{margin:16px 18px 4px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 20px rgba(0,0,0,.3);}
+  #scorebar .s-block{text-align:center;flex:1;}
+  #scorebar .s-num{font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:600;line-height:1;}
+  #scorebar .s-num.correct{color:var(--green);}
+  #scorebar .s-num.done{color:var(--blue);}
+  #scorebar .s-num.pct{color:var(--gold);}
+  #scorebar .s-label{font-size:11px;color:var(--ink-soft);margin-top:4px;}
+  #scorebar .divider{width:1px;height:32px;background:var(--line);}
+
+  .intro{padding:18px 22px 4px;}
+  .intro p{font-size:14px;color:var(--ink-soft);}
+
+  /* chapter filter */
+  .filters{padding:14px 14px 4px;display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  .filters::-webkit-scrollbar{display:none;}
+  .chip{flex-shrink:0;background:var(--card);border:1px solid var(--line);color:var(--ink-soft);font-family:'IBM Plex Sans Thai';font-size:12.5px;font-weight:500;padding:8px 14px;border-radius:30px;cursor:pointer;transition:all .15s;white-space:nowrap;}
+  .chip:active{transform:scale(.95);}
+  .chip.active{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600;}
+
+  .quiz{padding:14px 16px 4px;}
+
+  /* question card */
+  .q-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;margin-bottom:16px;box-shadow:0 3px 14px rgba(0,0,0,.25);}
+  .q-card.hidden{display:none;}
+  .q-meta{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;}
+  .q-tag{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:20px;background:var(--card2);color:#bfdbfe;border:1px solid var(--line);}
+  .q-tag.std{background:rgba(59,130,246,.15);color:#93c5fd;border-color:rgba(59,130,246,.3);}
+  .q-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-soft);margin-left:auto;}
+  .q-text{font-size:15.5px;font-weight:500;margin-bottom:14px;line-height:1.65;}
+  .q-text .calc{font-family:'JetBrains Mono',monospace;background:var(--bg2);padding:1px 6px;border-radius:5px;font-size:14px;color:var(--gold);}
+
+  .opts{display:flex;flex-direction:column;gap:9px;}
+  .opt{background:var(--card2);border:1.5px solid var(--line);border-radius:11px;padding:13px 14px;cursor:pointer;display:flex;align-items:flex-start;gap:11px;transition:all .15s;font-size:14.5px;}
+  .opt:active{transform:scale(.99);}
+  .opt .opt-key{font-family:'JetBrains Mono',monospace;font-weight:600;width:24px;height:24px;flex-shrink:0;border-radius:7px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink-soft);transition:all .15s;}
+  .opt .opt-body{flex:1;padding-top:1px;}
+  .opt:hover{border-color:var(--blue);}
+  .opt.correct{background:var(--green-soft);border-color:var(--green);}
+  .opt.correct .opt-key{background:var(--green);color:#fff;}
+  .opt.wrong{background:var(--red-soft);border-color:var(--red);}
+  .opt.wrong .opt-key{background:var(--red);color:#fff;}
+  .opt.disabled{cursor:default;pointer-events:none;opacity:.85;}
+  .opt.dimmed{opacity:.45;}
+
+  .explain{margin-top:13px;background:var(--bg2);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 14px;font-size:13.5px;color:#dde6f5;display:none;}
+  .explain.show{display:block;animation:fade .3s;}
+  @keyframes fade{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:none;}}
+  .explain .ex-label{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:600;letter-spacing:.05em;color:var(--gold);margin-bottom:5px;display:block;}
+  .explain b{color:#fff;}
+
+  .reset-wrap{text-align:center;padding:8px 0 20px;}
+  .reset-btn{background:var(--card);border:1px solid var(--line);color:var(--ink-soft);font-family:'IBM Plex Sans Thai';font-size:13px;font-weight:500;padding:11px 22px;border-radius:30px;cursor:pointer;}
+  .reset-btn:active{transform:scale(.96);background:var(--card2);}
+
+  .empty{text-align:center;padding:40px 20px;color:var(--ink-soft);font-size:14px;display:none;}
+
+  .botnav{position:fixed;bottom:0;left:0;right:0;background:rgba(15,23,41,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:50;}
+  .botnav button{background:none;border:none;color:var(--ink-soft);font-family:'IBM Plex Sans Thai';font-size:10.5px;display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:500;padding:4px 10px;border-radius:9px;cursor:pointer;flex:1;}
+  .botnav button .bn-ic{font-size:17px;}
+  .botnav button:active{background:rgba(59,130,246,.18);color:#93c5fd;}
+
+  footer{text-align:center;padding:24px 22px;color:var(--ink-soft);font-size:12px;border-top:1px solid var(--line);}
+  footer b{color:#93c5fd;}
+
+  @media(min-width:560px){body{font-size:17px;max-width:720px;margin:0 auto;}header h1{font-size:31px;}}
+</style>
+</head>
+<body>
+<span id="top"></span>
+
+<header>
+  <div class="brand">CPA Prep · อ.สมศักดิ์</div>
+  <h1>ตะลุยโจทย์ปรนัย AC1</h1>
+  <p>Interactive MCQs — เลือกคำตอบ เฉลยทันที พร้อมคำอธิบาย</p>
+</header>
+
+<div id="scorebar">
+  <div class="s-block"><div class="s-num done" id="s-done">0</div><div class="s-label">ทำแล้ว</div></div>
+  <div class="divider"></div>
+  <div class="s-block"><div class="s-num correct" id="s-correct">0</div><div class="s-label">ถูก</div></div>
+  <div class="divider"></div>
+  <div class="s-block"><div class="s-num pct" id="s-pct">–</div><div class="s-label">% ถูก</div></div>
+</div>
+
+<div class="intro"><p>เลือกบทที่ต้องการฝึกจากแถบด้านล่าง แตะคำตอบเพื่อเฉลยทันที — เป้าหมาย ≥ 60% ถึงผ่าน · ทำงานออฟไลน์ เพิ่มลงหน้าจอโฮมได้</p></div>
+
+<div class="filters" id="filters"></div>
+
+<div class="quiz" id="quiz"></div>
+<div class="empty" id="empty">ไม่มีโจทย์ในบทนี้</div>
+
+<div class="reset-wrap">
+  <button class="reset-btn" onclick="resetAll()">↻ ล้างคำตอบทั้งหมด เริ่มใหม่</button>
+</div>
+
+<footer>
+  ติวเตอร์ <b>อ.สมศักดิ์</b> · ตะลุยโจทย์ปรนัย AC1<br>
+  16 บท ครอบคลุม TAS &amp; TFRS · เพิ่มข้อใหม่ได้เรื่อยๆ<br>
+  <span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.6">เปิดออฟไลน์ได้ · บันทึกหน้านี้ในมือถือ</span>
+</footer>
+
+<nav class="botnav">
+  <button onclick="scrollTop()"><span class="bn-ic">⬆️</span>บนสุด</button>
+  <button onclick="filterCh('all')"><span class="bn-ic">📚</span>ทุกบท</button>
+  <button onclick="shuffleQuiz()"><span class="bn-ic">🔀</span>สุ่มข้อ</button>
+  <button onclick="resetAll()"><span class="bn-ic">↻</span>เริ่มใหม่</button>
+</nav>
+
+<script>
+// ===== ข้อสอบปรนัย AC1 — โครงสร้าง: บท, มาตรฐาน, โจทย์, ตัวเลือก[], ดัชนีคำตอบถูก, คำอธิบาย =====
+const QUESTIONS = [
+  // บทที่ 1 — กรอบแนวคิด
+  {ch:1, std:"กรอบแนวคิด", q:"ลักษณะเชิงคุณภาพ \"พื้นฐาน\" ของข้อมูลในงบการเงินตามกรอบแนวคิดคือข้อใด", opts:["ความสามารถเปรียบเทียบได้ และ ทันต่อเวลา","ความเกี่ยวข้องกับการตัดสินใจ และ ความเป็นตัวแทนอันเที่ยงธรรม","ความสามารถพิสูจน์ยืนยันได้ และ ความเข้าใจได้","ความระมัดระวัง และ ความครบถ้วน"], a:1, ex:"ลักษณะเชิงคุณภาพ <b>พื้นฐาน</b> มี 2 อย่าง: ความเกี่ยวข้องกับการตัดสินใจ (Relevance) + ความเป็นตัวแทนอันเที่ยงธรรม (Faithful Representation) · ส่วนข้ออื่นเป็นลักษณะ \"เสริม\""},
+  {ch:1, std:"กรอบแนวคิด", q:"การรับรู้รายการสินทรัพย์จะทำได้เมื่อใด", opts:["เมื่อมีความเป็นไปได้ค่อนข้างแน่ที่จะได้รับประโยชน์ และวัดมูลค่าได้อย่างน่าเชื่อถือ","เมื่อกิจการเป็นเจ้าของตามกฎหมายเท่านั้น","เมื่อได้รับเงินสดแล้วเท่านั้น","เมื่อผู้บริหารอนุมัติ"], a:0, ex:"รับรู้สินทรัพย์เมื่อให้ข้อมูลที่<b>เกี่ยวข้อง</b>และเป็น<b>ตัวแทนอันเที่ยงธรรม</b> โดยพิจารณาความน่าจะเป็นของประโยชน์เชิงเศรษฐกิจ และวัดมูลค่าได้น่าเชื่อถือ — การเป็นเจ้าของตามกฎหมายไม่ใช่เงื่อนไขเดียว (เน้นการควบคุม)"},
+
+  // บทที่ 2 — TAS 16 PPE
+  {ch:2, std:"TAS 16", q:"กิจการซื้อเครื่องจักรราคา 500,000 ค่าขนส่ง 20,000 ค่าติดตั้งทดลองเดินเครื่อง 30,000 และค่าฝึกอบรมพนักงาน 15,000 ราคาทุนของเครื่องจักรคือเท่าใด", opts:["500,000","520,000","550,000","565,000"], a:2, ex:"ราคาทุน PPE = ราคาซื้อ + ต้นทุนที่ทำให้สินทรัพย์พร้อมใช้ = 500,000 + 20,000 (ขนส่ง) + 30,000 (ติดตั้ง) = <b>550,000</b> · <b>ค่าฝึกอบรม 15,000 ไม่รวม</b> (เป็นค่าใช้จ่าย)"},
+  {ch:2, std:"TAS 16", q:"เมื่อใช้วิธีตีราคาใหม่ (Revaluation Model) ส่วนเพิ่มจากการตีราคาครั้งแรกรับรู้ที่ใด", opts:["กำไรขาดทุน (P/L)","กำไรขาดทุนเบ็ดเสร็จอื่น (OCI) — ส่วนเกินทุนจากการตีราคา","กำไรสะสมโดยตรง","ไม่ต้องรับรู้"], a:1, ex:"ส่วนเพิ่มจากการตีราคา PPE เข้า <b>OCI</b> (ส่วนเกินทุนจากการตีราคา) · แต่ถ้าเป็นการ<b>กลับรายการ</b>ของส่วนที่เคยลดค่าใน P/L มาก่อน ส่วนนั้นรับรู้ใน P/L ก่อน"},
+
+  // บทที่ 3 — TAS 40 IP
+  {ch:3, std:"TAS 40", q:"อสังหาริมทรัพย์เพื่อการลงทุนที่ใช้วิธีมูลค่ายุติธรรม (Fair Value Model) การเปลี่ยนแปลงมูลค่ายุติธรรมรับรู้ที่ใด", opts:["OCI","กำไรขาดทุน (P/L) ทันที","ส่วนเกินทุน","ไม่รับรู้จนกว่าจะขาย"], a:1, ex:"ต่างจาก TAS 16! IP ที่ใช้ <b>Fair Value Model</b> → การเปลี่ยนแปลง FV เข้า <b>P/L ทันที</b> และ<b>ไม่คิดค่าเสื่อมราคา</b>"},
+
+  // บทที่ 4 — TAS 23 ต้นทุนการกู้ยืม
+  {ch:4, std:"TAS 23", q:"ต้นทุนการกู้ยืมที่เกี่ยวข้องโดยตรงกับการได้มาซึ่งสินทรัพย์ที่เข้าเงื่อนไข (Qualifying Asset) ต้องปฏิบัติอย่างไร", opts:["บันทึกเป็นค่าใช้จ่ายทั้งหมด","รวมเป็นราคาทุนของสินทรัพย์ (Capitalize)","บันทึกเป็น OCI","เลือกได้ตามนโยบาย"], a:1, ex:"ต้นทุนการกู้ยืมที่เกี่ยวข้องโดยตรงกับ Qualifying Asset (สินทรัพย์ที่ใช้เวลานานในการเตรียมพร้อม) ต้อง <b>รวมเป็นราคาทุน</b> · ส่วนต้นทุนกู้ยืมอื่นเป็นค่าใช้จ่าย · ถ้านำเงินกู้ไปลงทุนชั่วคราว ต้องนำดอกเบี้ยรับมาหักด้วย"},
+
+  // บทที่ 5 — TAS 38 สินทรัพย์ไม่มีตัวตน
+  {ch:5, std:"TAS 38", q:"รายจ่ายในขั้น \"วิจัย\" (Research) ต้องปฏิบัติอย่างไร", opts:["รับรู้เป็นสินทรัพย์ไม่มีตัวตน","รับรู้เป็นค่าใช้จ่ายทันที","รวมเป็นค่าความนิยม","เลือกได้"], a:1, ex:"รายจ่ายขั้น<b>วิจัย</b> = ค่าใช้จ่ายเสมอ (เพราะยังไม่แน่ว่าจะเกิดประโยชน์) · เฉพาะขั้น<b>พัฒนา</b>ที่ผ่านเงื่อนไข 6 ข้อ (PIRATE) จึงรับรู้เป็นสินทรัพย์ได้"},
+  {ch:5, std:"TAS 38", q:"ค่าความนิยมที่เกิดจากภายในกิจการ (Internally Generated Goodwill) รับรู้เป็นสินทรัพย์ได้หรือไม่", opts:["ได้ ถ้าวัดมูลค่าได้","ไม่ได้ ห้ามรับรู้","ได้ ถ้าผู้สอบบัญชีอนุมัติ","ได้ เฉพาะบริษัทมหาชน"], a:1, ex:"ค่าความนิยมที่สร้างขึ้นเองภายใน <b>ห้ามรับรู้</b> เพราะไม่ใช่ทรัพยากรที่ระบุได้และวัดต้นทุนน่าเชื่อถือไม่ได้ · Goodwill รับรู้ได้เฉพาะจากการ<b>ซื้อธุรกิจ</b> (TFRS 3)"},
+
+  // บทที่ 6 — TAS 36 ด้อยค่า
+  {ch:6, std:"TAS 36", q:"มูลค่าที่คาดว่าจะได้รับคืน (Recoverable Amount) คำนวณอย่างไร", opts:["ค่าที่สูงกว่าระหว่าง มูลค่ายุติธรรมหักต้นทุนขาย กับ มูลค่าจากการใช้","ค่าที่ต่ำกว่าระหว่างสองค่านั้น","มูลค่าตามบัญชีเสมอ","ราคาตลาดเท่านั้น"], a:0, ex:"Recoverable Amount = <b>ค่าที่สูงกว่า</b> ระหว่าง (FV − ต้นทุนขาย) กับ (Value in Use) · ถ้ามูลค่าตามบัญชี > Recoverable Amount → รับรู้ผลขาดทุนจากการด้อยค่า"},
+  {ch:6, std:"TAS 36", q:"การกลับรายการผลขาดทุนจากการด้อยค่าของ \"ค่าความนิยม\" (Goodwill) ทำได้หรือไม่", opts:["ได้ เมื่อสถานการณ์ดีขึ้น","ไม่ได้ ห้ามกลับรายการ Goodwill","ได้ ทุกกรณี","ได้ ถ้าไม่เกินมูลค่าเดิม"], a:1, ex:"ผลขาดทุนด้อยค่าของ <b>Goodwill ห้ามกลับรายการ</b>เด็ดขาด · ส่วนสินทรัพย์อื่นกลับได้แต่ไม่เกินมูลค่าตามบัญชีที่ควรจะเป็นหากไม่เคยด้อยค่า"},
+
+  // บทที่ 7 — TAS 2 สินค้าคงเหลือ
+  {ch:7, std:"TAS 2", q:"สินค้าคงเหลือต้องวัดมูลค่าด้วยราคาใด", opts:["ราคาทุนเสมอ","มูลค่าสุทธิที่จะได้รับเสมอ","ราคาที่ต่ำกว่าระหว่างราคาทุน กับ มูลค่าสุทธิที่จะได้รับ (LCNRV)","ราคาตลาด"], a:2, ex:"สินค้าคงเหลือวัดด้วย <b>LCNRV</b> = ราคาที่ต่ำกว่าระหว่างราคาทุน กับ NRV (มูลค่าสุทธิที่จะได้รับ = ราคาขายโดยประมาณ − ต้นทุนทำต่อ − ค่าใช้จ่ายขาย)"},
+  {ch:7, std:"TAS 2", q:"วิธีใดที่ TAS 2 \"ไม่อนุญาต\" ให้ใช้ในการคำนวณต้นทุนสินค้าคงเหลือ", opts:["วิธีเข้าก่อนออกก่อน (FIFO)","วิธีถัวเฉลี่ยถ่วงน้ำหนัก","วิธีเข้าหลังออกก่อน (LIFO)","วิธีราคาเจาะจง"], a:2, ex:"TAS 2 <b>ห้ามใช้ LIFO</b> (เข้าหลังออกก่อน) · อนุญาตเฉพาะ FIFO, ถัวเฉลี่ยถ่วงน้ำหนัก และราคาเจาะจง (สำหรับสินค้าที่แยกแยะได้)"},
+
+  // บทที่ 8 — TFRS 3 รวมธุรกิจ
+  {ch:8, std:"TFRS 3", q:"ค่าที่ปรึกษากฎหมายและค่าธรรมเนียมที่เกี่ยวกับการซื้อธุรกิจ (Acquisition-related costs) ปฏิบัติอย่างไร", opts:["รวมเป็นต้นทุนการซื้อ (Consideration)","รับรู้เป็นค่าใช้จ่ายในงวดที่เกิด","รวมเป็นค่าความนิยม","หักจากส่วนของผู้ถือหุ้น"], a:1, ex:"ค่าที่ปรึกษา/ค่าธรรมเนียมในการซื้อธุรกิจ = <b>ค่าใช้จ่ายทันที</b> ไม่รวมใน Consideration และไม่รวมใน Goodwill (TFRS 3 ย่อหน้า 53) · เป็นกับดักยอดฮิต!"},
+  {ch:8, std:"TFRS 3", q:"บริษัท A ซื้อ 100% ของ B จ่าย 1,000 · FV สินทรัพย์สุทธิที่ระบุได้ของ B = 1,200 · ผลลัพธ์คือ", opts:["Goodwill 200","Goodwill 1,000","กำไรจากการซื้อในราคาต่ำกว่ามูลค่า (Bargain Purchase) 200","ขาดทุน 200"], a:2, ex:"ราคาซื้อ 1,000 < FV สินทรัพย์สุทธิ 1,200 → เกิด <b>Bargain Purchase 200</b> รับรู้เป็น<b>กำไรใน P/L ทันที</b> (หลังทบทวนการวัดมูลค่าแล้ว) ไม่ใช่ Goodwill ติดลบ"},
+
+  // บทที่ 9 — TFRS 10 งบรวม
+  {ch:9, std:"TFRS 10", q:"องค์ประกอบของ \"อำนาจควบคุม\" ตาม TFRS 10 มีกี่ข้อ", opts:["มีอำนาจ + ผลตอบแทนผันแปร + ใช้อำนาจกระทบผลตอบแทน (3 ข้อครบ)","ถือหุ้นเกิน 50% เท่านั้น","มีกรรมการเสียงข้างมากเท่านั้น","เป็นเจ้าของตามกฎหมาย"], a:0, ex:"อำนาจควบคุมต้องครบ <b>3 องค์ประกอบ</b>: (1) อำนาจเหนือผู้ถูกลงทุน (2) สิทธิในผลตอบแทนผันแปร (3) ความสามารถใช้อำนาจกระทบผลตอบแทน · อาจถือ <50% แต่มีอำนาจจริงก็ต้องรวมงบ"},
+  {ch:9, std:"TFRS 10", q:"เมื่อบริษัทใหญ่ขายหุ้นบริษัทย่อยบางส่วนแต่ยังคงมีอำนาจควบคุม ผลต่างรับรู้ที่ใด", opts:["กำไรขาดทุน (P/L)","ส่วนของผู้ถือหุ้น (Equity Transaction)","OCI","ค่าความนิยม"], a:1, ex:"ขาย/ซื้อหุ้นย่อยโดย<b>ยังคงควบคุม</b> = ธุรกรรมกับผู้ถือหุ้น (Equity Transaction) → ผลต่างเข้า<b>ส่วนของผู้ถือหุ้น ไม่ผ่าน P/L</b> · แต่ถ้า<b>เสียอำนาจ</b>จึงวัด FV และผ่าน P/L"},
+
+  // บทที่ 10 — TFRS 11 การร่วมการงาน
+  {ch:10, std:"TFRS 11", q:"การดำเนินงานร่วมกัน (Joint Operation) ผู้ร่วมดำเนินงานบันทึกบัญชีอย่างไร", opts:["ใช้วิธีส่วนได้เสีย (Equity Method)","รับรู้สินทรัพย์ หนี้สิน รายได้ ค่าใช้จ่าย ตามส่วนของตน","รับรู้เป็นเงินลงทุนรายการเดียว","ไม่บันทึก"], a:1, ex:"<b>Joint Operation</b> → รับรู้สินทรัพย์/หนี้สิน/รายได้/ค่าใช้จ่าย<b>ตามส่วนของตน</b>โดยตรง · ต่างจาก <b>Joint Venture</b> ที่ใช้ <b>Equity Method</b> (TAS 28)"},
+
+  // บทที่ 11 — TAS 28 บริษัทร่วม
+  {ch:11, std:"TAS 28", q:"เงินลงทุนในบริษัทร่วม (มีอิทธิพลอย่างมีนัยสำคัญ) ปกติบันทึกด้วยวิธีใด", opts:["วิธีราคาทุน","วิธีส่วนได้เสีย (Equity Method)","วิธีมูลค่ายุติธรรมผ่าน P/L","วิธีรวมงบ"], a:1, ex:"บริษัทร่วม (โดยปกติถือ 20–50% มีอิทธิพลอย่างมีนัยสำคัญ) ใช้ <b>Equity Method</b> · เริ่มที่ราคาทุน แล้วปรับเพิ่ม/ลดตามส่วนแบ่งกำไรขาดทุน และลดด้วยเงินปันผลรับ"},
+  {ch:11, std:"TAS 28", q:"กิจการถือหุ้นบริษัทร่วม 30% ราคาทุน 1,000 · ปีนี้บริษัทร่วมมีกำไร 500 และจ่ายปันผล 100 · มูลค่าเงินลงทุนสิ้นปี (Equity Method) เท่าใด", opts:["1,000","1,120","1,150","1,180"], a:1, ex:"Equity Method: 1,000 + (30%×500 กำไร) − (30%×100 ปันผล) = 1,000 + 150 − 30 = <b>1,120</b> · ปันผลรับลดมูลค่าเงินลงทุน ไม่ใช่รายได้"},
+
+  // บทที่ 12 — TFRS 9
+  {ch:12, std:"TFRS 9", q:"ตราสารทุนที่เลือกวัดด้วย FVOCI กำไรขาดทุนจากการขายในภายหลังปฏิบัติอย่างไร", opts:["โอนเข้า P/L (recycle)","โอนเข้ากำไรสะสมโดยตรง ไม่ผ่าน P/L (ไม่ recycle)","รับรู้เป็นค่าความนิยม","ไม่รับรู้"], a:1, ex:"ตราสารทุน FVOCI <b>ไม่ recycle</b> เข้า P/L · เมื่อขาย กำไร/ขาดทุนสะสมใน OCI โอนเข้ากำไรสะสมโดยตรง · จำ \"ทุนไม่หมุน หนี้หมุนได้\""},
+  {ch:12, std:"TFRS 9", q:"ลูกหนี้การค้าใช้วิธีใดในการคำนวณผลขาดทุนด้านเครดิตที่คาดว่าจะเกิด (ECL)", opts:["12-month ECL","Lifetime ECL (Simplified Approach)","ไม่ต้องตั้งค่าเผื่อ","เฉพาะเมื่อผิดนัดแล้ว"], a:1, ex:"ลูกหนี้การค้าใช้ <b>Simplified Approach = Lifetime ECL เสมอ</b> ตั้งแต่แรก ไม่ต้องดู Stage · ECL = PD × LGD × EAD"},
+
+  // บทที่ 13 — TFRS 16
+  {ch:13, std:"TFRS 16", q:"ด้านผู้เช่า ค่าเช่าจ่ายแต่ละงวดประกอบด้วยอะไร", opts:["ค่าใช้จ่ายค่าเช่าทั้งจำนวน","ดอกเบี้ยจ่าย + การตัดชำระเงินต้นของหนี้สินตามสัญญาเช่า","ค่าเสื่อมราคาเท่านั้น","เงินต้นเท่านั้น"], a:1, ex:"ผู้เช่าแยกค่าเช่าเป็น <b>ดอกเบี้ยจ่าย + ตัดเงินต้น</b> ของหนี้สินตามสัญญาเช่า · และคิด<b>ค่าเสื่อม ROU</b>แยกต่างหาก · ไม่ใช่ลงค่าเช่าทั้งก้อนเป็นค่าใช้จ่าย"},
+  {ch:13, std:"TFRS 16", q:"ค่าเสื่อมราคาของสินทรัพย์สิทธิการใช้ (ROU) คิดตามระยะเวลาใด", opts:["อายุการใช้ของสินทรัพย์เสมอ","อายุสัญญาเช่าเสมอ","ระยะเวลาที่สั้นกว่าระหว่างอายุสัญญาเช่ากับอายุสินทรัพย์","10 ปีเสมอ"], a:2, ex:"ค่าเสื่อม ROU = ตาม<b>ระยะที่สั้นกว่า</b>ระหว่างอายุสัญญาเช่ากับอายุการใช้ของสินทรัพย์ · เว้นแต่กรรมสิทธิ์จะโอนเมื่อสิ้นสุดสัญญา จึงใช้อายุสินทรัพย์"},
+
+  // บทที่ 14 — TAS 37
+  {ch:14, std:"TAS 37", q:"เงื่อนไขการรับรู้ \"ประมาณการหนี้สิน\" (Provision) คือข้อใด", opts:["มีภาระผูกพันปัจจุบันจากเหตุการณ์ในอดีต + น่าจะต้องจ่าย + ประมาณได้น่าเชื่อถือ","แค่ผู้บริหารคาดว่าจะจ่าย","มีโอกาสเกิดขึ้นเพียงเล็กน้อย","ทุกหนี้สินในอนาคต"], a:0, ex:"Provision รับรู้เมื่อครบ 3 ข้อ: (1) มีภาระผูกพันปัจจุบัน (กฎหมายหรืออนุมาน) จากเหตุการณ์ในอดีต (2) น่าจะต้องสูญเสียประโยชน์ (probable) (3) ประมาณจำนวนได้น่าเชื่อถือ"},
+  {ch:14, std:"TAS 37", q:"หนี้สินที่อาจเกิดขึ้น (Contingent Liability) ปฏิบัติอย่างไร", opts:["รับรู้เป็นหนี้สินในงบ","เปิดเผยในหมายเหตุประกอบงบ (ไม่รับรู้ในงบ)","รับรู้เป็นค่าใช้จ่าย","ไม่ต้องทำอะไร"], a:1, ex:"Contingent Liability <b>ไม่รับรู้</b>ในงบ แต่ <b>เปิดเผยในหมายเหตุ</b> (เว้นแต่โอกาสเกิดน้อยมากจึงไม่ต้องเปิดเผย) · ต่างจาก Provision ที่รับรู้ในงบ"},
+
+  // บทที่ 15 — TAS 12
+  {ch:15, std:"TAS 12", q:"สินทรัพย์มีมูลค่าตามบัญชี (CA) 80 ฐานภาษี (TB) 70 อัตราภาษี 20% เกิดอะไร", opts:["DTA 2","DTL 2","DTA 10","ไม่เกิดอะไร"], a:1, ex:"สินทรัพย์ CA(80) > TB(70) → ผลแตกต่างชั่วคราว 10 → เกิด <b>DTL = 10 × 20% = 2</b> · จำ \"สินทรัพย์สูง = หนี้ภาษี (DTL)\""},
+  {ch:15, std:"TAS 12", q:"เมื่ออัตราภาษีเปลี่ยนจาก 20% เป็น 15% การวัดยอด DTA/DTL คงเหลือสิ้นปีทำอย่างไร", opts:["ใช้อัตราเดิม 20%","ใช้อัตราใหม่ 15% ทั้งจำนวน","เฉลี่ย 17.5%","ไม่ปรับ"], a:1, ex:"ต้องวัดยอด DTA/DTL คงเหลือด้วย<b>อัตราใหม่ 15% ทั้งจำนวน</b> (อัตราที่คาดว่าจะใช้เมื่อกลับรายการ) · นี่คือจุดตายที่ออกสอบบ่อย"},
+
+  // บทที่ 16 — TAS 19
+  {ch:16, std:"TAS 19", q:"กำไรขาดทุนจากการประมาณการตามหลักคณิตศาสตร์ประกันภัย (Actuarial Gains/Losses) ของโครงการผลประโยชน์พนักงานที่กำหนดไว้ รับรู้ที่ใด", opts:["กำไรขาดทุน (P/L)","กำไรขาดทุนเบ็ดเสร็จอื่น (OCI) — ไม่ recycle","ค่าความนิยม","กำไรสะสมทันที"], a:1, ex:"Actuarial Gains/Losses (การวัดมูลค่าใหม่ของภาระผูกพันผลประโยชน์) รับรู้ใน <b>OCI และไม่ recycle</b>เข้า P/L · ส่วนต้นทุนบริการและดอกเบี้ยสุทธิรับรู้ใน P/L"},
+];
+
+// ===== chapter labels =====
+const CH_NAMES = {
+  1:"บท 1 · กรอบแนวคิด",2:"บท 2 · TAS 16",3:"บท 3 · TAS 40",4:"บท 4 · TAS 23",
+  5:"บท 5 · TAS 38",6:"บท 6 · TAS 36",7:"บท 7 · TAS 2",8:"บท 8 · TFRS 3",
+  9:"บท 9 · TFRS 10",10:"บท 10 · TFRS 11",11:"บท 11 · TAS 28",12:"บท 12 · TFRS 9",
+  13:"บท 13 · TFRS 16",14:"บท 14 · TAS 37",15:"บท 15 · TAS 12",16:"บท 16 · TAS 19"
+};
+
+let answered = {}; // index -> bool correct
+let currentFilter = 'all';
+let order = QUESTIONS.map((_,i)=>i);
+
+// ===== render filters =====
+function renderFilters(){
+  const f = document.getElementById('filters');
+  let html = '<div class="chip active" data-ch="all" onclick="filterCh(\'all\')">📚 ทุกบท</div>';
+  Object.keys(CH_NAMES).forEach(ch=>{
+    const count = QUESTIONS.filter(q=>q.ch==ch).length;
+    if(count>0) html += `<div class="chip" data-ch="${ch}" onclick="filterCh('${ch}')">${CH_NAMES[ch]}</div>`;
+  });
+  f.innerHTML = html;
+}
+
+// ===== render quiz =====
+function renderQuiz(){
+  const quiz = document.getElementById('quiz');
+  quiz.innerHTML = '';
+  let shown = 0;
+  order.forEach(i=>{
+    const q = QUESTIONS[i];
+    if(currentFilter!=='all' && q.ch!=currentFilter) return;
+    shown++;
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = 'q'+i;
+    let optsHtml = '';
+    q.opts.forEach((opt,oi)=>{
+      const key = String.fromCharCode(65+oi);
+      optsHtml += `<div class="opt" data-q="${i}" data-o="${oi}" onclick="answer(${i},${oi})"><div class="opt-key">${key}</div><div class="opt-body">${opt}</div></div>`;
+    });
+    card.innerHTML =
+      `<div class="q-meta"><span class="q-tag">${CH_NAMES[q.ch]}</span><span class="q-tag std">${q.std}</span><span class="q-num">#${i+1}</span></div>`+
+      `<div class="q-text">${q.q}</div>`+
+      `<div class="opts">${optsHtml}</div>`+
+      `<div class="explain" id="ex${i}"><span class="ex-label">💡 คำอธิบาย</span>${q.ex}</div>`;
+    quiz.appendChild(card);
+    // ถ้าเคยตอบแล้ว ให้แสดงสถานะเดิม
+    if(answered.hasOwnProperty(i)) restoreAnswer(i);
+  });
+  document.getElementById('empty').style.display = shown===0?'block':'none';
+}
+
+function answer(qi, oi){
+  if(answered.hasOwnProperty(qi)) return; // ตอบแล้วล็อก
+  const q = QUESTIONS[qi];
+  const correct = (oi===q.a);
+  answered[qi] = correct;
+  const card = document.getElementById('q'+qi);
+  const opts = card.querySelectorAll('.opt');
+  opts.forEach((el,idx)=>{
+    el.classList.add('disabled');
+    if(idx===q.a) el.classList.add('correct');
+    else if(idx===oi) el.classList.add('wrong');
+    else el.classList.add('dimmed');
+  });
+  document.getElementById('ex'+qi).classList.add('show');
+  updateScore();
+}
+
+function restoreAnswer(qi){
+  const q = QUESTIONS[qi];
+  const card = document.getElementById('q'+qi);
+  if(!card) return;
+  const opts = card.querySelectorAll('.opt');
+  const wasCorrect = answered[qi];
+  opts.forEach((el,idx)=>{
+    el.classList.add('disabled');
+    if(idx===q.a) el.classList.add('correct');
+    else el.classList.add('dimmed');
+  });
+  document.getElementById('ex'+qi).classList.add('show');
+}
+
+function updateScore(){
+  const done = Object.keys(answered).length;
+  const correct = Object.values(answered).filter(Boolean).length;
+  document.getElementById('s-done').textContent = done;
+  document.getElementById('s-correct').textContent = correct;
+  document.getElementById('s-pct').textContent = done>0 ? Math.round(correct/done*100)+'%' : '–';
+  const pctEl = document.getElementById('s-pct');
+  if(done>0){
+    const p = correct/done*100;
+    pctEl.style.color = p>=60 ? 'var(--green)' : (p>=40?'var(--gold)':'var(--red)');
+  }
+}
+
+function filterCh(ch){
+  currentFilter = ch;
+  document.querySelectorAll('.chip').forEach(c=>{
+    c.classList.toggle('active', c.dataset.ch==ch);
+  });
+  renderQuiz();
+  scrollTop();
+}
+
+function shuffleQuiz(){
+  for(let i=order.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [order[i],order[j]]=[order[j],order[i]];
+  }
+  renderQuiz();
+  scrollTop();
+}
+
+function resetAll(){
+  if(Object.keys(answered).length>0 && !confirm('ล้างคำตอบทั้งหมดและเริ่มใหม่?')) return;
+  answered = {};
+  order = QUESTIONS.map((_,i)=>i);
+  updateScore();
+  renderQuiz();
+  scrollTop();
+}
+
+function scrollTop(){ window.scrollTo({top:0,behavior:'smooth'}); }
+
+// init
+renderFilters();
+renderQuiz();
+updateScore();
+</script>
+</body>
+</html>

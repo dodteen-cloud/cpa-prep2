@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ติว CPA ฉบับเต็ม — อ.สมศักดิ์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1a1f2b;--ink-soft:#4a5263;--paper:#f4f1ea;--paper-card:#fffdf8;
+    --gold:#b8893a;--gold-deep:#8c6422;--teal:#1f6b63;--teal-soft:#e3efed;
+    --rust:#a8442a;--rust-soft:#f6e6e0;--line:#e0dace;--shadow:rgba(40,30,15,.10);--radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'IBM Plex Sans Thai','Sarabun',sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;font-size:16px;padding-bottom:84px;
+    background-image:radial-gradient(circle at 12% 8%, rgba(184,137,58,.05), transparent 40%),radial-gradient(circle at 88% 92%, rgba(31,107,99,.05), transparent 40%);}
+
+  header{background:linear-gradient(140deg,#22282f 0%,#2c343d 60%,#1f6b63 160%);color:#fff;padding:38px 22px 30px;position:relative;overflow:hidden;border-bottom:3px solid var(--gold);}
+  header::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 2px,transparent 2px 14px);}
+  .kicker{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600;position:relative;}
+  header h1{font-size:30px;font-weight:700;margin:6px 0 4px;line-height:1.2;position:relative;}
+  header p{font-size:14px;color:#c9cdd4;position:relative;}
+  .exam-badge{display:inline-flex;align-items:center;gap:7px;margin-top:16px;background:rgba(184,137,58,.16);border:1px solid rgba(184,137,58,.4);color:#f0d9ad;font-size:12.5px;font-weight:600;padding:7px 14px;border-radius:30px;position:relative;font-family:'JetBrains Mono',monospace;}
+  .exam-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(.8);}}
+
+  #countdown{margin:18px 22px 4px;background:var(--paper-card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:0 4px 16px var(--shadow);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+  #countdown .cd-label{font-size:13px;color:var(--ink-soft);font-weight:500;}
+  #countdown .cd-num{font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:600;color:var(--rust);}
+  #countdown .cd-num small{font-size:13px;color:var(--ink-soft);font-weight:400;}
+
+  .intro{padding:20px 22px 6px;}
+  .intro p{font-size:14.5px;color:var(--ink-soft);}
+
+  .group-label{padding:22px 20px 2px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-deep);}
+  .group-label span{color:var(--ink-soft);font-weight:400;}
+
+  .toc{padding:8px 16px 6px;}
+  .toc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;}
+  .toc-card{background:var(--paper-card);border:1px solid var(--line);border-radius:14px;padding:15px 14px;text-decoration:none;color:var(--ink);box-shadow:0 2px 8px var(--shadow);transition:transform .15s,box-shadow .15s;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden;}
+  .toc-card:active{transform:scale(.97);box-shadow:0 1px 4px var(--shadow);}
+  .toc-card .rank{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:var(--gold-deep);letter-spacing:.05em;}
+  .toc-card .t-name{font-size:14.5px;font-weight:600;line-height:1.3;}
+  .toc-card .t-std{font-size:11px;color:var(--ink-soft);font-family:'JetBrains Mono',monospace;}
+  .toc-card .freq{position:absolute;top:0;right:0;background:var(--teal);color:#fff;font-size:10px;font-weight:600;padding:3px 9px;border-bottom-left-radius:10px;font-family:'JetBrains Mono',monospace;}
+  .toc-card.r1 .freq{background:var(--rust);}
+
+  section{padding:28px 18px 8px;scroll-margin-top:10px;}
+  .sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:4px;padding-bottom:10px;border-bottom:2px solid var(--ink);}
+  .sec-head .sec-rank{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:#fff;background:var(--ink);min-width:30px;height:30px;padding:0 7px;display:flex;align-items:center;justify-content:center;border-radius:8px;flex-shrink:0;}
+  .sec-head h2{font-size:20px;font-weight:700;line-height:1.25;}
+  .sec-head .sec-std{display:block;font-size:11px;color:var(--ink-soft);font-family:'JetBrains Mono',monospace;font-weight:400;margin-top:2px;}
+
+  .card{background:var(--paper-card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;margin-top:14px;box-shadow:0 3px 12px var(--shadow);}
+  .card h3{font-size:15.5px;font-weight:600;color:var(--teal);margin-bottom:9px;display:flex;align-items:center;gap:7px;}
+  .card p{font-size:14.5px;margin-bottom:8px;}
+  .card p:last-child{margin-bottom:0;}
+  .lead{color:var(--ink-soft);}
+
+  .why{background:var(--teal-soft);border-left:3px solid var(--teal);border-radius:0 10px 10px 0;padding:12px 14px;margin:10px 0;font-size:14px;}
+  .why b{color:var(--teal);}
+
+  .formula{background:#22282f;color:#e9e4d6;border-radius:12px;padding:14px 15px;margin:10px 0;font-family:'JetBrains Mono','Sarabun',monospace;font-size:12.5px;line-height:1.85;overflow-x:auto;white-space:pre-wrap;word-break:break-word;border:1px solid #353d47;}
+  .formula .hl{color:var(--gold);font-weight:600;}
+  .formula .pos{color:#7fc7a0;}
+  .formula .neg{color:#e0907a;}
+
+  .tbl-wrap{overflow-x:auto;margin:10px 0;-webkit-overflow-scrolling:touch;border-radius:10px;border:1px solid var(--line);}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:280px;}
+  th{background:var(--ink);color:#fff;font-weight:600;text-align:left;padding:9px 11px;font-size:12.5px;}
+  td{padding:9px 11px;border-top:1px solid var(--line);vertical-align:top;}
+  tr:nth-child(even) td{background:rgba(184,137,58,.04);}
+  td.num{font-family:'JetBrains Mono',monospace;text-align:right;white-space:nowrap;}
+  .res td{font-weight:600;background:rgba(31,107,99,.08)!important;border-top:2px solid var(--teal);}
+
+  .traps{background:var(--rust-soft);border:1px solid #e8c4b8;border-radius:12px;padding:14px 15px;margin:12px 0;}
+  .traps .th2{font-size:14px;font-weight:600;color:var(--rust);margin-bottom:9px;display:flex;align-items:center;gap:6px;}
+  .traps ul{list-style:none;}
+  .traps li{font-size:13.5px;padding:6px 0 6px 24px;position:relative;border-top:1px dashed #e0b6a8;}
+  .traps li:first-child{border-top:none;}
+  .traps li::before{content:"✕";position:absolute;left:4px;top:6px;color:var(--rust);font-weight:700;font-size:13px;}
+
+  .flash{background:linear-gradient(135deg,var(--gold) 0%,var(--gold-deep) 100%);border-radius:14px;padding:16px 16px;margin:12px 0;color:#fff8ec;position:relative;overflow:hidden;box-shadow:0 6px 18px rgba(140,100,34,.28);}
+  .flash::after{content:"🧠";position:absolute;right:-6px;bottom:-14px;font-size:62px;opacity:.16;}
+  .flash .ft{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.85;font-family:'JetBrains Mono',monospace;margin-bottom:6px;}
+  .flash .fc{font-size:15px;font-weight:600;line-height:1.55;position:relative;}
+
+  .prac{margin:14px 0;}
+  .prac-q{background:#eef2f5;border:1px solid #d4dde3;border-radius:12px;padding:14px 15px;}
+  .prac-q .pq-label{font-size:12px;font-weight:600;color:var(--teal);font-family:'JetBrains Mono',monospace;letter-spacing:.05em;margin-bottom:6px;}
+  .prac-q p{font-size:14px;margin-bottom:6px;}
+  details.ans{margin-top:10px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper-card);}
+  details.ans summary{cursor:pointer;padding:11px 14px;font-size:13.5px;font-weight:600;color:var(--gold-deep);list-style:none;display:flex;align-items:center;gap:8px;background:rgba(184,137,58,.08);}
+  details.ans summary::-webkit-details-marker{display:none;}
+  details.ans summary::before{content:"▶";font-size:10px;transition:transform .2s;}
+  details.ans[open] summary::before{transform:rotate(90deg);}
+  details.ans .ans-body{padding:14px 15px;font-size:13.5px;border-top:1px solid var(--line);}
+
+  .back-top{display:block;text-align:center;font-size:12.5px;color:var(--ink-soft);text-decoration:none;margin:18px 0 4px;font-family:'JetBrains Mono',monospace;}
+
+  /* glossary */
+  #glossary{padding:28px 18px 8px;}
+  .gloss-search{position:sticky;top:0;z-index:20;background:var(--paper);padding:10px 0 12px;}
+  .gloss-search input{width:100%;padding:13px 16px;border:2px solid var(--line);border-radius:30px;font-size:15px;font-family:inherit;background:var(--paper-card);color:var(--ink);outline:none;}
+  .gloss-search input:focus{border-color:var(--gold);}
+  .gloss-cat{margin-top:16px;}
+  .gloss-cat h4{font-size:13px;font-weight:600;color:var(--gold-deep);font-family:'JetBrains Mono',monospace;letter-spacing:.06em;margin-bottom:8px;padding-left:2px;}
+  .gloss-item{background:var(--paper-card);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin-bottom:7px;box-shadow:0 1px 4px var(--shadow);}
+  .gloss-item .th-term{font-size:14.5px;font-weight:600;}
+  .gloss-item .en-term{font-size:12.5px;color:var(--teal);font-family:'JetBrains Mono',monospace;}
+  .gloss-empty{text-align:center;color:var(--ink-soft);padding:30px;font-size:14px;display:none;}
+
+  /* flashcard deck */
+  #deck{padding:28px 18px 8px;}
+  .deck-hint{font-size:13.5px;color:var(--ink-soft);text-align:center;margin-bottom:14px;}
+  .fcard{perspective:1200px;margin-bottom:13px;}
+  .fcard-inner{position:relative;width:100%;min-height:120px;transition:transform .55s;transform-style:preserve-3d;cursor:pointer;}
+  .fcard.flipped .fcard-inner{transform:rotateY(180deg);}
+  .fcard-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;padding:18px 16px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 4px 14px var(--shadow);}
+  .fcard-front{background:var(--paper-card);border:1px solid var(--line);}
+  .fcard-front .fc-topic{font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--gold-deep);font-weight:600;letter-spacing:.05em;margin-bottom:6px;}
+  .fcard-front .fc-q{font-size:15.5px;font-weight:600;}
+  .fcard-front .fc-tap{font-size:11px;color:var(--ink-soft);margin-top:10px;font-family:'JetBrains Mono',monospace;}
+  .fcard-back{background:linear-gradient(135deg,var(--teal) 0%,#17524c 100%);color:#eafaf6;transform:rotateY(180deg);border:1px solid #17524c;}
+  .fcard-back .fc-a{font-size:14px;font-weight:500;line-height:1.55;}
+  .fcard-pos{position:relative;}
+
+  .botnav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,253,248,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:50;box-shadow:0 -2px 14px var(--shadow);}
+  .botnav a{text-decoration:none;color:var(--ink-soft);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:500;padding:3px 6px;border-radius:8px;flex:1;text-align:center;}
+  .botnav a .bn-ic{font-size:16px;}
+  .botnav a:active{background:rgba(184,137,58,.12);color:var(--gold-deep);}
+
+  footer{text-align:center;padding:26px 22px;color:var(--ink-soft);font-size:12.5px;border-top:1px solid var(--line);margin-top:14px;}
+  footer b{color:var(--teal);}
+
+  @media(min-width:560px){
+    body{font-size:17px;max-width:760px;margin:0 auto;box-shadow:0 0 40px rgba(0,0,0,.06);}
+    .toc-grid{grid-template-columns:repeat(3,1fr);}
+    header h1{font-size:34px;}
+  }
+</style>
+</head>
+<body>
+<a href="00_ศูนย์รวมติว-CPA.html" style="display:inline-block;margin-bottom:12px;padding:7px 14px;background:#8E44AD;color:#fff;border-radius:8px;text-decoration:none;font-weight:700;font-size:13.5px">&larr; กลับศูนย์รวมติว</a>
+
+<span id="top"></span>
+
+<header>
+  <div class="kicker">CPA Prep · อ.สมศักดิ์ · ฉบับเต็ม</div>
+  <h1>ติว CPA ครบชุด</h1>
+  <p>การบัญชี 1 &amp; 2 — 14 หัวข้อ + อภิธานศัพท์ + เทคนิคจำ</p>
+  <span class="exam-badge"><span class="dot"></span>สอบ 4–5 ก.ค. 2569</span>
+</header>
+
+<div id="countdown">
+  <span class="cd-label">⏳ เหลือเวลาถึงวันสอบ AC1</span>
+  <span class="cd-num" id="cd-days">– <small>วัน</small></span>
+</div>
+
+<div class="intro">
+  <p class="lead">รวมเนื้อหาติวครบ 14 หัวข้อ + อภิธานศัพท์ค้นได้ + การ์ดเทคนิคจำพลิกได้ — เปิดอ่านบนมือถือทุกที่ กดเมนูด้านล่างเพื่อสลับหน้า แต่ละหัวข้อมีโจทย์ฝึกซ่อนเฉลย ลองทำก่อนค่อยกดดู</p>
+</div>
+
+<!-- ============ TOC: AC1 ============ -->
+<div class="group-label">การบัญชี 1 <span>· AC1 — Financial Reporting</span></div>
+<nav class="toc">
+  <div class="toc-grid">
+    <a class="toc-card r1" href="#s1"><span class="freq">93%</span><span class="rank">รู #1</span><span class="t-name">งบรวม (1) Goodwill</span><span class="t-std">TFRS 3·10</span></a>
+    <a class="toc-card" href="#s2"><span class="freq">AC1</span><span class="rank">รู #1</span><span class="t-name">งบรวม (2) ระหว่างกัน</span><span class="t-std">TFRS 10</span></a>
+    <a class="toc-card" href="#s3"><span class="freq">AC1</span><span class="rank">รู #1</span><span class="t-name">งบรวม (3) เปลี่ยนสัดส่วน</span><span class="t-std">TFRS 10</span></a>
+    <a class="toc-card" href="#s4"><span class="freq">AC1</span><span class="rank">รู #2</span><span class="t-name">ภาษีรอตัด (1)</span><span class="t-std">TAS 12</span></a>
+    <a class="toc-card" href="#s5"><span class="freq">AC1</span><span class="rank">รู #2</span><span class="t-name">ภาษีรอตัด (2) จุดตาย</span><span class="t-std">TAS 12</span></a>
+    <a class="toc-card" href="#s6"><span class="freq">70%</span><span class="rank">รู #3</span><span class="t-name">สัญญาเช่า (1)</span><span class="t-std">TFRS 16</span></a>
+    <a class="toc-card" href="#s7"><span class="freq">AC1</span><span class="rank">รู #3</span><span class="t-name">เช่า (2) Leaseback</span><span class="t-std">TFRS 16</span></a>
+    <a class="toc-card" href="#s8"><span class="freq">63%</span><span class="rank">รู #4</span><span class="t-name">เครื่องมือการเงิน</span><span class="t-std">TFRS 9</span></a>
+  </div>
+</nav>
+
+<!-- ============ TOC: AC2 ============ -->
+<div class="group-label">การบัญชี 2 <span>· AC2 — FR + ต้นทุน</span></div>
+<nav class="toc">
+  <div class="toc-grid">
+    <a class="toc-card" href="#s9"><span class="freq">63%</span><span class="rank">รู #5</span><span class="t-name">งบกระแสเงินสด</span><span class="t-std">TAS 7</span></a>
+    <a class="toc-card" href="#s10"><span class="freq">AC2</span><span class="rank">รู #6</span><span class="t-name">กำไรต่อหุ้น</span><span class="t-std">TAS 33</span></a>
+    <a class="toc-card" href="#s11"><span class="freq">41%</span><span class="rank">เกษตร</span><span class="t-name">เกษตรกรรม</span><span class="t-std">TAS 41</span></a>
+    <a class="toc-card" href="#s12"><span class="freq">41%</span><span class="rank">นโยบาย</span><span class="t-name">นโยบาย/ข้อผิดพลาด</span><span class="t-std">TAS 8</span></a>
+    <a class="toc-card" href="#s13"><span class="freq">41%</span><span class="rank">นำเสนอ</span><span class="t-name">นำเสนองบ + บุคคล</span><span class="t-std">TAS 1·24</span></a>
+    <a class="toc-card" href="#s14"><span class="freq">รักษา</span><span class="rank">ต้นทุน</span><span class="t-name">ต้นทุน + รายได้</span><span class="t-std">Cost·TFRS 15</span></a>
+  </div>
+</nav>
+
+<!-- ============ TOC: เครื่องมือ ============ -->
+<div class="group-label">เครื่องมือทบทวน <span>· Tools</span></div>
+<nav class="toc">
+  <div class="toc-grid">
+    <a class="toc-card" href="#deck" style="background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:#fff8ec;border:none"><span class="rank" style="color:#fff8ec;opacity:.85">🧠 FLASHCARD</span><span class="t-name">การ์ดเทคนิคจำ</span><span class="t-std" style="color:#fff8ec;opacity:.8">พลิกได้ 14 ใบ</span></a>
+    <a class="toc-card" href="#glossary" style="background:linear-gradient(135deg,var(--teal),#17524c);color:#eafaf6;border:none"><span class="rank" style="color:#eafaf6;opacity:.85">📖 GLOSSARY</span><span class="t-name">อภิธานศัพท์</span><span class="t-std" style="color:#eafaf6;opacity:.8">ค้นได้ ไทย-Eng</span></a>
+  </div>
+</nav>
+
+<!-- ===================== S1 ===================== -->
+<section id="s1">
+  <div class="sec-head"><span class="sec-rank">1</span><div><h2>งบการเงินรวม (1) — ค่าความนิยม</h2><span class="sec-std">TFRS 3 · TFRS 10 · TAS 12</span></div></div>
+  <div class="card"><h3>📐 วิธีซื้อ (Acquisition Method) 4 ขั้น</h3>
+    <p class="lead">① ระบุผู้ซื้อ → ② วันที่ซื้อ → ③ วัด FV สินทรัพย์/หนี้สิน/NCI ที่ระบุได้ → ④ รับรู้ Goodwill หรือ Bargain Purchase</p>
+    <div class="why"><b>เหตุผล:</b> การรวมธุรกิจคือการ "ซื้อของ" ต้องใช้ราคาตลาดจริง (FV) ณ วันซื้อ ทิ้งมูลค่าตามบัญชีเดิม</div></div>
+  <div class="card"><h3>🔑 สูตรค่าความนิยม</h3>
+    <div class="formula">  <span class="hl">สิ่งตอบแทนที่โอนให้</span>
++ <span class="hl">NCI</span> (Full / Partial)
++ FV ส่วนที่ถือเดิม (Step Acq.)
+──────────────────────────
+= ราคาซื้อรวม
+− FV สินทรัพย์สุทธิที่ระบุได้
+──────────────────────────
+= <span class="pos">Goodwill</span> (+) / <span class="neg">Bargain Purchase</span> (−)</div>
+    <p style="font-size:13px;color:var(--ink-soft)">PPA = ปันส่วนราคาซื้อให้สินทรัพย์/หนี้สินที่ FV · ส่วนที่เหลือ = Goodwill</p></div>
+  <div class="card"><h3>🧮 NCI 2 วิธี — A ซื้อ 80% ของ B</h3>
+    <p style="font-size:13px;color:var(--ink-soft)">จ่าย 800 · FV สุทธิ 740 · FV หุ้น NCI 20% = 180</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>รายการ</th><th>Full</th><th>Partial</th></tr>
+      <tr><td>สิ่งตอบแทน</td><td class="num">800</td><td class="num">800</td></tr>
+      <tr><td>+ NCI</td><td class="num">180</td><td class="num">148</td></tr>
+      <tr><td>− FV สุทธิ</td><td class="num">(740)</td><td class="num">(740)</td></tr>
+      <tr class="res"><td>Goodwill</td><td class="num">240</td><td class="num">208</td></tr></table></div>
+    <p style="font-size:13px">ผลต่าง 32 = Goodwill ส่วนของ NCI (Full รับรู้ · Partial ไม่)</p></div>
+  <div class="traps"><div class="th2">⚠️ กับดัก</div><ul>
+    <li>ใช้มูลค่าตามบัญชีเดิมแทน FV</li>
+    <li>ลืม Deferred Tax จากการปรับ FV</li>
+    <li>เอาค่าที่ปรึกษา/ทนายรวมใน Consideration (เป็นค่าใช้จ่าย)</li>
+    <li>โจทย์ให้ FV หุ้น NCI = สัญญาณใช้ Full</li>
+    <li>Bargain Purchase → กำไรเข้า P/L ไม่ใช่ Goodwill ติดลบ</li></ul></div>
+  <div class="flash"><div class="ft">เทคนิคจำ</div><div class="fc">Goodwill = "จ่าย + เหลือ − ได้" · ให้ FV หุ้น NCI = Full · ค่าทนาย ≠ Consideration</div></div>
+  <div class="prac"><div class="prac-q"><div class="pq-label">โจทย์ฝึก</div>
+    <p>ป ซื้อ 70% ของ ฝ จ่าย 500 + ค่าทนาย 10 · FV สุทธิตามบัญชี 600 · เครื่องจักร FV สูงกว่า 50 (ภาษี 20%) · FV หุ้น NCI 30% = 200 → Goodwill (Full)</p>
+    <details class="ans"><summary>ดูเฉลย</summary><div class="ans-body">FV สุทธิ = 600 + 50 − 10 (DTL) = <b>640</b><br>ราคาซื้อ = 500 + 200 = <b>700</b> (ค่าทนายไม่นับ)<br><b>Goodwill = 60</b></div></details></div></div>
+  <a class="back-top" href="#top">↑ บนสุด</a>
+</section>
+
+<!-- ===================== S2 ===================== -->
+<section id="s2">
+  <div class="sec-head"><span class="sec-rank">2</span><div><h2>งบการเงินรวม (2) — รายการระหว่างกัน</h2><span class="sec-std">TFRS 10 ย่อหน้า B86</span></div></div>
+  <div class="card"><h3>🔄 ตัด 4 ประเภท</h3>
+    <p class="lead">กลุ่ม = หน่วยเดียว "ขายให้ตัวเอง" ไม่ใช่รายได้จริง ต้องตัด 100%</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>ประเภท</th><th>ตัดอะไร</th></tr>
+      <tr><td>ขายสินค้า</td><td>รายได้−ต้นทุน + กำไรที่ยังไม่เกิดในสินค้าคงเหลือ</td></tr>
+      <tr><td>ขาย PPE</td><td>กำไร/ขาดทุน + ปรับค่าเสื่อมส่วนเกิน</td></tr>
+      <tr><td>เงินกู้-ดอกเบี้ย</td><td>รายได้ ↔ ค่าใช้จ่าย · ลูกหนี้ ↔ เจ้าหนี้</td></tr>
+      <tr><td>เงินปันผล</td><td>รายได้ปันผล ↔ ปันผลจ่าย</td></tr></table></div></div>
+  <div class="card"><h3>⭐ Downstream vs Upstream</h3>
+    <div class="formula">กำไรที่ยังไม่เกิด = สินค้าคงเหลือ(ราคาขาย) × <span class="hl">อัตรากำไรขั้นต้น</span></div>
+    <div class="tbl-wrap"><table>
+      <tr><th>ทิศ</th><th>ตัดจาก</th></tr>
+      <tr><td>Downstream (ใหญ่→ย่อย)</td><td>บริษัทใหญ่ 100%</td></tr>
+      <tr><td>Upstream (ย่อย→ใหญ่)</td><td>ย่อย → แบ่ง NCI ด้วย</td></tr></table></div>
+    <div class="why"><b>เหตุผล:</b> กำไรอยู่ในบัญชีของใคร ก็ตัดจากกำไรของกิจการนั้น Upstream อยู่ที่ย่อย NCI จึงต้องรับด้วย</div></div>
+  <div class="traps"><div class="th2">⚠️ กับดัก</div><ul>
+    <li>คิดกำไรที่ยังไม่เกิดจากยอดขายทั้งหมด (ต้องเฉพาะส่วนที่ยังเหลือ)</li>
+    <li>Upstream ไม่แบ่ง NCI</li>
+    <li>ใช้อัตรากำไรหารต้นทุน (ต้องหารราคาขาย)</li>
+    <li>ลืมตัดเงินปันผลระหว่างกัน (นับกำไรซ้ำ)</li>
+    <li>ลืมกลับรายการปีถัดไปเมื่อขายสินค้าได้แล้ว</li></ul></div>
+  <div class="flash"><div class="ft">เทคนิคจำ</div><div class="fc">"กำไรอยู่ที่ใคร ตัดจากคนนั้น" · อัตรากำไร = กำไร ÷ ราคาขาย (ห้ามหารต้นทุน)</div></div>
+  <div class="prac"><div class="prac-q"><div class="pq-label">โจทย์ฝึก</div>
+    <p>ใหญ่ถือย่อย 75% · ย่อยขายสินค้าให้ใหญ่ 800 (ต้นทุน 600) · เหลือ 40% · กำไรย่อย 1,000 → กำไรที่ตัด + NCI?</p>
+    <details class="ans"><summary>ดูเฉลย</summary><div class="ans-body">อัตรากำไร = 200/800 = 25% · เหลือ = 320 · UP = <b>80</b><br>Upstream → กำไรย่อยหลังปรับ = 920 · <b>NCI = 25%×920 = 230</b></div></details></div></div>
+  <a class="back-top" href="#top">↑ บนสุด</a>
+</section>
+
+<!-- ===================== S3 ===================== -->
+<section id="s3">
+  <div class="sec-head"><span class="sec-rank">3</span><div><h2>งบการเงินรวม (3) — เปลี่ยนสัดส่วน</h2><span class="sec-std">TFRS 10 — Changes in Ownership</span></div></div>
+  <div class="card"><h3>📊 3 สถานการณ์</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>เหตุการณ์</th><th>การบัญชี</th></tr>
+      <tr><td>ซื้อ/ขาย ไม่เสียอำนาจ</td><td>Equity Transaction — ไม่ผ่าน P/L</td></tr>
+      <tr><td>ขายลด เสียอำนาจ</td><td>วัด FV ส่วนที่เหลือ — ผ่าน P/L</td></tr>
+      <tr><td>ซื้อเพิ่ม ได้อำนาจ</td><td>Step Acq. — re-measure ส่วนเดิม → P/L</td></tr></table></div>
+    <div class="why"><b>หลักคิด:</b> ยังควบคุม = ธุรกรรมกับผู้ถือหุ้น (ไม่ผ่าน P/L) · เสียอำนาจ = วัด FV ผ่าน P/L</div></div>
+  <div class="card"><h3>🧮 ตัวอย่างเสียอำนาจ</h3>
+    <p style="font-size:13px;color:var(--ink-soft)">ก ถือ 80% ของ ข · ขายลงเหลือ 40% · รับ 2,600 · FV ที่เหลือ 2,500 · FV สุทธิ ข = 4,000</p>
+    <div class="formula">กำไร = (2,600 + 2,500) − 4,000 = <span class="pos">1,100</span> → P/L</div></div>
+  <div class="traps"><div class="th2">⚠️ กับดัก</div><ul>
+    <li>เอากำไร Equity Transaction เข้า P/L</li>
+    <li>เสียอำนาจแต่ลืมวัด FV ส่วนที่เหลือ</li>
+    <li>ได้อำนาจเพิ่มแต่ลืม re-measure ส่วนเดิม</li>
+    <li>สับสนสัดส่วน % กับส่วนแบ่งใน NA จริง</li>
+    <li>ลืมจัดประเภท OCI กลับ P/L ตอนเสียอำนาจ</li></ul></div>
+  <div class="flash"><div class="ft">เทคนิคจำ</div><div class="fc">🟢 ไม่เสียอำนาจ = Equity (ไม่ผ่าน P/L) · 🔴 เสียอำนาจ = วัด FV ผ่าน P/L · 🔵 ได้อำนาจ = re-measure → P/L</div></div>
+  <a class="back-top" href="#top">↑ บนสุด</a>
+</section>
+
+<!-- ===================== S4 ===================== -->
+<section id="s4">
+  <div class="sec-head"><span class="sec-rank">4</span><div><h2>ภาษีเงินได้รอตัด (1)</h2><span class="sec-std">TAS 12 — หลักการ</span></div></div>
+  <div class="card"><h3>💡 ทำไมต้องมี?</h3>
+    <p class="lead">กำไรบัญชี (TFRS) ≠ กำไรภาษี → เกิดผลแตกต่าง</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>ผลแตกต่าง</th><th>เกิด DT?</th></tr>
+      <tr><td>ถาวร (ค่าปรับ, รายได้ยกเว้น)</td><td>✕</td></tr>
+      <tr><td>ชั่วคราว (ค่าเสื่อมต่างกัน)</td><td>✓ DTA/DTL</td></tr></table></div></div>
+  <div class="card"><h3>🔑 สูตรหัวใจ</h3>
+    <div class="formula">ผลแตกต่างชั่วคราว = <span class="hl">CA</span> − <span class="hl">ฐานภาษี (TB)</span></div>
+    <div class="tbl-wrap"><table>
+      <tr><th>สถานการณ์</th><th>รับรู้</th></tr>
+      <tr><td>สินทรัพย์ CA &gt; TB</td><td>DTL</td></tr>
+      <tr><td>สินทรัพย์ CA &lt; TB</td><td>DTA</td></tr>
+      <tr><td>หนี้สิน CA &gt; TB</td><td>DTA</td></tr>
+      <tr><td>หนี้สิน CA &lt; TB</td><td>DTL</td></tr></table></div></div>
+  <div class="traps"><div class="th2">⚠️ กับดัก</div><ul>
+    <li>รับรู้ DTA โดยไม่ดูว่ามีกำไรอนาคตพอใช้ประโยชน์</li>
+    <li>สับสนผลแตกต่างถาวร (ไม่เกิด DT) กับชั่วคราว</li>
+    <li>ลืมว่า DTA/DTL = ไม่หมุนเวียนเสมอ</li>
+    <li>คิดฐานภาษีผิด</li>
+    <li>นำ DTA/DTL ไปหักกลบผิดเงื่อนไข</li></ul></div>
+  <div class="flash"><div class="ft">เทคนิคจำ</div><div class="fc">"สินทรัพย์สูง = หนี้ภาษี (DTL) · หนี้สูง = สินทรัพย์ภาษี (DTA)" · DTA/DTL = ไม่หมุนเวียนเสมอ</div></div>
+  <div class="prac"><div class="prac-q"><div class="pq-label">โจทย์ฝึก</div>
+    <p>เครื่องจักร 100 · ค่าเสื่อมบัญชี 20/ภาษี 30 · อัตรา 20% → DT?</p>
+    <details class="ans"><summary>ดูเฉลย</summary><div class="ans-body">CA = 80 · TB = 70 · ผลต่าง 10 (CA&gt;TB → DTL)<br><b>DTL = 10 × 20% = 2</b></div></details></div></div>
+  <a class="back-top" href="#top">↑ บนสุด</a>
+</section>
+
+<!-- ===================== S5 ===================== -->
+<section id="s5">
+  <div class="sec-head"><span class="sec-rank">5</span><div><h2>ภาษีเงินได้รอตัด (2) — จุดตาย</h2><span class="sec-std">TAS 12 — โจทย์จริง</span></div></div>
+  <div class="card"><h3>🎯 จุดตาย 1 — เปลี่ยนอัตราภาษี</h3>
+    <p>ยอด DTA/DTL คงเหลือสิ้นปี วัดด้วย "อัตราใหม่ทั้งจำนวน"</p>
+    <p style="font-size:13.5px;color:var(--ink-soft)">เช่น สิ้นปี x1: 3,000×20% = 600 · สิ้นปี x2: 6,000×10% = 600 → ผลต่างเพิ่มเท่าตัว แต่ DTL เท่าเดิม เพราะอัตราลดครึ่ง!</p></div>
+  <div class="card"><h3>🎯 จุดตาย 2 — ภาษีเข้า OCI</h3>
+    <p>รายการที่รับรู้ใน OCI (ตีราคาอาคารเพิ่ม) → ภาษีรอตัดของมันเข้า OCI ด้วย ไม่ใช่ P/L (Backwards Tracing)</p></div>
+  <div class="traps"><div class="th2">⚠️ กับดัก</div><ul>
+    <li>คิด DTL จากอัตราเก่าทั้งที่เปลี่ยนแล้ว</li>
+    <li>เอาภาษีของรายการ OCI ไปเข้า P/L</li>
+    <li>ลืมว่าค่าใช้จ่ายภาษี = Current + การเปลี่ยน Deferred</li>
+    <li>ปรับปรุงกำไรภาษีผิดทิศ (บวก/ลบ)</li>
+    <li>วัดยอดคงเหลือผิด — เอาผลต่างคูณอัตราไปเรื่อยๆ</li></ul></div>
+  <div class="flash"><div class="ft">เทคนิคจำ</div><div class="fc">อัตราเปลี่ยน → วัดยอดคงเหลือที่อัตราใหม่ทั้งจำนวน · รายการเข้า OCI → ภาษีเข้า OCI</div></div>
+  <a class="back-top" href="#top">↑ บนสุด</a>
+</section>
+
+<!-- ===================== S6 ===================== -->
+<section id="s6">
+  <div class="sec-head"><span class="sec-rank">6</span><div><h2>สัญญาเช่า (1) — ผู้เช่า</h2><span class="sec-std">TFRS 16 — Single Model</span></div></div>
+  <div class="card"><h3>📐 โมเดลเดียว</h3>
+    <p class="lead">รับรู้ทุกสัญญา (ยกเว้นสั้น ≤12 เดือน + มูลค่าต่ำ)</p>
+    <div class="formula"><span class="hl">หนี้สินตามสัญญาเช่า</span> = PV ค่าเช่าที่ยังไม่จ่าย
+
+<span class="hl">ROU Asset</span> = หนี้สิน + ต้นทุนทางตรง
+        + ค่าเช่าจ่ายล่วงหน้า
+        + ค่ารื้อถอน − สิ่งจูงใจ</div></div>
+  <div class="card"><h3>🧮 เช่า 3 ปี 100,000/ปี ดอกเบี้ย 6%</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>รายการ</th><th>จำนวน</th></tr>
+      <tr><td>หนี้สิน (PV)</td><td class="num">267,300</td></tr>
+      <tr><td>+ ต้นทุนตรง → ROU</td><td class="num">277,300</td></tr>
+      <tr><td>ค่าเสื่อม ROU (÷3)</td><td class="num">92,433</td></tr>
+      <tr><td>ดอกเบี้ยปี 1</td><td class="num">16,038</td></tr></table></div>
+    <p style="font-size:13px">ค่าเช่า 100,000 = ดอกเบี้ย 16,038 + ตัดเงินต้น 83,962</p></div>
+  <div class="traps"><div class="th2">⚠️ กับดัก</div><ul>
+    <li>คิดค่าเช่าทั้งก้อนเป็นค่าใช้จ่าย (= ดอกเบี้ย + ตัดต้น)</li>
+    <li>ค่าเสื่อม ROU ใช้อายุผิด (ต้องสั้นกว่า)</li>
+    <li>เอาค่าตกแต่งร้านรวม ROU (เป็น TAS 16)</li>
+    <li>ลืมรวมค่ารื้อถอน/สิ่งจูงใจใน ROU</li>
+    <li>ใช้สัญญาสั้น/มูลค่าต่ำผิดเงื่อนไข</li></ul></div>
+  <div class="flash"><div class="ft">เทคนิคจำ</div><div class="fc">ค่าเสื่อม ROU = อายุที่สั้นกว่า · ค่าเช่า = ดอกเบี้ย + ตัดเงินต้น</div></div>
+  <a class="back-top" href="#top">↑ บนสุด</a>
+</section>
+
+<!-- ===================== S7 ===================== -->
+<section id="s7">
+  <div class="sec-head"><span class="sec-rank">7</span><div><h2>สัญญาเช่า (2) — ขายเช่ากลับ</h2><span class="sec-std">TFRS 16 + ผู้ให้เช่า</span></div></div>
+  <div class="card"><h3>🏷️ ขายและเช่ากลับ</h3>
+    <div class="formula">ROU = CA เดิม × (PV เช่า ÷ FV)
+กำไรที่รับรู้ = กำไรทั้งหมด × (สิทธิที่โอน ÷ FV)</div>
+    <p style="font-size:13.5px">รับรู้กำไรเฉพาะ "ส่วนสิทธิที่โอนให้" ไม่ใช่ทั้งก้อน</p></div>
+  <div class="card"><h3>📋 ค่าตกแต่ง + ผู้ให้เช่า</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>รายการ</th><th>จัดเป็น</th></tr>
+      <tr><td>PV ค่าเช่า + ค่าทนายทำสัญญา</td><td>TFRS 16 (ROU)</td></tr>
+      <tr><td>ค่าก่อสร้าง/ตกแต่งร้าน</td><td>TAS 16 (แยก!)</td></tr></table></div>
+    <p style="font-size:13.5px"><b>ผู้ให้เช่า = โมเดลคู่:</b> Finance Lease (รับรู้ลูกหนี้) / Operating Lease (คงสินทรัพย์ + รับค่าเช่า)</p></div>
+  <div class="traps"><div class="th2">⚠️ กับดัก</div><ul>
+    <li>Sale &amp; Leaseback รับรู้กำไรทั้งก้อน</li>
+    <li>เอาค่าตกแต่งร้านรวม ROU</li>
+    <li>ผู้ให้เช่าใช้โมเดลเดียวเหมือนผู้เช่า</li>
+    <li>จัดประเภท Finance/Operating ผิด</li>
+    <li>ไม่ดูว่าเข้าเกณฑ์ "การขาย" ตาม TFRS 15 ก่อน</li></ul></div>
+  <div class="flash"><div class="ft">เทคนิคจำ</div><div class="fc">Leaseback รับรู้กำไรเฉพาะส่วนสิทธิที่โอน · ผู้เช่าโมเดลเดียว/ผู้ให้เช่าโมเดลคู่ · ค่าตกแต่ง = TAS 16</div></div>
+  <div class="prac"><div class="prac-q"><div class="pq-label">โจทย์ฝึก</div>
+    <p>ขายอาคาร CA 1,000,000 · ขาย 1,500,000 · PV เช่ากลับ 600,000 → ROU + กำไร?</p>
+    <details class="ans"><summary>ดูเฉลย</summary><div class="ans-body">ROU = 1,000,000 × (600/1,500) = <b>400,000</b><br>กำไรรับรู้ = 500,000 × 60% = <b>300,000</b></div></details></div></div>
+  <a class="back-top" href="#top">↑ บนสุด</a>
+</section>
+
+<!-- ===================== S8 ===================== -->
+<section id="s8">
+  <div class="sec-head"><span class="sec-rank">8</span><div><h2>เครื่องมือทางการเงิน</h2><span class="sec-std">TFRS 9</span></div></div>
+  <div class="card"><h3>🗂️ จัดประเภทตราสารหนี้</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Business Model</th><th>SPPI</th><th>จัดเป็น</th></tr>
+      <tr><td>ถือเก็บกระแสเงิน</td><td>ผ่าน</td><td>Amortised Cost</td></tr>
+      <tr><td>ถือเก็บ &amp; ขาย</td><td>ผ่าน</td><td>FVOCI (หนี้)</td></tr>
+      <tr><td>เพื่อค้า / ไม่ผ่าน</td><td>—</td><td>FVTPL</td></tr></table></div></div>
+  <div class="card"><h3>📈 ตราสารทุน + ECL</h3>
+    <p style="font-size:13.5px"><b>ตราสารทุน:</b> เพื่อค้า → FVTPL · ระยะยาว → FVOCI <b>ไม่ recycle</b></p>
+    <div class="formula"><span class="hl">ECL</span> = PD × LGD × EAD
+Stage 1 = 12-month · Stage 2-3 = Lifetime
+ลูกหนี้การค้า = Lifetime เสมอ</div></div>
+  <div class="traps"><div class="th2">⚠️ กับดัก</div><ul>
+    <li>เอากำไรตราสารทุน FVOCI ไป recycle เข้า P/L (ห้าม!)</li>
+    <li>ใช้ 12-month ECL กับลูกหนี้การค้า (ต้อง Lifetime)</li>
+    <li>ลืมทดสอบ SPPI ก่อน Amortised Cost</li>
+    <li>สับสนหนี้ FVOCI (recycle ได้) กับทุน FVOCI (ไม่ได้)</li>
+    <li>วัด FVTPL แล้วเอากำไรไป OCI</li></ul></div>
+  <div class="flash"><div class="ft">เทคนิคจำ</div><div class="fc">"ทุนไม่หมุน หนี้หมุนได้" · ECL = PD × LGD × EAD · ลูกหนี้การค้า = Lifetime</div></div>
+  <a class="back-top" href="#top">↑ บนสุด</a>
+</section>
+
+<!-- ===================== S9 ===================== -->
+<section id="s9">
+  <div class="sec-head"><span class="sec-rank">9</span><div><h2>งบกระแสเงินสด</h2><span class="sec-std">TAS 7</span></div></div>
+  <div class="card"><h3>🗂️ 3 กิจกรรม</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>กิจกรรม</th><th>รายการ</th></tr>
+      <tr><td>ดำเนินงาน</td><td>รับลูกค้า · จ่ายซัพพลายเออร์/พนักงาน · ภาษี</td></tr>
+      <tr><td>ลงทุน</td><td>ซื้อ-ขาย PPE · เงินลงทุน · เงินให้กู้</td></tr>
+      <tr><td>จัดหาเงิน</td><td>กู้/ชำระ · ออกหุ้น · ปันผลจ่าย</td></tr></table></div></div>
+  <div class="card"><h3>🔄 วิธีทางอ้อม</h3>
+    <div class="formula">กำไรก่อนภาษี
++ ค่าเสื่อม/ค่าตัดจำหน่าย
++ ขาดทุน (− กำไร) ขายสินทรัพย์
+± การเปลี่ยนแปลงทุนหมุนเวียน
+− จ่ายภาษี
+= <span class="pos">เงินสดจากดำเนินงาน</span></div></div>
+  <div class="card"><h3>⭐ ปรับทุนหมุนเวียน (พลาดบ่อย)</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>รายการ</th><th>ผลต่อเงินสด</th></tr>
+      <tr><td>ลูกหนี้/สินค้า เพิ่ม</td><td>− ลด</td></tr>
+      <tr><td>ลูกหนี้/สินค้า ลด</td><td>+ เพิ่ม</td></tr>
+      <tr><td>เจ้าหนี้ เพิ่ม</td><td>+ เพิ่ม</td></tr>
+      <tr><td>เจ้าหนี้ ลด</td><td>− ลด</td></tr></table></div></div>
+  <div class="traps"><div class="th2">⚠️ กับดัก</div><ul>
+    <li>ปรับทุนหมุนเวียนผิดทิศ</li>
+    <li>ลืมบวกกลับค่าเสื่อม</li>
+    <li>ไม่หักกำไรขายสินทรัพย์ (นับซ้ำกับลงทุน)</li>
+    <li>เอาดอกเบี้ย/ปันผลจ่ายผิดกิจกรรม</li>
+    <li>รวมรายการที่ไม่ใช่เงินสด</li></ul></div>
+  <div class="flash"><div class="ft">เทคนิคจำ</div><div class="fc">"สินทรัพย์-เงินสด = สวนทาง · หนี้สิน-เงินสด = ทางเดียวกัน" · ค่าเสื่อม = บวกกลับ · กำไรขาย = หักออก</div></div>
+  <a class="back-top" href="#top">↑ บนสุด</a>
+</section>
+
+<!-- ===================== S10 ===================== -->
+<section id="s10">
+  <div class="sec-head"><span class="sec-rank">10</span><div><h2>กำไรต่อหุ้น (EPS)</h2><span class="sec-std">TAS 33</span></div></div>
+  <div class="card"><h3>📐 Basic EPS</h3>
+    <div class="formula"><span class="hl">Basic EPS</span> = (กำไรสุทธิ − ปันผลบุริมสิทธิ)
+            ÷ หุ้นสามัญถัวเฉลี่ยถ่วงน้ำหนัก</div>
+    <div class="tbl-wrap"><table>
+      <tr><th>เหตุการณ์</th><th>ปรับจำนวนหุ้น</th></tr>
+      <tr><td>หุ้นออกใหม่ (รับเงิน)</td><td>ถ่วงน้ำหนักตามเวลา</td></tr>
+      <tr><td>หุ้นปันผล/แตกหุ้น</td><td>ปรับย้อนหลัง</td></tr>
+      <tr><td>หุ้นซื้อคืน</td><td>หักตั้งแต่วันซื้อคืน</td></tr></table></div></div>
+  <div class="card"><h3>📉 Diluted EPS</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>ตราสาร</th><th>เศษ</th><th>ส่วน</th></tr>
+      <tr><td>หุ้นกู้แปลงสภาพ</td><td>+ ดบ.×(1−ภาษี)</td><td>+ หุ้นแปลง</td></tr>
+      <tr><td>Option/Warrant</td><td>—</td><td>+ หุ้น (Treasury)</td></tr></table></div>
+    <p style="font-size:13.5px;color:var(--rust)"><b>Anti-dilutive:</b> ปรับแล้ว EPS เพิ่ม → ห้ามนับ</p></div>
+  <div class="traps"><div class="th2">⚠️ กับดัก</div><ul>
+    <li>ไม่ปรับย้อนหลังหุ้นปันผล/แตกหุ้น</li>
+    <li>นับตราสาร anti-dilutive</li>
+    <li>ลืมหักปันผลบุริมสิทธิจากตัวเศษ</li>
+    <li>ลืมบวกกลับดอกเบี้ยสุทธิภาษีของหุ้นกู้แปลงสภาพ</li>
+    <li>คิดหุ้นออกใหม่เต็มปีทั้งที่ออกกลางปี</li></ul></div>
+  <div class="flash"><div class="ft">เทคนิคจำ</div><div class="fc">หุ้นปันผล/แตกหุ้น = ปรับย้อนหลัง · ออกใหม่รับเงิน = ถ่วงน้ำหนักเวลา · Anti-dilutive (EPS เพิ่ม) = ไม่นับ</div></div>
+  <a class="back-top" href="#top">↑ บนสุด</a>
+</section>
+
+<!-- ===================== S11 ===================== -->
+<section id="s11">
+  <div class="sec-head"><span class="sec-rank">11</span><div><h2>เกษตรกรรม</h2><span class="sec-std">TAS 41</span></div></div>
+  <div class="card"><h3>🌾 การจัดประเภท</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>รายการ</th><th>มาตรฐาน + วัดมูลค่า</th></tr>
+      <tr><td>สินทรัพย์ชีวภาพ (สัตว์/พืชมีชีวิต)</td><td>TAS 41 — FV − ต้นทุนขาย → P/L</td></tr>
+      <tr><td>ผลผลิต ณ จุดเก็บเกี่ยว</td><td>TAS 41 — FV − ต้นทุนขาย → P/L</td></tr>
+      <tr><td>ต้นไม้ให้ผล (Bearer Plant)</td><td>TAS 16 — ราคาทุน/ตีราคา</td></tr>
+      <tr><td>ผลผลิตหลังเก็บเกี่ยว</td><td>TAS 2 — สินค้าคงเหลือ</td></tr></table></div>
+    <div class="why"><b>เหตุผล:</b> สิ่งมีชีวิตที่ยัง "เติบโต/เปลี่ยนรูป" ใช้ FV เพราะมูลค่าเปลี่ยนตามชีวภาพ ส่วนต้นไม้ให้ผล (ใช้ผลิตซ้ำ) เหมือนเครื่องจักร = TAS 16</div></div>
+  <div class="traps"><div class="th2">⚠️ กับดัก</div><ul>
+    <li>เอาต้นไม้ให้ผล (Bearer Plant) ไปวัด FV ตาม TAS 41 (ต้อง TAS 16)</li>
+    <li>ลืมหักต้นทุนในการขายจาก FV</li>
+    <li>เอากำไร/ขาดทุนจากการเปลี่ยน FV ไป OCI (ต้อง P/L)</li>
+    <li>ไม่โอนผลผลิตเป็นสินค้าคงเหลือ (TAS 2) หลังเก็บเกี่ยว</li>
+    <li>วัดผลผลิต ณ จุดเก็บเกี่ยวด้วยราคาทุน</li></ul></div>
+  <div class="flash"><div class="ft">เทคนิคจำ</div><div class="fc">"มีชีวิต/กำลังโต = TAS 41 (FV−ขาย→P/L) · ต้นไม้ให้ผล = TAS 16 · เก็บเกี่ยวแล้ว = TAS 2"</div></div>
+  <a class="back-top" href="#top">↑ บนสุด</a>
+</section>
+
+<!-- ===================== S12 ===================== -->
+<section id="s12">
+  <div class="sec-head"><span class="sec-rank">12</span><div><h2>นโยบาย/ประมาณการ/ข้อผิดพลาด</h2><span class="sec-std">TAS 8</span></div></div>
+  <div class="card"><h3>🔀 3 ประเภท — ปรับต่างกัน</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>ประเภท</th><th>วิธีปรับ</th></tr>
+      <tr><td>เปลี่ยนนโยบายบัญชี</td><td>ย้อนหลัง (Retrospective) — ปรับงบเปรียบเทียบ</td></tr>
+      <tr><td>เปลี่ยนประมาณการ</td><td>ไปข้างหน้า (Prospective) — งวดปัจจุบัน+อนาคต</td></tr>
+      <tr><td>แก้ไขข้อผิดพลาด</td><td>ปรับย้อนหลัง (Restate) — เสมือนไม่เคยผิด</td></tr></table></div>
+    <div class="why"><b>เหตุผล:</b> นโยบาย/ข้อผิดพลาด = เรื่องในอดีตจึงปรับย้อนหลัง · ประมาณการ = อาศัยข้อมูลใหม่ที่เพิ่งรู้ จึงไปข้างหน้า</div></div>
+  <div class="traps"><div class="th2">⚠️ กับดัก</div><ul>
+    <li>เปลี่ยนประมาณการแล้วปรับย้อนหลัง (ต้องไปข้างหน้า)</li>
+    <li>เปลี่ยนนโยบายแล้วปรับไปข้างหน้า (ต้องย้อนหลัง)</li>
+    <li>สับสนเปลี่ยนประมาณการ vs เปลี่ยนนโยบาย</li>
+    <li>แก้ข้อผิดพลาดผ่าน P/L งวดปัจจุบัน (ต้อง restate กำไรสะสมต้นงวด)</li>
+    <li>เปลี่ยนวิธีค่าเสื่อม = ประมาณการ (ไม่ใช่นโยบาย)</li></ul></div>
+  <div class="flash"><div class="ft">เทคนิคจำ</div><div class="fc">"นโยบาย+ข้อผิดพลาด = ย้อนหลัง · ประมาณการ = ไปข้างหน้า" · เปลี่ยนวิธีค่าเสื่อม = ประมาณการ</div></div>
+  <a class="back-top" href="#top">↑ บนสุด</a>
+</section>
+
+<!-- ===================== S13 ===================== -->
+<section id="s13">
+  <div class="sec-head"><span class="sec-rank">13</span><div><h2>นำเสนองบ + บุคคลที่เกี่ยวข้อง</h2><span class="sec-std">TAS 1 · TAS 24</span></div></div>
+  <div class="card"><h3>📋 TAS 1 — จุดออกสอบ</h3>
+    <p style="font-size:13.5px"><b>หนี้สินหมุนเวียน:</b> ดู "สิทธิเลื่อนชำระ ≥12 เดือน" ณ วันสิ้นงวด ถ้ามีสิทธิ = ไม่หมุนเวียน</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>OCI</th><th>Recycle เข้า P/L?</th></tr>
+      <tr><td>ตีราคา PPE เพิ่ม (TAS 16)</td><td>✕ ไม่ recycle</td></tr>
+      <tr><td>ตราสารทุน FVOCI</td><td>✕ ไม่ recycle</td></tr>
+      <tr><td>ตราสารหนี้ FVOCI</td><td>✓ recycle</td></tr>
+      <tr><td>ผลต่างแปลงค่างบต่างประเทศ</td><td>✓ recycle</td></tr></table></div></div>
+  <div class="card"><h3>👥 TAS 24 — บุคคลที่เกี่ยวข้อง</h3>
+    <p style="font-size:13.5px">รายการกับบุคคล/กิจการที่เกี่ยวข้องกัน ต้อง <b>เปิดเผยเสมอ</b> แม้ไม่มีรายการเกิดขึ้น (เปิดเผยความสัมพันธ์) · รวมผู้บริหารสำคัญ, บริษัทแม่/ย่อย/ร่วม</p></div>
+  <div class="traps"><div class="th2">⚠️ กับดัก</div><ul>
+    <li>จัดหนี้สินหมุนเวียนผิด — ดูสิทธิหลังวันสิ้นงวด (ต้องดู ณ วันสิ้นงวด)</li>
+    <li>เอา OCI ที่ไม่ recycle ไป recycle</li>
+    <li>ลืมเปิดเผยความสัมพันธ์บุคคลที่เกี่ยวข้องเมื่อไม่มีรายการ</li>
+    <li>ไม่นับผู้บริหารสำคัญเป็นบุคคลที่เกี่ยวข้อง</li>
+    <li>สับสน recycle ของตราสารหนี้ vs ทุน FVOCI</li></ul></div>
+  <div class="flash"><div class="ft">เทคนิคจำ</div><div class="fc">หนี้สินหมุนเวียน = ดูสิทธิ ณ วันสิ้นงวด · OCI "ทุน+ตีราคา = ไม่ recycle" · บุคคลเกี่ยวข้อง = เปิดเผยเสมอ</div></div>
+  <a class="back-top" href="#top">↑ บนสุด</a>
+</section>
+
+<!-- ===================== S14 ===================== -->
+<section id="s14">
+  <div class="sec-head"><span class="sec-rank">14</span><div><h2>ต้นทุน + รายได้ (รักษาความแม่น)</h2><span class="sec-std">Cost Accounting · TFRS 15</span></div></div>
+  <div class="card"><h3>🏭 4 ระบบต้นทุน</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>ระบบ</th><th>ใช้เมื่อ</th></tr>
+      <tr><td>Job Order</td><td>ผลิตตามสั่ง แต่ละงานต่างกัน</td></tr>
+      <tr><td>Process Costing</td><td>ผลิตต่อเนื่องเหมือนกัน (คิด EUP)</td></tr>
+      <tr><td>ABC</td><td>ปันส่วนค่าใช้จ่ายตามกิจกรรม (Cost Driver)</td></tr>
+      <tr><td>Standard Cost</td><td>ตั้งมาตรฐาน → วิเคราะห์ผลต่าง (Variance)</td></tr></table></div></div>
+  <div class="card"><h3>💰 TFRS 15 — 5 ขั้น</h3>
+    <div class="formula">① ระบุสัญญา
+② ระบุภาระที่ต้องปฏิบัติ (PO)
+③ กำหนดราคาของรายการ
+④ ปันส่วนราคาให้แต่ละ PO
+⑤ รับรู้รายได้เมื่อทำ PO สำเร็จ</div></div>
+  <div class="traps"><div class="th2">⚠️ กับดัก</div><ul>
+    <li>Process Costing คิดหน่วยเทียบสำเร็จ (EUP) ผิด</li>
+    <li>ABC ใช้ Cost Driver ผิดกิจกรรม</li>
+    <li>Standard Cost แยก Variance ราคา/ปริมาณ สลับกัน</li>
+    <li>TFRS 15 ไม่แยกภาระที่ต้องปฏิบัติ (PO) หลายรายการ</li>
+    <li>รับรู้รายได้ทั้งก้อนทั้งที่ทำ PO ไม่ครบ</li></ul></div>
+  <div class="flash"><div class="ft">เทคนิคจำ</div><div class="fc">Job=ตามสั่ง · Process=ต่อเนื่อง(EUP) · ABC=ตามกิจกรรม · Standard=ผลต่าง · TFRS 15 = 5 ขั้น "สัญญา→PO→ราคา→ปันส่วน→รับรู้"</div></div>
+  <a class="back-top" href="#top">↑ บนสุด</a>
+</section>
+
+<!-- ===================== FLASHCARD DECK ===================== -->
+<section id="deck">
+  <div class="sec-head"><span class="sec-rank">🧠</span><div><h2>การ์ดเทคนิคจำ</h2><span class="sec-std">แตะการ์ดเพื่อพลิกดูคำตอบ · 14 ใบ</span></div></div>
+  <p class="deck-hint">ทดสอบตัวเอง — อ่านคำถาม นึกคำตอบในใจ แล้วแตะเพื่อเฉลย</p>
+  <div id="deck-container"></div>
+  <a class="back-top" href="#top">↑ บนสุด</a>
+</section>
+
+<!-- ===================== GLOSSARY ===================== -->
+<section id="glossary">
+  <div class="sec-head"><span class="sec-rank">📖</span><div><h2>อภิธานศัพท์ ไทย–อังกฤษ</h2><span class="sec-std">พิมพ์ค้นได้ ทั้งไทยและอังกฤษ</span></div></div>
+  <div class="gloss-search"><input type="text" id="gloss-input" placeholder="🔍 ค้นหาศัพท์... เช่น goodwill, ค่าความนิยม, NCI"></div>
+  <div id="gloss-list"></div>
+  <div class="gloss-empty" id="gloss-empty">ไม่พบศัพท์ที่ค้นหา ลองคำอื่นดูนะครับ</div>
+  <a class="back-top" href="#top">↑ บนสุด</a>
+</section>
+
+<footer>
+  ติวเตอร์ <b>อ.สมศักดิ์</b> · CPA ฉบับเต็ม 14 หัวข้อ<br>
+  ทุกข้อ ≥ 10/20 · อ่าน → ทำโจทย์ → จดจุดอ่อน → ทบทวน<br>
+  <span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.6">เปิดออฟไลน์ได้ · เพิ่มลงหน้าจอโฮมในมือถือ</span>
+</footer>
+
+<nav class="botnav">
+  <a href="#top"><span class="bn-ic">🏠</span>บนสุด</a>
+  <a href="#s1"><span class="bn-ic">🏢</span>AC1</a>
+  <a href="#s9"><span class="bn-ic">📊</span>AC2</a>
+  <a href="#deck"><span class="bn-ic">🧠</span>การ์ด</a>
+  <a href="#glossary"><span class="bn-ic">📖</span>ศัพท์</a>
+</nav>
+
+<script>
+  // ===== countdown =====
+  (function(){
+    var exam = new Date(2026,6,4,0,0,0);
+    var diff = Math.ceil((exam - new Date())/(1000*60*60*24));
+    var el = document.getElementById('cd-days');
+    if(diff>0) el.innerHTML = diff+' <small>วัน</small>';
+    else if(diff===0) el.innerHTML = 'วันนี้! <small>สู้ๆ</small>';
+    else el.innerHTML = 'สอบแล้ว <small>🎉</small>';
+  })();
+
+  // ===== flashcards =====
+  var cards = [
+    ["งบรวม · Goodwill","สูตร Goodwill จำว่าอะไร?","\"จ่าย + เหลือ − ได้\" — สิ่งตอบแทน + NCI − FV สินทรัพย์สุทธิ · โจทย์ให้ FV หุ้น NCI = ใช้ Full"],
+    ["งบรวม · ระหว่างกัน","Downstream vs Upstream ตัดจากใคร?","กำไรอยู่ที่ใคร ตัดจากคนนั้น — Downstream ตัดจากใหญ่ 100% · Upstream ตัดจากย่อยแล้วแบ่ง NCI"],
+    ["งบรวม · เปลี่ยนสัดส่วน","เมื่อไหร่ผ่าน P/L?","ไม่เสียอำนาจ = Equity ไม่ผ่าน P/L · เสียอำนาจ/ได้อำนาจ = วัด FV ผ่าน P/L"],
+    ["TAS 12","CA > TB ของสินทรัพย์ = อะไร?","DTL (หนี้สินภาษีรอตัด) — จำ \"สินทรัพย์สูง = หนี้ภาษี · หนี้สูง = สินทรัพย์ภาษี\""],
+    ["TAS 12 · จุดตาย","อัตราภาษีเปลี่ยน ทำยังไง?","วัดยอด DTA/DTL คงเหลือสิ้นปีด้วยอัตราใหม่ทั้งจำนวน · รายการเข้า OCI → ภาษีเข้า OCI"],
+    ["TFRS 16","ค่าเช่าจ่ายแต่ละงวด = อะไร?","ดอกเบี้ย + ตัดเงินต้น (ไม่ใช่ค่าใช้จ่ายทั้งก้อน) · ค่าเสื่อม ROU = อายุที่สั้นกว่า"],
+    ["TFRS 16 · Leaseback","ขายเช่ากลับ รับรู้กำไรเท่าไหร่?","เฉพาะส่วนสิทธิที่โอนให้ = กำไรทั้งหมด × (สิทธิที่โอน ÷ FV) ไม่ใช่ทั้งก้อน"],
+    ["TFRS 9","ตราสารทุน FVOCI recycle ได้ไหม?","ไม่ได้! \"ทุนไม่หมุน หนี้หมุนได้\" — ตราสารหนี้ FVOCI recycle ได้ · ECL = PD×LGD×EAD"],
+    ["TAS 7","สินทรัพย์เพิ่ม ผลต่อเงินสด?","ลด (สวนทาง) — \"สินทรัพย์-เงินสด สวนทาง · หนี้สิน-เงินสด ทางเดียวกัน\" · ค่าเสื่อมบวกกลับ"],
+    ["TAS 33","หุ้นปันผล/แตกหุ้น ปรับยังไง?","ปรับย้อนหลังเสมือนมีมาแต่ต้น · หุ้นออกใหม่รับเงิน = ถ่วงน้ำหนักเวลา · Anti-dilutive = ไม่นับ"],
+    ["TAS 41","ต้นไม้ให้ผล ใช้มาตรฐานไหน?","TAS 16 (เหมือนเครื่องจักร) · สิ่งมีชีวิตกำลังโต = TAS 41 (FV−ขาย→P/L) · เก็บเกี่ยวแล้ว = TAS 2"],
+    ["TAS 8","เปลี่ยนประมาณการ ปรับยังไง?","ไปข้างหน้า (Prospective) · นโยบาย + ข้อผิดพลาด = ย้อนหลัง · เปลี่ยนวิธีค่าเสื่อม = ประมาณการ"],
+    ["TAS 1 · 24","OCI อะไรไม่ recycle?","ตราสารทุน FVOCI + ตีราคา PPE = ไม่ recycle · บุคคลที่เกี่ยวข้อง = เปิดเผยเสมอ"],
+    ["ต้นทุน · TFRS 15","TFRS 15 มีกี่ขั้น?","5 ขั้น: สัญญา → PO → ราคา → ปันส่วน → รับรู้ · Job=ตามสั่ง/Process=ต่อเนื่อง/ABC=กิจกรรม/Standard=ผลต่าง"]
+  ];
+  var dc = document.getElementById('deck-container');
+  cards.forEach(function(c){
+    var card = document.createElement('div');
+    card.className = 'fcard';
+    card.innerHTML =
+      '<div class="fcard-inner fcard-pos">'+
+        '<div class="fcard-face fcard-front"><div class="fc-topic">'+c[0]+'</div><div class="fc-q">'+c[1]+'</div><div class="fc-tap">แตะเพื่อพลิก ↻</div></div>'+
+        '<div class="fcard-face fcard-back"><div class="fc-a">'+c[2]+'</div></div>'+
+      '</div>';
+    card.addEventListener('click',function(){card.classList.toggle('flipped');});
+    dc.appendChild(card);
+  });
+
+  // ===== glossary =====
+  var glossary = {
+    "งบการเงินรวม / รวมธุรกิจ":[
+      ["ค่าความนิยม","Goodwill"],["การรวมธุรกิจ","Business Combination"],["วิธีซื้อ","Acquisition Method"],
+      ["ส่วนได้เสียที่ไม่มีอำนาจควบคุม","Non-controlling Interest (NCI)"],["การปันส่วนราคาซื้อ","Purchase Price Allocation (PPA)"],
+      ["กำไรจากการซื้อในราคาต่ำกว่ามูลค่า","Bargain Purchase"],["สิ่งตอบแทนที่โอนให้","Consideration Transferred"],
+      ["มูลค่ายุติธรรม","Fair Value (FV)"],["สินทรัพย์สุทธิที่ระบุได้","Identifiable Net Assets"],
+      ["การซื้อแบบขั้น","Step Acquisition"],["รายการระหว่างกัน","Intra-group Transactions"],
+      ["กำไรที่ยังไม่เกิดขึ้นจริง","Unrealized Profit"],["อำนาจควบคุม","Control"],["การเสียอำนาจควบคุม","Loss of Control"],
+      ["ธุรกรรมกับผู้ถือหุ้น","Equity Transaction"],["ขายลง (ใหญ่→ย่อย)","Downstream"],["ขายขึ้น (ย่อย→ใหญ่)","Upstream"]
+    ],
+    "เครื่องมือทางการเงิน":[
+      ["ราคาทุนตัดจำหน่าย","Amortised Cost"],["มูลค่ายุติธรรมผ่านกำไรขาดทุน","FVTPL"],
+      ["มูลค่ายุติธรรมผ่าน OCI","FVOCI"],["ผลขาดทุนด้านเครดิตที่คาดว่าจะเกิด","Expected Credit Loss (ECL)"],
+      ["โมเดลธุรกิจ","Business Model"],["การจัดประเภทใหม่","Recycle / Reclassification"],
+      ["การบัญชีป้องกันความเสี่ยง","Hedge Accounting"],["ความน่าจะเป็นในการผิดนัด","Probability of Default (PD)"]
+    ],
+    "สัญญาเช่า":[
+      ["สินทรัพย์สิทธิการใช้","Right-of-use Asset (ROU)"],["หนี้สินตามสัญญาเช่า","Lease Liability"],
+      ["ต้นทุนทางตรงเริ่มแรก","Initial Direct Costs"],["การขายและเช่ากลับ","Sale and Leaseback"],
+      ["ส่วนปรับปรุงพื้นที่เช่า","Leasehold Improvement"],["สัญญาเช่าเงินทุน","Finance Lease"],
+      ["สัญญาเช่าดำเนินงาน","Operating Lease"],["มูลค่าปัจจุบัน","Present Value (PV)"],["อายุสัญญาเช่า","Lease Term"]
+    ],
+    "รายได้ + ภาษี":[
+      ["ภาษีเงินได้รอตัดบัญชี","Deferred Tax"],["สินทรัพย์ภาษีเงินได้รอตัด","Deferred Tax Asset (DTA)"],
+      ["หนี้สินภาษีเงินได้รอตัด","Deferred Tax Liability (DTL)"],["ผลแตกต่างชั่วคราว","Temporary Difference"],
+      ["ฐานภาษี","Tax Base"],["มูลค่าตามบัญชี","Carrying Amount (CA)"],["ภาษีงวดปัจจุบัน","Current Tax"],
+      ["ภาระที่ต้องปฏิบัติ","Performance Obligation (PO)"],["สิ่งตอบแทนผันแปร","Variable Consideration"]
+    ],
+    "สินทรัพย์":[
+      ["ที่ดิน อาคาร อุปกรณ์","Property, Plant & Equipment (PPE)"],["สินทรัพย์ไม่มีตัวตน","Intangible Assets"],
+      ["การด้อยค่า","Impairment"],["มูลค่าที่คาดว่าจะได้รับคืน","Recoverable Amount"],
+      ["มูลค่าจากการใช้","Value in Use (VIU)"],["หน่วยสินทรัพย์ที่ก่อให้เกิดเงินสด","Cash Generating Unit (CGU)"],
+      ["อสังหาริมทรัพย์เพื่อการลงทุน","Investment Property"],["การตีราคาใหม่","Revaluation"]
+    ],
+    "งบการเงิน + อื่นๆ":[
+      ["กำไรขาดทุนเบ็ดเสร็จอื่น","Other Comprehensive Income (OCI)"],["งบกระแสเงินสด","Statement of Cash Flows"],
+      ["วิธีทางอ้อม","Indirect Method"],["ทุนหมุนเวียน","Working Capital"],["กำไรต่อหุ้น","Earnings Per Share (EPS)"],
+      ["กำไรต่อหุ้นปรับลด","Diluted EPS"],["ผลกระทบลดทอน","Anti-dilutive"],["ประมาณการหนี้สิน","Provision"],
+      ["หนี้สินที่อาจเกิดขึ้น","Contingent Liability"],["บุคคลที่เกี่ยวข้องกัน","Related Party"],["สินทรัพย์ชีวภาพ","Biological Asset"]
+    ],
+    "การบัญชีต้นทุน":[
+      ["ต้นทุนงานสั่งทำ","Job Order Costing"],["ต้นทุนกระบวนการ","Process Costing"],
+      ["ต้นทุนฐานกิจกรรม","Activity-Based Costing (ABC)"],["ต้นทุนมาตรฐาน","Standard Costing"],
+      ["ผลต่าง","Variance"],["หน่วยเทียบสำเร็จรูป","Equivalent Units (EUP)"],["ตัวผลักดันต้นทุน","Cost Driver"],
+      ["งานระหว่างทำ","Work in Process (WIP)"],["ต้นทุนขาย","Cost of Goods Sold (COGS)"]
+    ],
+    "การสอบบัญชี":[
+      ["รายงานของผู้สอบบัญชี","Auditor's Report"],["ความเห็นแบบไม่เปลี่ยนแปลง","Unmodified Opinion"],
+      ["ความเห็นแบบมีเงื่อนไข","Qualified Opinion"],["การไม่แสดงความเห็น","Disclaimer of Opinion"],
+      ["เรื่องสำคัญในการตรวจสอบ","Key Audit Matters (KAM)"],["การดำเนินงานต่อเนื่อง","Going Concern"],
+      ["ความมีสาระสำคัญ","Materiality"],["การตรวจสอบกลุ่มกิจการ","Group Audit"],["ผู้สอบบัญชีอื่น","Component Auditor"]
+    ]
+  };
+  var glist = document.getElementById('gloss-list');
+  var allItems = [];
+  Object.keys(glossary).forEach(function(cat){
+    var catDiv = document.createElement('div');
+    catDiv.className='gloss-cat'; catDiv.dataset.cat=cat;
+    var h = document.createElement('h4'); h.textContent=cat; catDiv.appendChild(h);
+    glossary[cat].forEach(function(pair){
+      var it = document.createElement('div');
+      it.className='gloss-item';
+      it.innerHTML='<div class="th-term">'+pair[0]+'</div><div class="en-term">'+pair[1]+'</div>';
+      it.dataset.search=(pair[0]+' '+pair[1]).toLowerCase();
+      catDiv.appendChild(it); allItems.push(it);
+    });
+    glist.appendChild(catDiv);
+  });
+  var input = document.getElementById('gloss-input');
+  var emptyMsg = document.getElementById('gloss-empty');
+  input.addEventListener('input',function(){
+    var q = input.value.trim().toLowerCase();
+    var anyShown=false;
+    allItems.forEach(function(it){
+      var match = !q || it.dataset.search.indexOf(q)>-1;
+      it.style.display = match?'block':'none';
+      if(match) anyShown=true;
+    });
+    document.querySelectorAll('.gloss-cat').forEach(function(cd){
+      var visible = cd.querySelectorAll('.gloss-item:not([style*="none"])').length;
+      cd.style.display = visible>0?'block':'none';
+    });
+    emptyMsg.style.display = anyShown?'none':'block';
+  });
+</script>
+</body>
+</html>

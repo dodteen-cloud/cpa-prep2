@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>คลังสรุปเนื้อหาเชิงลึก TFRS 3 & TFRS 10 (คลิป 0701 - 0707)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f172a;
+    --bg-light: #1e293b;
+    --card: #1e293b;
+    --card-accent: #334155;
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --blue: #38bdf8;
+    --green: #4ade80;
+    --green-bg: #064e3b;
+    --red: #f87171;
+    --red-bg: #7f1d1d;
+    --gold: #fbbf24;
+    --gold-bg: #451a03;
+    --purple: #c084fc;
+    --cyan: #22d3ee;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'IBM Plex Sans Thai', sans-serif;
+    background-color: --bg;
+    background: linear-gradient(135deg, #0f172a 0%, #1e1e38 100%);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 20px;
+  }
+  .container { max-width: 1100px; margin: 0 auto; }
+  header {
+    text-align: center;
+    padding: 40px 20px;
+    background: rgba(30, 41, 59, 0.7);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    margin-bottom: 30px;
+    backdrop-filter: blur(10px);
+  }
+  header h1 { font-size: 2.2rem; color: var(--blue); margin-bottom: 10px; font-weight: 700; }
+  header p { color: var(--text-muted); font-size: 1.1rem; }
+  
+  .nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 25px;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 10px;
+  }
+  .tab-btn {
+    background: var(--card);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { background: var(--card-accent); color: var(--text); }
+  .tab-btn.active { background: var(--blue); color: #0f172a; font-weight: 600; border-color: var(--blue); }
+  
+  .content-section { display: none; animation: fadeIn 0.4s ease; }
+  .content-section.active { display: block; }
+  
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  
+  .card {
+    background: rgba(30, 41, 59, 0.9);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  }
+  .card h2 { font-size: 1.5rem; color: var(--green); margin-bottom: 15px; border-left: 4px solid var(--green); padding-left: 12px; }
+  .card h3 { font-size: 1.2rem; color: var(--cyan); margin-top: 20px; margin-bottom: 10px; }
+  
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 20px; margin: 15px 0; }
+  @media(max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+  
+  .box-info { background: rgba(56, 189, 248, 0.1); border-left: 4px solid var(--blue); padding: 15px; border-radius: 4px; margin: 15px 0; }
+  .box-trap { background: var(--red-bg); border-left: 4px solid var(--red); padding: 15px; border-radius: 4px; margin: 15px 0; color: #fecdd3; }
+  .box-rule { background: var(--gold-bg); border-left: 4px solid var(--gold); padding: 15px; border-radius: 4px; margin: 15px 0; color: #fef08a; }
+  .box-example { background: #1e293b; border: 1px dashed var(--cyan); padding: 15px; border-radius: 4px; margin: 15px 0; }
+  
+  ul { margin-left: 25px; margin-bottom: 15px; }
+  li { margin-bottom: 6px; }
+  
+  .formula {
+    background: #0f172a;
+    padding: 15px;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.95rem;
+    color: var(--green);
+    border: 1px solid var(--border);
+    margin: 15px 0;
+    overflow-x: auto;
+  }
+  .journal {
+    background: #0f172a;
+    padding: 15px;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    color: #e2e8f0;
+    border-left: 4px solid var(--purple);
+    margin: 15px 0;
+    white-space: pre-wrap;
+  }
+  .highlight { color: var(--gold); font-weight: 600; }
+  .final-badge {
+    background: var(--purple);
+    color: #0f172a;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>TFRS 3 & TFRS 10 Master Summary</h1>
+    <p>รวมสรุปบรรยายเชิงลึกและเทคนิคพิชิตข้อสอบ CPA/TA คลิป 0701 - 0707 (อ.สมศักดิ์)</p>
+  </header>
+
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab(event, 'c0701')">0701 ภาพรวม & ราคาซื้อ</button>
+    <button class="tab-btn" onclick="switchTab(event, 'c0702')">0702 การวัดมูลค่า & DTL</button>
+    <button class="tab-btn" onclick="switchTab(event, 'c0703')">0703 ซื้อสินทรัพย์ vs ธุรกิจ</button>
+    <button class="tab-btn" onclick="switchTab(event, 'c0704')">0704 อำนาจควบคุม (Control)</button>
+    <button class="tab-btn" onclick="switchTab(event, 'c0705')">0705 ตัวการ/ตัวแทน & เปลี่ยนสัดส่วน</button>
+    <button class="tab-btn" onclick="switchTab(event, 'c0706')">0706 ด้อยค่า GW & ตัดรายการ</button>
+    <button class="tab-btn" onclick="switchTab(event, 'c0707')">0707 โจทย์เต็มสูตร & เทคนิคสอบ</button>
+  </div>
+
+  <div id="c0701" class="content-section active">
+    <div class="card">
+      <h2>คลิป 0701: ภาพรวมการรวมธุรกิจ (Business Combination Overview)</h2>
+      <p>เน้นปูพรมความเข้าใจรากฐานเชิงเศรษฐกิจของการรวมธุรกิจ หลักการเสมือนซื้อของมือสอง และพฤติกรรมต้นทุนค่าใช้จ่ายในการทำดีล</p>
+      
+      <h3>1. ปรัชญาการรวมธุรกิจ: ซื้อของมือสอง</h3>
+      <ul>
+        <li>การรวมธุรกิจตาม <span class="highlight">TFRS 3</span> บังคับให้ใช้ <span class="highlight">วิธีซื้อ (Acquisition Method)</span> เท่านั้น (ยกเลิกวิธีรวมส่วนได้เสียในอดีต)</li>
+        <li>หลักการสำคัญคือผู้ซื้อเสมือนไปซื้อ <b>"สินทรัพย์มือสอง"</b> เข้ามาในงบการเงิน ดังนั้น ข้อมูลเดิมทางบัญชี (Book Value) ของบริษัทย่อยจะไม่มีความหมายต่อกลุ่มบริษัทในวันแรก</li>
+        <li>ทุกรายการสินทรัพย์และหนี้สินที่ระบุได้ต้องถูกจับ <span class="highlight">ตีราคาใหม่ด้วยมูลค่ายุติธรรม (Fair Value : FV) ณ วันซื้อกิจการเสมอ</span></li>
+      </ul>
+
+      <h3>2. การคำนวณและวัดมูลค่า 2 ขา (The Two Sides)</h3>
+      <div class="box-info">
+        <b>สมการสมดุลวันซื้อ:</b><br>
+        ราคาที่โอนให้ (Consideration Transferred) + ส่วนของรายย่อย (NCI) vs สินทรัพย์สุทธิระบุได้ที่ราคาแฟร์ (Net Identifiable Assets @FV)
+      </div>
+      <div class="formula">
+        Goodwill (หรือ กำไรจากการต่อรองราคาซื้อ) = [Consideration Transferred + Fair Value of NCI] - Net Identifiable Assets @FV
+      </div>
+
+      <h3>3. การปฏิบัติเกี่ยวกับต้นทุนดีล (Acquisition-Related Costs)</h3>
+      <p>ข้อสอบชอบลวงเรื่องการบันทึกบัญชีค่าใช้จ่ายที่เกิดขึ้นระหว่างทำดีล ให้จำแยกฝั่งซ้ายและฝั่งขวาให้ชัดเจนดังนี้:</p>
+      <div class="grid-2">
+        <div>
+          <strong style="color:var(--red);">ฝั่งซ้าย: ค่าใช้จ่ายจ่ายให้บุคคลภายนอก (Third Parties)</strong>
+          <ul>
+            <li>เช่น ค่าที่ปรึกษากฎหมาย, ค่าตรวจสอบบัญชี (Due Diligence), ค่าประเมินทรัพย์สิน, ค่าธรรมเนียมธนาคาร</li>
+            <li><span class="highlight">การบันทึกบัญชี:</span> บังคับตัดเป็น <b>"ค่าใช้จ่ายในงบกำไรขาดทุน (P/L)"</b> ทันทีในงวดที่เกิด ห้ามนำไปบวกเป็นราคาทุนเงินลงทุนเด็ดขาด</li>
+          </ul>
+        </div>
+        <div>
+          <strong style="color:var(--purple);">ฝั่งขวา: ต้นทุนจัดหาเงินทุน (Financing Costs)</strong>
+          <ul>
+            <li><b>กรณีออกหุ้นสามัญใหม่แลกซื้อ:</b> ต้นทุนการพิมพ์ใบหุ้น ค่าธรรมเนียมตลาดหลักทรัพย์ ให้เอาไป <span class="highlight">หักลดจากส่วนเกินมูลค่าหุ้น (Premium on Shares)</span> ในส่วนของเจ้าของ</li>
+            <li><b>กรณีออกหุ้นกู้กู้ยืมเงิน:</b> ต้นทุนการจัดจำหน่ายตราสารหนี้ ให้เอาไป <span class="highlight">หักออกจากมูลค่าหุ้นกู้เริ่มแรก</span> และตัดจำหน่ายด้วยวิธีดอกเบี้ยที่แท้จริงตาม TFRS 9</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="c0702" class="content-section">
+    <div class="card">
+      <h2>คลิป 0702: ข้อยกเว้นการวัดมูลค่า & ภาษีเงินได้รอการตัดบัญชี (DTL)</h2>
+      <p>เจาะลึกรายการที่ได้รับสิทธิ์ข้อยกเว้นไม่ต้องใช้ Fair Value ตลาด และการตั้งสำรองภาษีแฝง (Deferred Tax) ที่เป็นตัวหักคะแนนสูงสุดในห้องสอบ</p>
+      
+      <h3>1. ข้อยกเว้นพิเศษในการวัดมูลค่า ณ วันซื้อ (Measurement Exceptions)</h3>
+      <p>มาตรฐานกำหนดให้ 4 รายการนี้ <b>ห้ามใช้ Fair Value ตลาดทั่วไป</b> แต่ให้ใช้หลักเกณฑ์เฉพาะเรื่องของตนเอง:</p>
+      <ul>
+        <li><span class="highlight">ภาษีเงินได้รอการตัดบัญชี (TAS 12):</span> คำนวณตามผลต่างระหว่างราคาราคาแฟร์และฐานภาษี</li>
+        <li><span class="highlight">ผลประโยชน์พนักงาน (TAS 19):</span> ใช้มูลค่าปัจจุบันของภาระผูกพันตามหลักคณิตศาสตร์ประกันภัยที่โอนมา</li>
+        <li><span class="highlight">สินทรัพย์ถือไว้เพื่อขาย (TFRS 5):</span> วัดมูลค่าด้วยมูลค่ายุติธรรมหักต้นทุนในการขาย (Fair Value less costs to sell)</li>
+        <li><span class="highlight">สัญญาเช่า (TFRS 16):</span> ผู้ซื้อต้องวัดมูลค่าหนี้สินสัญญาเช่าด้วยมูลค่าปัจจุบันของเงินเช่าที่เหลืออยู่ และปรับปรุงสิทธิการใช้สินทรัพย์ (ROU Asset) ล้อตามเงื่อนไขตลาด ณ วันนั้น</li>
+      </ul>
+
+      <h3>2. กับดักมหากาฬ: การคำนวณ Deferred Tax Liability (DTL) ณ วันซื้อ</h3>
+      <div class="box-trap">
+        <b>สูตรเตือนสติ:</b> เมื่อใดก็ตามที่ราคาบัญชีใหม่ (Fair Value) สูงกว่าฐานภาษีเดิม (Book Value ของย่อย) เสมือนจะมีกำไรในอนาคตที่ต้องไปเสียภาษีเพิ่ม ให้ตั้ง <b>DTL (หนี้สินภาษีเงินได้รอการตัดบัญชี)</b> มารองรับเสมอ ซึ่ง DTL นี้จะทำให้ Net Asset ของย่อยลดลง และส่งผลให้ <span class="highlight">Goodwill เพิ่มขึ้นโดยอัตโนมัติ</span>
+      </div>
+      <div class="formula">
+        DTL ณ วันซื้อ = (Fair Value ของสินทรัพย์ย่อย - Book Value ของสินทรัพย์ย่อย) &times; อัตราภาษีเงินได้นิติบุคคล (เช่น 20%)
+      </div>
+      
+      <h3>3. ความแตกต่างของประเภท Goodwill (Full vs Partial)</h3>
+      <ul>
+        <li><b>Full Goodwill:</b> จะเกิดขึ้นก็ต่อเมื่อโจทย์ระบุ <b>"มูลค่ายุติธรรมของ NCI"</b> มาให้ชัดเจน ค่าความนิยมที่คำนวณได้จะเป็นของทั้งกลุ่มบริษัท (แม่ + รายย่อย)</li>
+        <li><b>Partial Goodwill:</b> เกิดขึ้นเมื่อโจทย์ให้วัด NCI ด้วย <b>"วิธีสัดส่วนของสินทรัพย์สุทธิระบุได้"</b> ค่าความนิยมที่คำนวณได้จะตกเป็นของบริษัทใหญ่ (แม่) เพียงฝ่ายเดียว</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="c0703" class="content-section">
+    <div class="card">
+      <h2>คลิป 0703: การซื้อสินทรัพย์เดี่ยว vs การซื้อธุรกิจ & โจทย์ควบรวมเป็นขั้น (Step Acquisition)</h2>
+      <p>เรียนรู้วิธีการทำ Concentration Test เพื่อพิสูจน์เนื้อหาของดีล และเทคนิคกลยุทธ์การทำโจทย์การรวมธุรกิจแบบเป็นขั้น (Step Acquisition)</p>
+      
+      <h3>1. การทดสอบความกระจุกตัว (Concentration Test)</h3>
+      <ul>
+        <li>หากมูลค่ายุติธรรมเกือบทั้งหมดของสินทรัพย์รวมที่ได้มา <span class="highlight">กระจุกตัวอยู่ในสินทรัพย์เดี่ยว</span> (เช่น ซื้อบริษัทเพื่อเอาที่ดินผืนเดียว หรือซื้ออาคารอย่างเดียวโดยไม่มีการดำเนินงาน) ➡️ จะถือว่าเป็น <b>"การซื้อสินทรัพย์ (Asset Acquisition)"</b> ไม่ใช่การรวมธุรกิจ</li>
+        <li><b>ผลทางบัญชีที่ต่างกัน:</b> การซื้อสินทรัพย์เดี่ยว <span class="highlight">ห้ามเกิด Goodwill และห้ามเกิดกำไรจากการต่อรองราคาซื้อ</span> หากเงินที่จ่ายต่างจากมูลค่าสินทรัพย์ ให้ใช้วิธีปันส่วนราคาทุนตามสัดส่วนมูลค่ายุติธรรมแทน</li>
+      </ul>
+
+      <h3>2. คีย์เวิร์ดของคำว่า "ธุรกิจ" (Business)</h3>
+      <p>ต้องประกอบด้วย 2 สิ่งทำงานร่วมกันคือ <span class="highlight">ปัจจัยนำเข้า (Inputs) + กระบวนการ (Processes)</span> ที่สามารถนำไปสร้างผลผลิต (Outputs) ได้ ไม่จำเป็นต้องมีผลผลิตออกวางขายแล้ว ณ วันซื้อก็สามารถนับเป็นธุรกิจได้</p>
+
+      <h3>3. การควบรวมแบบเป็นขั้น (Step Acquisition)</h3>
+      <div class="box-rule">
+        <b>กฎเหล็กของอาจารย์สมศักดิ์:</b> "ณ วันที่ได้อำนาจควบคุม ให้ถือว่าเราขายเงินลงทุนล็อตเก่าทิ้งไปที่ราคาตลาด (Fair Value) แล้วกวาดซื้อหุ้นทั้งหมดกลับมาใหม่ที่ราคาตลาดปัจจุบัน"
+      </div>
+      <p><b>ขั้นตอนการคิดเงินในห้องสอบ:</b></p>
+      <ol>
+        <li>นำเงินลงทุนล็อตเดิมที่เคยบันทึกไว้ มาปรับมูลค่าให้เท่ากับ Fair Value ณ วันที่ได้อำนาจควบคุมใหม่</li>
+        <li>ผลต่างของการปรับมูลค่าล็อตเก่า ให้รับรู้เป็น <span class="highlight">กำไรหรือขาดทุนในงบกำไรขาดทุน (P/L) ทันที</span> (เว้นแต่ของเก่าจะถูกจัดประเภทเป็น FVOCI สะสมในทุน)</li>
+        <li>ตัวตั้งของราคาทุนซื้อรวมเพื่อหา Goodwill จะเท่ากับ [เงินสดที่จ่ายซื้อล็อตใหม่ + Fair Value ของหุ้นล็อตเก่า ณ วันนี้]</li>
+      </ol>
+    </div>
+  </div>
+
+  <div id="c0704" class="content-section">
+    <div class="card">
+      <h2>คลิป 0704: การประเมินอำนาจควบคุมตาม TFRS 10 (Control Assessment)</h2>
+      <p>เจาะลึกทฤษฎีบทการจัดทำงบการเงินรวม นิยามของอำนาจควบคุมที่เหนือกว่าสัดส่วนการถือหุ้น และการแยกแยะสิทธิสั่งการออกจากสิทธิคุ้มครอง</p>
+      
+      <h3>1. องค์ประกอบ 3 ด้านของอำนาจควบคุม (The Control Triad)</h3>
+      <p>การที่บริษัทใหญ่จะนำบริษัทย่อยมารวมงบการเงินได้นั้น ต้องมีเงื่อนไขครบทั้ง 3 ข้อนี้พร้อมกันอย่างเด็ดขาด:</p>
+      <div class="box-info">
+        1. <b>มีอำนาจ (Power):</b> มีสิทธิ์ในปัจจุบันที่ทำให้สามารถสั่งการกิจกรรมที่เกี่ยวข้อง (Relevant Activities) ได้<br>
+        2. <b>มีส่วนได้เสียในผลตอบแทนที่ผันแปร (Variable Returns):</b> มีสิทธิ์ได้รับผลตอบแทน หรือมีส่วนร่วมในกำไรขาดทุนที่เปลี่ยนแปลงตามผลงานของย่อย<br>
+        3. <b>ความเชื่อมโยง (Linkage):</b> สามารถใช้อำนาจที่ตนเองมีเพื่อส่งผลกระทบต่อจำนวนเงินผลตอบแทนที่จะได้รับนั้นได้
+      </div>
+
+      <h3>2. กิจกรรมที่เกี่ยวข้อง (Relevant Activities) vs สิทธิคุ้มครอง (Protective Rights)</h3>
+      <ul>
+        <li><b>กิจกรรมที่เกี่ยวข้อง:</b>คือกิจกรรมที่ขับเคลื่อนผลกำไรสูงสุดของกิจการ เช่น การอนุมัติงบลงทุน, การกำหนดนโยบายจัดซื้อ, การทำการตลาดและขายสินค้า ใครคุมกิจกรรมเหล่านี้คือผู้มีอำนาจควบคุม</li>
+        <li><b>สิทธิคุ้มครอง (Protective Rights):</b> คือสิทธิ์ที่ให้ไว้เพื่อปกป้องเงินลงทุนของเสียงข้างน้อย เช่น สิทธิ์คัดค้านการชำระบัญชีเลิกกิจการ, สิทธิ์ห้ามก่อหนี้เกินเพดานที่กำหนด <span class="highlight">สิทธิคุ้มครองไม่นับว่าเป็นอำนาจควบคุม</span></li>
+        <li><b>สิทธิออกเสียงแฝง (Potential Voting Rights):</b> เช่น วอร์แรนท์ (Warrants) หรือหุ้นกู้แปลงสภาพ จะนำมาร่วมพิจารณาอำนาจควบคุมก็ต่อเมื่อเป็นสิทธิที่มีผลบังคับใช้จริงในปัจจุบัน (Substantive Rights) คือสามารถแปลงสภาพนำมาโหวตได้ทันทีเมื่อมีการตัดสินใจเรื่องสำคัญ</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="c0705" class="content-section">
+    <div class="card">
+      <h2>คลิป 0705: ความสัมพันธ์ตัวการ/ตัวแทน & การเปลี่ยนแปลงสัดส่วนการถือหุ้น</h2>
+      <p>อธิบายโครงสร้างกองทรัสต์ REIT นอมินี และกฎเกณฑ์การบันทึกบัญชีเมื่อสัดส่วนหุ้นเปลี่ยนไปหลังวันคุมกิจการ</p>
+      
+      <h3>1. ตัวการ (Principal) vs ตัวแทน (Agent)</h3>
+      <ul>
+        <li>หากผู้จัดการกองทุนมีสิทธิ์ตัดสินใจ แต่ตนเองได้รับผลตอบแทนคงที่เพียงเล็กน้อย และทำงานภายใต้การกำกับหรือสามารถถูกถอดถอนได้โดยผู้ถือหน่วยลงทุน ➡️ จะถือว่าผู้จัดการกองทุนเป็นเพียง <b>"ตัวแทน (Agent)"</b> ไม่ต้องทำงบรวม</li>
+        <li>ผู้ถือหน่วยลงทุนรายใหญ่ที่มีสิทธิ์สั่งถอดถอนและรับผลตอบแทนผันแปรส่วนใหญ่คือ <b>"ตัวการ (Principal)"</b> และเป็นผู้ที่ต้องนำกองทุนนั้นมาจัดทำงบการเงินรวม</li>
+      </ul>
+
+      <h3>2. การเปลี่ยนสัดส่วนหุ้นหลังมีอำนาจควบคุม (Changes in Ownership Interest)</h3>
+      <p>ข้อสอบออกบ่อยมากเรื่องการซื้อหุ้นเพิ่มหรือขายหุ้นออกหลังจากที่เราควบคุมบริษัทย่อยได้แล้ว ให้แยกพิจารณาตาม "เส้นแบ่งอำนาจควบคุม" ดังนี้:</p>
+      
+      <div class="box-trap">
+        <b>🚨 กฎเหล็กห้ามลืม:</b> ตราบใดที่ธุรกรรมนั้น <span class="highlight">ไม่ข้ามเส้นควบคุม</span> (เช่น เดิมถือ 70% ซื้อเพิ่มเป็น 90% หรือถือ 80% ขายเหลือ 60%) ถือเป็น <b>"ธุรกรรมในส่วนของเจ้าของ (Equity Transaction)" ห้ามรับรู้กำไรหรือขาดทุนในงบกำไรขาดทุน (P/L) เด็ดขาด</b> และห้ามคำนวณ Goodwill ใหม่ ผลต่างทั้งหมดให้วิ่งเข้าบัญชีส่วนเกินทุน (APIC) ในส่วนของเจ้าของบริษัทใหญ่
+      </div>
+
+      <div class="box-rule">
+        <b>🔄 กรณีข้ามเส้นควบคุม (สูญเสียอำนาจควบคุม):</b> เช่น เดิมถือ 80% ขายหุ้นทิ้งเหลือ 30% (เปลี่ยนสถานะจากบริษัทย่อยกลายเป็นบริษัทร่วม) ➡️ แบบนี้ถือว่า <span class="highlight">ข้ามเส้น</span> ให้รับรู้กำไรหรือขาดทุนจากการสูญเสียอำนาจควบคุมเข้า <b>งบกำไรขาดทุน (P/L) ได้เต็มจำนวน</b> และหุ้น 30% ที่เหลืออยู่ให้ปรับราคาเป็น Fair Value ทันที
+      </div>
+    </div>
+  </div>
+
+  <div id="c0706" class="content-section">
+    <div class="card">
+      <h2>คลิป 0706: การทดสอบด้อยค่า Goodwill เชิงลึก & การตัดรายการค้าระหว่างกัน</h2>
+      <p>ศึกษาการ Gross up ค่าความนิยมเพื่อทดสอบด้อยค่าตาม TAS 36 และกลไกการตัดกำไรค้างสต็อกทิศทางขึ้น (Upstream) และทิศทางลง (Downstream)</p>
+      
+      <h3>1. การทดสอบด้อยค่ากรณี Partial Goodwill (Gross-up Technique)</h3>
+      <ul>
+        <li>เนื่องจากวิธี Partial Goodwill ยอดที่โชว์ในงบจะมีเฉพาะส่วนของแม่ แต่เวลาประเมินมูลค่าทดสอบด้อยค่าของหน่วยสินทรัพย์ (CGU) จะเป็นการประเมินสินทรัพย์ของทั้ง 100%</li>
+        <li><b>ขั้นตอน:</b> ต้องทำการ <span class="highlight">Gross-up ค่าความนิยมให้เป็น 100% (เสมือนเป็น Full Goodwill) ก่อน</span> แล้วนำไปรวมกับ Net Asset เพื่อเทียบกับมูลค่าที่คาดว่าจะได้รับคืน</li>
+        <li>เมื่อได้ผลขาดทุนจากการด้อยค่าของ Goodwill รวมแล้ว ให้ปันส่วนกลับมาเฉพะสัดส่วนของบริษัทใหญ่เพื่อบันทึกบัญชีลงในงบการเงินรวม</li>
+      </ul>
+
+      <h3>2. การตัดรายการกำไรระหว่างกันที่ยังไม่เกิดขึ้น (Unrealized Profit Elimination)</h3>
+      <div class="grid-2">
+        <div>
+          <strong style="color:var(--blue);">Downstream (แม่ขายให้ลูก)</strong>
+          <ul>
+            <li>กำไรสะท้อนอยู่ที่งบเดี่ยวของแม่ 100%</li>
+            <li><span class="highlight">การตัดรายการ:</span> หักกำไรออกจากสินค้าคงเหลือปลายงวด และหักออกจากกำไรสะสมรวมของ <b>"บริษัทใหญ่"</b> ทั้งจำนวน</li>
+            <li><span class="highlight">ผลกระทบต่อ NCI:</span> <b>ไม่มีผลกระทบใดๆ</b> ต่อส่วนของรายย่อย (NCI)</li>
+          </ul>
+        </div>
+        <div>
+          <strong style="color:var(--orange);">Upstream (ลูกขายให้แม่)</strong>
+          <ul>
+            <li>กำไรสะท้อนอยู่ที่งบเดี่ยวของบริษัทย่อย</li>
+            <li><span class="highlight">การตัดรายการ:</span> หักกำไรออกจากสินค้าคงเหลือปลายงวด และต้อง <span class="highlight">ปันส่วนผลกระทบไปลดกำไรสะสมของแม่และ NCI ตามสัดส่วนการถือหุ้น</span> (เช่น แม่ 80% : NCI 20%)</li>
+            <li><span class="highlight">จุดเน้น:</span> เป็นจุดที่ข้อสอบใช้เช็คความรอบคอบในการคำนวณยอด NCI ปลายปี</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>3. ตรรกะ "ใส่ตู้เย็นได้" ของอาจารย์สมศักดิ์</h3>
+      <ul>
+        <li><b>รายการสินค้าคงเหลือ / สินทรัพย์ถาวร:</b> ซื้อขายระหว่างกันแล้วสินทรัพย์ยังตั้งอยู่ภายในกลุ่มบริษัท ถือเป็นกำไรที่ยังไม่เกิดขึ้นจริงเชิงเศรษฐกิจ ➡️ <b>ต้องปรับปรุงตัดออก</b></li>
+        <li><b>รายการค่าใช้จ่ายบริการ / ดอกเบี้ยจ่าย:</b> เช่น แม่คิดค่าบริการจัดการหรือดอกเบี้ยกู้ยืมจากลูก รายการนี้เกิดขึ้นและบริโภคหมดไปในงวดทันที ไม่ค้างเป็นสินทรัพย์ ➡️ ➡️ <b>ให้เดบิตรายได้ เครดิตค่าใช้จ่ายตัดกันหมดไป ไม่มีกำไรค้างสต็อก</b></li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="c0707" class="content-section">
+    <div class="card">
+      <h2>คลิป 0707: การทำโจทย์เต็มสูตร 3 ตาราง & กลยุทธ์การทำข้อสอบเลื่อนขั้น CPA/TA</h2>
+      <p>สรุปกระบวนการเขียนคำตอบลงกระดาษสอบอย่างมีระบบด้วยเทคนิค 3 ตารางของอาจารย์ และทิศทางแนวโน้มข้อสอบปัจจุบัน</p>
+      
+      <h3>1. เทคนิคสยบโจทย์ใหญ่ด้วย "3 ตารางมหัศจรรย์"</h3>
+      <p>เวลาเจอโจทย์ให้ทำงบรวมปีที่ 2 หรือปีที่ 3 หลังวันซื้อ ซึ่งมีความซับซ้อนสูง ให้สร้างตารางทดเลข 3 ชุดนี้ในกระดาษคำถามก่อนเริ่มเขียนเจอร์นัล:</p>
+      
+      <div class="box-example">
+        <b>ตารางที่ 1: การหา Goodwill และผลต่างมูลค่ายุติธรรม ณ วันซื้อ (Day 1)</b><br>
+        คำนวณหา Goodwill แยกแยะผลต่าง Fair Value ของสินทรัพย์ย่อยทุกชิ้น (ที่ดิน, อาคาร, สินค้าคงเหลือ) พร้อมทั้งคำนวณยอด DTL ติดปลายนวมไว้เสมอ
+      </div>
+
+      <div class="box-example">
+        <b>ตารางที่ 2: การคำนวณส่วนแบ่งกำไรสุทธิและการเปลี่ยนแปลงของบริษัทย่อย (Roll-forward)</b><br>
+        เอากำไรสุทธิตามบัญชีของย่อยมาตั้ง ➡️ หัก ค่าเสื่อมราคาของส่วนเกินค่ายุติธรรม ➡️ หัก/บวก กำไรระหว่างกัน (Upstream/Downstream) เพื่อหา <b>"กำไรสุทธิที่ปรับปรุงแล้วของย่อย"</b> ก่อนจะคูณสัดส่วนแบ่งให้แม่และ NCI
+      </div>
+
+      <div class="box-example">
+        <b>ตารางที่ 3: การคำนวณยอดสะสมของบัญชี NCI และเงินลงทุนตามวิธีส่วนได้เสีย ณ วันสิ้นงวด</b><br>
+        ใช้ตรวจคำตอบยอดคงเหลือยกไปในงบแสดงฐานะการเงินรวม เพื่อให้มั่นใจว่างบดุลจะลงตัว 100%
+      </div>
+
+      <h3>2. แพทเทิร์นบันทึกบัญชีปรับปรุงคลาสสิก (Consolidation Journal Entries)</h3>
+      <div class="journal">
+<b>1. ปรับปรุงสินทรัพย์ของย่อยให้เป็นราคา Fair Value ณ วันสิ้นงวดปัจจุบัน:</b>
+ดร. ที่ดิน (ส่วนเกินมูลค่า)          2,000,000
+ดร. ค่าความนิยม (Goodwill)         500,000
+  คร. หนี้สินภาษีเงินได้รอการตัดบัญชี (DTL)      400,000
+  คร. เงินลงทุนในบริษัทย่อย (ล้างยอดวันแรก)   1,700,000
+  คร. ส่วนได้เสียที่ไม่มีอำนาจควบคุม (NCI วันแรก)  400,000
+
+<b>2. ตัดรายการกำไรค้างสต็อกสินค้าปลายงวด (กรณี Upstream ลูกขายแม่):</b>
+ดร. รายได้จากการขาย (ของคนขาย)  1,000,000
+  คร. ต้นทุนขาย (ของคนซื้อ)                 800,000
+  คร. สินค้าคงเหลือ (กำไรที่ยังไม่เกิด)         200,000
+<i>*และอย่าลืมกลับรายการปรับปรุงภาษีเงินได้รอการตัดบัญชี (เดบิต Assets ภาษี / เครดิต ค่าใช้จ่ายภาษี) ด้วย*</i></div>
+
+      <h3>3. ทิศทางและโอกาสในการสอบผ่าน (TA ➡️ CPA Trend)</h3>
+      <div class="box-rule">
+        <b>💡 ข้อคิดปิดท้ายจากอาจารย์สมศักดิ์:</b> ปัจจุบันแนวโน้มผู้สอบผ่านวิชาบัญชี 1 และบัญชี 2 มีสัดส่วนเพิ่มสูงขึ้นอย่างชัดเจน เนื่องจากสภาวิชาชีพบัญชีมีการผ่อนคลายการกั๊กคะแนนเพื่อรองรับปริมาณการจัดตั้งบริษัทใหม่และกลุ่มทุนต่างชาติที่หลั่งไหลเข้ามา ความยากไม่ได้อยู่ที่ตัวเรา แต่อยู่ที่วินัยการฝึกทำโจทย์ ขอเพียงฝึกเขียนแพทเทิร์น 3 ตารางนี้ให้แม่นยำและเข้าใจแก่น "เปลี่ยนสายพันธุ์ต้องเข้า P/L เครือญาติเดียวกันต้องเข้า Equity" คุณจะผ่านวิชานี้ได้อย่างแน่นอน!
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function switchTab(evt, tabId) {
+    // ซ่อนเนื้อหาทุกเซกชัน
+    const sections = document.querySelectorAll('.content-section');
+    sections.forEach(section => section.classList.remove('active'));
+    
+    // เอาคลาส active ออกจากปุ่มทั้งหมด
+    const buttons = document.querySelectorAll('.tab-btn');
+    buttons.forEach(btn => btn.classList.remove('active'));
+    
+    // แสดงเซกชันที่เลือก และไฮไลท์ปุ่ม
+    document.getElementById(tabId).classList.add('active');
+    evt.currentTarget.classList.add('active');
+    
+    // เลื่อนหน้าจอกลับไปด้านบนเพื่อความสะดวกในการอ่าน
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>

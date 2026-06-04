@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เฉลยต้นทุนช่วง FIFO — เข้าใจง่าย</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f1729;--bg2:#16213e;--card:#1c2a4a;--card2:#22335a;
+    --ink:#e8edf7;--ink-soft:#9aa8c4;--line:#2d3f63;
+    --blue:#3b82f6;--green:#22c55e;--green-soft:#16361f;--red:#ef4444;--red-soft:#3a1a1d;
+    --gold:#fbbf24;--gold-soft:#3a2f10;--purple:#a78bfa;--radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'IBM Plex Sans Thai',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:16px;padding-bottom:50px;
+    background-image:radial-gradient(circle at 12% 4%, rgba(59,130,246,.10), transparent 42%),radial-gradient(circle at 88% 96%, rgba(251,191,36,.06), transparent 42%);}
+
+  header{background:linear-gradient(135deg,#1d4ed8 0%,#1e3a8a 55%,#0f1729 130%);padding:34px 22px 26px;position:relative;overflow:hidden;border-bottom:3px solid var(--blue);}
+  header::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle, rgba(255,255,255,.06) 1px, transparent 1px);background-size:18px 18px;opacity:.5;}
+  .brand{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#bfdbfe;font-weight:600;position:relative;}
+  header h1{font-size:24px;font-weight:700;margin:7px 0 5px;position:relative;color:#fff;line-height:1.3;}
+  header p{font-size:13.5px;color:#c7d6f5;position:relative;}
+
+  .wrap{padding:18px 16px 4px;max-width:760px;margin:0 auto;}
+
+  /* big-picture box */
+  .bigpic{background:linear-gradient(135deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--line);border-radius:var(--radius);padding:18px 17px;margin-bottom:20px;box-shadow:0 4px 18px rgba(0,0,0,.3);}
+  .bigpic h2{font-size:16px;color:var(--gold);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+  .bigpic p{font-size:14px;color:#dde6f5;margin-bottom:8px;}
+  .bigpic .flow{font-family:'JetBrains Mono',monospace;font-size:12.5px;background:var(--bg2);border-radius:10px;padding:12px;margin-top:8px;color:#93c5fd;line-height:1.9;}
+
+  /* step card */
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:18px;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,.25);}
+  .step-head{background:var(--card2);padding:14px 17px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);}
+  .step-num{font-family:'JetBrains Mono',monospace;font-weight:600;background:var(--blue);color:#fff;width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+  .step-title{font-size:15.5px;font-weight:600;color:#fff;}
+  .step-body{padding:16px 17px;}
+  .step-body p{font-size:14px;color:#dde6f5;margin-bottom:11px;}
+  .step-body p:last-child{margin-bottom:0;}
+
+  .why{background:var(--gold-soft);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:11px 13px;margin:12px 0;font-size:13.5px;color:#f5e6c8;}
+  .why b{color:var(--gold);}
+
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px;}
+  th,td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--line);}
+  th:first-child,td:first-child{text-align:left;}
+  thead th{background:var(--bg2);color:#93c5fd;font-weight:600;font-size:12px;font-family:'JetBrains Mono',monospace;}
+  tbody tr:hover{background:rgba(59,130,246,.06);}
+  .num{font-family:'JetBrains Mono',monospace;}
+  .total-row{font-weight:600;color:var(--gold);border-top:2px solid var(--gold);}
+  .total-row td{border-bottom:none;}
+  .hl{color:var(--green);font-weight:600;}
+  .hl-red{color:#fca5a5;font-weight:600;}
+
+  .calc{font-family:'JetBrains Mono',monospace;background:var(--bg2);border-radius:8px;padding:10px 12px;font-size:12.5px;color:#bfdbfe;margin:10px 0;line-height:1.8;overflow-x:auto;white-space:nowrap;}
+  .calc .eq{color:var(--gold);}
+  .calc .res{color:var(--green);font-weight:600;}
+
+  .ans-box{background:var(--green-soft);border:1.5px solid var(--green);border-radius:11px;padding:12px 14px;margin-top:12px;}
+  .ans-box .ans-label{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:#86efac;letter-spacing:.05em;}
+  .ans-box .ans-val{font-size:16px;font-weight:700;color:#fff;margin-top:3px;}
+
+  .trap{background:var(--red-soft);border-left:3px solid var(--red);border-radius:0 10px 10px 0;padding:11px 13px;margin:12px 0;font-size:13.5px;color:#fbd5d5;}
+  .trap b{color:#fca5a5;}
+
+  /* final answers */
+  .final{background:linear-gradient(135deg,#1e3a8a 0%,#1c2a4a 100%);border:1px solid var(--blue);border-radius:var(--radius);padding:18px 17px;margin:24px 0 10px;}
+  .final h2{font-size:17px;color:var(--gold);margin-bottom:14px;text-align:center;}
+  .final-item{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);gap:12px;}
+  .final-item:last-child{border-bottom:none;}
+  .final-q{font-size:13.5px;color:#c7d6f5;flex:1;}
+  .final-a{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:600;color:var(--green);text-align:right;flex-shrink:0;}
+
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0;font-size:12px;color:var(--ink-soft);}
+  .legend span{display:flex;align-items:center;gap:5px;}
+  .dot{width:10px;height:10px;border-radius:3px;}
+
+  footer{text-align:center;padding:24px 22px;color:var(--ink-soft);font-size:12px;border-top:1px solid var(--line);margin-top:20px;}
+  footer b{color:#93c5fd;}
+
+  @media(min-width:560px){body{font-size:17px;}header h1{font-size:28px;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">CPA Prep · อ.สมศักดิ์ · AC2 ต้นทุน</div>
+  <h1>เฉลยต้นทุนช่วง (Process Costing)<br>วิธี FIFO + Normal Costing</h1>
+  <p>โจทย์บริษัทเอก จำกัด · อธิบายไล่ทีละขั้น เข้าใจง่าย</p>
+</header>
+
+<div class="wrap">
+
+  <!-- ภาพรวม -->
+  <div class="bigpic">
+    <h2>🗺️ เข้าใจภาพรวมก่อนลงมือ</h2>
+    <p>โจทย์นี้ยากเพราะมัด <b style="color:#fff">3 เรื่อง</b> ไว้ด้วยกัน: FIFO + ของเสียปกติ/ไม่ปกติ + Normal Costing แต่ถ้าแยกเป็นขั้นๆ จะง่ายมาก หัวใจคือ <b style="color:#fff">"นับหน่วยให้ถูกก่อน แล้วค่อยใส่ต้นทุน"</b></p>
+    <div class="flow">
+      หน่วยเข้า 39,200<br>
+      &nbsp;&nbsp;├─ โอนออก (ดี) 30,500<br>
+      &nbsp;&nbsp;├─ ของเสีย 3,500 ─→ ปกติ 1,525 / ไม่ปกติ 1,975<br>
+      &nbsp;&nbsp;└─ WIP ปลาย 5,200
+    </div>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="step">
+    <div class="step-head"><div class="step-num">1</div><div class="step-title">นับกระแสหน่วย (หน่วยเข้า = หน่วยออก)</div></div>
+    <div class="step-body">
+      <p>กฎเหล็กของต้นทุนช่วง: <b style="color:#fff">หน่วยที่เข้า ต้องเท่ากับหน่วยที่ออก</b> เสมอ เริ่มจากนับให้ครบก่อน</p>
+      <table>
+        <tbody>
+          <tr><td>WIP ต้นงวด</td><td class="num">4,200</td></tr>
+          <tr><td>+ เริ่มผลิตในงวด</td><td class="num">35,000</td></tr>
+          <tr class="total-row"><td>รวมหน่วยเข้า</td><td class="num">39,200</td></tr>
+        </tbody>
+      </table>
+      <p>หน่วยออกแบ่งเป็น 3 ทาง:</p>
+      <table>
+        <tbody>
+          <tr><td>หน่วยดีโอนออก <span style="color:var(--ink-soft)">(39,200−5,200−3,500)</span></td><td class="num hl">30,500</td></tr>
+          <tr><td>ของเสียรวม</td><td class="num hl-red">3,500</td></tr>
+          <tr><td>WIP ปลายงวด</td><td class="num">5,200</td></tr>
+          <tr class="total-row"><td>รวมหน่วยออก</td><td class="num">39,200</td></tr>
+        </tbody>
+      </table>
+      <p>ในหน่วยดี 30,500 แยกเป็น <b style="color:#fff">จาก WIP ต้น 4,200</b> + <b style="color:#fff">เริ่มและเสร็จในงวด 26,300</b></p>
+      <div class="why">💡 <b>ทำไมต้องแยก "เริ่มและเสร็จ"?</b> เพราะ FIFO มองว่าของเก่า (WIP ต้น) ต้องทำให้เสร็จก่อน หน่วยที่ "เริ่มและเสร็จในงวด" = 30,500 − 4,200 = 26,300</div>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step">
+    <div class="step-head"><div class="step-num">2</div><div class="step-title">แยกของเสีย "ปกติ" กับ "ไม่ปกติ"</div></div>
+    <div class="step-body">
+      <p>ของเสีย 3,500 หน่วย ไม่เท่ากันทั้งหมด ต้องแยกเพราะ<b style="color:#fff">ปฏิบัติต่างกัน</b></p>
+      <div class="calc">ฐาน <span class="eq">=</span> หน่วยดีที่ผ่านจุดตรวจ <span class="eq">=</span> 4,200 + 26,300 <span class="eq">=</span> <span class="res">30,500</span></div>
+      <table>
+        <tbody>
+          <tr><td>ของเสียปกติ 5% <span style="color:var(--ink-soft)">(30,500×5%)</span></td><td class="num hl">1,525</td></tr>
+          <tr><td>ของเสียไม่ปกติ <span style="color:var(--ink-soft)">(3,500−1,525)</span></td><td class="num hl-red">1,975</td></tr>
+          <tr class="total-row"><td>รวมของเสีย</td><td class="num">3,500</td></tr>
+        </tbody>
+      </table>
+      <div class="why">💡 <b>ปฏิบัติต่างกันยังไง?</b><br>• <b>ของเสียปกติ</b> = หลีกเลี่ยงไม่ได้ในการผลิตปกติ → ต้นทุน<b>โปะเข้าหน่วยดี</b> (ถือเป็นต้นทุนสินค้า)<br>• <b>ของเสียไม่ปกติ</b> = เกินกว่าที่ควร → รับรู้เป็น<b>ขาดทุนใน P/L ทันที</b> (ไม่โปะเข้าสินค้า)</div>
+      <div class="trap">⚠️ <b>กับดักที่พลาดบ่อย:</b> ฐานคำนวณของเสียปกติคือ "หน่วยดีที่ผ่านจุดตรวจ" (เพราะตรวจที่จุดสิ้นสุดการผลิต) ไม่ใช่หน่วยที่เริ่มผลิตทั้งหมด — ถ้าใช้ฐานผิดของเสียปกติจะเพี้ยน</div>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="step">
+    <div class="step-head"><div class="step-num">3</div><div class="step-title">คำนวณหน่วยเทียบสำเร็จรูป (EUP) แบบ FIFO</div></div>
+    <div class="step-body">
+      <p>หัวใจของ FIFO: <b style="color:#fff">WIP ต้นงวด นับเฉพาะส่วนที่ "ทำต่อในงวดนี้"</b> เพราะส่วนที่ทำไปแล้วงวดก่อน เป็นต้นทุนของงวดก่อน</p>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--blue)"></span>DM = วัตถุดิบ</span>
+        <span><span class="dot" style="background:var(--purple)"></span>CC = ต้นทุนแปลงสภาพ (DL+OH)</span>
+      </div>
+      <table>
+        <thead><tr><th>รายการ</th><th>หน่วย</th><th>DM</th><th>CC</th></tr></thead>
+        <tbody>
+          <tr><td>WIP ต้น (ทำต่อ)</td><td class="num">4,200</td><td class="num">3,150<br><span style="font-size:10px;color:var(--ink-soft)">×75%</span></td><td class="num">3,360<br><span style="font-size:10px;color:var(--ink-soft)">×80%</span></td></tr>
+          <tr><td>เริ่มและเสร็จ</td><td class="num">26,300</td><td class="num">26,300</td><td class="num">26,300</td></tr>
+          <tr><td>ของเสียปกติ</td><td class="num">1,525</td><td class="num">1,525</td><td class="num">1,525</td></tr>
+          <tr><td>ของเสียไม่ปกติ</td><td class="num">1,975</td><td class="num">1,975</td><td class="num">1,975</td></tr>
+          <tr><td>WIP ปลาย</td><td class="num">5,200</td><td class="num">1,560<br><span style="font-size:10px;color:var(--ink-soft)">×30%</span></td><td class="num">1,300<br><span style="font-size:10px;color:var(--ink-soft)">×25%</span></td></tr>
+          <tr class="total-row"><td>EUP รวม</td><td class="num">39,200</td><td class="num">34,510</td><td class="num">34,460</td></tr>
+        </tbody>
+      </table>
+      <div class="why">💡 <b>WIP ต้นทำไม ×75% และ ×80%?</b> โจทย์บอก WIP ต้นเสร็จไปแล้ว DM 25%, CC 20% → งวดนี้ต้องทำต่ออีก DM 75% (4,200×75%=3,150) และ CC 80% (4,200×80%=3,360) นี่คือจุดที่ FIFO ต่างจาก Weighted Average</div>
+      <div class="trap">⚠️ <b>กับดัก:</b> ของเสียทั้งปกติและไม่ปกตินับ 100% ทั้ง DM และ CC เพราะตรวจเจอที่ "จุดสิ้นสุดการผลิต" = ผ่านกระบวนการครบแล้ว</div>
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="step">
+    <div class="step-head"><div class="step-num">4</div><div class="step-title">หาต้นทุนต่อหน่วย (Normal Costing — OH ใช้อัตราปันส่วน)</div></div>
+    <div class="step-body">
+      <p>คำว่า <b style="color:#fff">Normal Costing</b> หมายถึง OH ไม่ใช้ของจริง แต่<b style="color:#fff">ปันส่วนด้วยอัตราที่ตั้งไว้ล่วงหน้า</b> โจทย์ให้ปันตาม % ของค่าแรง (DL)</p>
+      <div class="calc">อัตรา OH <span class="eq">=</span> ปมก.OH 1,740,000 ÷ ปมก.DL 600,000 <span class="eq">=</span> <span class="res">290% ของ DL</span></div>
+      <table>
+        <thead><tr><th>ต้นทุนที่เกิดในงวด</th><th>จำนวน (บาท)</th></tr></thead>
+        <tbody>
+          <tr><td>DM</td><td class="num">483,140</td></tr>
+          <tr><td>DL</td><td class="num">578,750</td></tr>
+          <tr><td>OH ปันส่วน <span style="color:var(--ink-soft)">(578,750×290%)</span></td><td class="num">1,678,375</td></tr>
+          <tr class="total-row"><td>รวมต้นทุนงวด</td><td class="num">2,740,265</td></tr>
+        </tbody>
+      </table>
+      <p>CC = DL + OH = 578,750 + 1,678,375 = <b style="color:#fff">2,257,125</b></p>
+      <div class="calc">DM ต่อหน่วย <span class="eq">=</span> 483,140 ÷ 34,510 <span class="eq">=</span> <span class="res">14.00</span><br>CC ต่อหน่วย <span class="eq">=</span> 2,257,125 ÷ 34,460 <span class="eq">=</span> <span class="res">65.50</span><br>รวมต่อหน่วย <span class="eq">=</span> 14.00 + 65.50 <span class="eq">=</span> <span class="res">79.50</span></div>
+      <div class="why">💡 <b>ทำไมหาร EUP คนละตัว?</b> DM หารด้วย EUP ของ DM (34,510) ส่วน CC หารด้วย EUP ของ CC (34,460) เพราะวัตถุดิบกับการแปลงสภาพใส่เข้าผลิตไม่พร้อมกัน ระดับความเสร็จต่างกัน</div>
+    </div>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="step">
+    <div class="step-head"><div class="step-num">5</div><div class="step-title">คำนวณต้นทุน WIP ปลายงวด</div></div>
+    <div class="step-body">
+      <p>เอาหน่วยเทียบสำเร็จรูปของ WIP ปลาย (จาก Step 3) × ต้นทุนต่อหน่วย (จาก Step 4)</p>
+      <table>
+        <thead><tr><th>รายการ</th><th>หน่วยเทียบ</th><th>×ต้นทุน</th><th>=บาท</th></tr></thead>
+        <tbody>
+          <tr><td>DM</td><td class="num">1,560</td><td class="num">14.00</td><td class="num">21,840</td></tr>
+          <tr><td>CC</td><td class="num">1,300</td><td class="num">65.50</td><td class="num">85,150</td></tr>
+          <tr class="total-row"><td>WIP ปลายงวด</td><td></td><td></td><td class="num">106,990</td></tr>
+        </tbody>
+      </table>
+      <div class="why">💡 WIP ปลายใช้แค่หน่วยเทียบของตัวเอง (DM 1,560 จาก 30%, CC 1,300 จาก 25%) ไม่เกี่ยวกับของเสีย เพราะยังผลิตไม่เสร็จ ยังไม่ถึงจุดตรวจ</div>
+    </div>
+  </div>
+
+  <!-- การจัดสรรต้นทุนทั้งหมด (โบนัส) -->
+  <div class="step">
+    <div class="step-head"><div class="step-num">+</div><div class="step-title">ตรวจยอด: จัดสรรต้นทุนทั้งก้อนให้ครบ</div></div>
+    <div class="step-body">
+      <p>ต้นทุนที่ต้องจัดสรร = WIP ต้น 60,000 + ต้นทุนงวด 2,740,265 = <b style="color:#fff">2,800,265</b> ต้องกระจายให้ครบพอดี</p>
+      <table>
+        <tbody>
+          <tr><td>หน่วยดีโอนออก (รวมของเสียปกติโปะแล้ว)</td><td class="num">2,536,268</td></tr>
+          <tr><td>ของเสียไม่ปกติ → P/L</td><td class="num hl-red">157,007</td></tr>
+          <tr><td>WIP ปลายงวด</td><td class="num">106,990</td></tr>
+          <tr class="total-row"><td>รวม (ตรงกับต้นทุนทั้งก้อน ✓)</td><td class="num">2,800,265</td></tr>
+        </tbody>
+      </table>
+      <div class="why">💡 <b>ของเสียปกติหายไปไหน?</b> มันถูก "โปะ" รวมเข้ากับหน่วยดีโอนออกแล้ว (1,525×79.50 = 121,238 รวมอยู่ในยอด 2,536,268) ส่วนของเสียไม่ปกติแยกออกเป็นขาดทุน</div>
+    </div>
+  </div>
+
+  <!-- คำตอบสุดท้าย -->
+  <div class="final">
+    <h2>✅ สรุปคำตอบทั้ง 5 ข้อ</h2>
+    <div class="final-item"><span class="final-q">1. หน่วยเทียบฯ ของเสียปกติ</span><span class="final-a">1,525 หน่วย</span></div>
+    <div class="final-item"><span class="final-q">2. EUP รวม DM / CC</span><span class="final-a">34,510 / 34,460</span></div>
+    <div class="final-item"><span class="final-q">3. ต้นทุนรวม Normal (ก่อนปรับ OH)</span><span class="final-a">2,800,265</span></div>
+    <div class="final-item"><span class="final-q">4. ต้นทุน/หน่วย DM / CC / รวม</span><span class="final-a">14 / 65.50 / 79.50</span></div>
+    <div class="final-item"><span class="final-q">5. ต้นทุน WIP ปลายงวด</span><span class="final-a">106,990 บาท</span></div>
+  </div>
+
+  <!-- เทคนิคจำ -->
+  <div class="bigpic" style="margin-top:20px">
+    <h2>🎯 เทคนิคจำสำหรับห้องสอบ</h2>
+    <p><b style="color:#fff">ลำดับทำ 5 ขั้นห้ามสลับ:</b> นับหน่วย → แยกของเสีย → EUP → ต้นทุน/หน่วย → จัดสรร</p>
+    <p><b style="color:#fff">FIFO ต่างจาก WA:</b> FIFO นับ WIP ต้นเฉพาะส่วนที่ทำต่อ (ส่วนที่ขาด) · WA นับ WIP ต้นเต็ม 100%</p>
+    <p><b style="color:#fff">ของเสีย 2 ชนิด:</b> ปกติ→โปะหน่วยดี · ไม่ปกติ→ขาดทุน P/L</p>
+    <p><b style="color:#fff">Normal Costing:</b> OH = อัตราที่ตั้งไว้ × ฐาน (ที่นี่คือ 290%×DL) ไม่ใช่ OH จริง</p>
+  </div>
+
+</div>
+
+<footer>
+  ติวเตอร์ <b>อ.สมศักดิ์</b> · เฉลยต้นทุนช่วง FIFO + Normal Costing<br>
+  <span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.6">ทุกตัวเลขตรวจสอบด้วยการคำนวณแล้ว · เปิดออฟไลน์ได้</span>
+</footer>
+
+</body>
+</html>

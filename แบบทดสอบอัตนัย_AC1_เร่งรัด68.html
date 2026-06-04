@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>โจทย์อัตนัย AC1 เร่งรัด 3/2568</title>
+<style>
+  :root{
+    --primary:#7c3aed; --accent:#0891b2; --bg:#fafaf9; --card:#ffffff;
+    --correct:#10b981; --line:#e5e7eb; --gray:#6b7280;
+    --problem-bg:#f3f4f6; --solution-bg:#ecfdf5;
+  }
+  *{box-sizing:border-box}
+  body{font-family:'Sarabun',-apple-system,'Segoe UI',Tahoma,sans-serif;margin:0;background:var(--bg);color:#111827;line-height:1.6}
+  header{background:linear-gradient(135deg,#7c3aed 0%,#0891b2 100%);color:white;padding:18px 16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+  header h1{margin:0;font-size:1.4em}
+  header .sub{opacity:.9;margin-top:4px;font-size:.92em}
+  .container{max-width:920px;margin:0 auto;padding:14px 12px 80px}
+  .controls{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:50;border-bottom:1px solid var(--line)}
+  .nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center}
+  .nav button,.nav select{padding:8px 12px;border:1px solid #d1d5db;background:white;border-radius:8px;font-size:14px;cursor:pointer;font-family:inherit}
+  .nav button:hover{background:#f3f4f6}
+  .nav button.primary{background:var(--primary);color:white;border-color:var(--primary)}
+  .chapter-title{background:white;border-left:4px solid var(--primary);padding:12px 14px;margin:14px 0 8px;border-radius:0 8px 8px 0;font-weight:700;color:var(--primary);font-size:1.1em}
+  .problem{background:var(--card);padding:16px 18px;margin:12px 0;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.05);border:1px solid var(--line)}
+  .problem-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+  .problem-num{font-weight:700;color:var(--primary);min-width:42px}
+  .problem-title{flex:1;font-weight:600;font-size:1.05em}
+  .problem-ref{font-size:.85em;color:var(--gray);background:#f1f5f9;padding:3px 10px;border-radius:6px;white-space:nowrap}
+  .problem-body{background:var(--problem-bg);padding:12px 14px;border-radius:8px;margin:8px 0;font-size:.95em;white-space:pre-wrap;line-height:1.7}
+  .show-answer{display:inline-block;margin-top:10px;padding:8px 16px;background:var(--correct);color:white;border:none;border-radius:8px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:600}
+  .show-answer:hover{background:#059669}
+  .solution{display:none;margin-top:12px;padding:14px 16px;background:var(--solution-bg);border-left:4px solid var(--correct);border-radius:0 8px 8px 0;font-size:.95em}
+  .solution.shown{display:block}
+  .solution h4{margin:0 0 8px;color:var(--correct)}
+  .solution table{border-collapse:collapse;margin:8px 0;font-size:.9em;width:100%}
+  .solution table th,.solution table td{border:1px solid #d1fae5;padding:6px 10px;text-align:right}
+  .solution table th{background:#d1fae5;text-align:center}
+  .solution table td:first-child{text-align:left}
+  .key-concept{background:#fef3c7;padding:8px 12px;border-radius:6px;border-left:3px solid #ca8a04;margin:8px 0;font-size:.9em}
+  .formula{background:white;padding:6px 10px;border-radius:6px;font-family:monospace;display:inline-block;margin:2px 0;border:1px solid #d1d5db}
+  .notice{background:#fef9c3;border-left:4px solid #ca8a04;padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;font-size:.93em}
+  @media (max-width:600px){
+    header h1{font-size:1.1em}
+    .nav button,.nav select{padding:6px 10px;font-size:13px}
+    .problem{padding:12px 14px}
+    .problem-head{flex-wrap:wrap}
+    .problem-ref{margin-left:0;font-size:.78em}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>โจทย์อัตนัย AC1 เร่งรัด 3/2568</h1>
+  <div class="sub">โจทย์ Longform / Calculation พร้อมเฉลยและแนวทาง</div>
+</header>
+
+<div class="container">
+
+  <div class="notice">
+    <strong>📚 ไฟล์นี้:</strong> โจทย์อัตนัยจาก PDF AC1 เร่งรัด 3/2568 ครอบคลุม 13 บทมาตรฐานหลัก
+    <br><span style="font-size:.88em;color:#475569">คลิก "▼ ดูเฉลย" ที่แต่ละข้อเพื่อดูคำตอบและขั้นตอนการคำนวณ — มี <b id="problemCount">0</b> ข้อ</span>
+  </div>
+
+  <div class="controls" id="ctrl">
+    <div class="nav">
+      <select id="chapSelect" onchange="gotoChapter(this.value)">
+        <option value="0">บท: TFRS 3 - การรวมธุรกิจ</option>
+        <option value="1">บท: TAS 16 - PPE</option>
+        <option value="2">บท: TFRS 16 - สัญญาเช่า</option>
+        <option value="3">บท: TAS 2 - สินค้าคงเหลือ</option>
+        <option value="4">บท: TAS 40 - Investment Property</option>
+        <option value="5">บท: TAS 23 - ต้นทุนการกู้ยืม</option>
+        <option value="6">บท: TAS 38 - สินทรัพย์ไม่มีตัวตน</option>
+        <option value="7">บท: TAS 36 - การด้อยค่า</option>
+        <option value="8">บท: TFRS 9 - เครื่องมือทางการเงิน</option>
+        <option value="9">บท: TAS 12 - ภาษีเงินได้</option>
+        <option value="10">บท: TAS 19 - ผลประโยชน์พนักงาน</option>
+        <option value="11">บท: TAS 37 - ประมาณการหนี้สิน</option>
+        <option value="12">บท: TFRS 10 - งบการเงินรวม</option>
+      </select>
+      <button onclick="toggleAll(true)">📖 เปิดเฉลยทั้งหมด</button>
+      <button onclick="toggleAll(false)">📕 ปิดเฉลยทั้งหมด</button>
+    </div>
+  </div>
+
+  <div id="problemArea"></div>
+
+</div>
+
+<script>
+const PROBLEMS = [
+  // ===== TFRS 3 =====
+  {
+    chap: 0,
+    num: 1,
+    ref: "AC1 1/2568 ข้อ 1",
+    title: "TFRS 3 — การรวมธุรกิจ + คำนวณ Goodwill",
+    body: `บริษัท ก ซื้อหุ้นสามัญทั้งหมดของบริษัท ข เมื่อ 1 ม.ค. 25x1:
+
+สิ่งตอบแทนโอน:
+• เงินสด 12,000,000 บาท
+• หุ้นสามัญ 100,000 หุ้น ราคา 10 บาท/หุ้น มูลค่ายุติธรรม 18 บาท/หุ้น
+• บริษัท ก จ่ายค่าที่ปรึกษากฎหมายในการทำสัญญาซื้อขาย 250,000 บาท
+• กรณีปี ค กำไรเกินกว่า 2,500,000 บาท เพิ่มจ่าย 100,000 บาท (FV ของ Contingent 80,000)
+
+โดยบริษัท ข ได้ประมาณมูลค่ายุติธรรมไว้ดังนี้:
+• กระแสที่ดิน 7,500,000 มูลค่ายุติธรรม 7,000,000
+• กระแสที่ดิน 2 อาคาร 4,000,000 มูลค่ายุติธรรม 5,000,000
+• กระแสที่ดิน 3 อุปกรณ์ 5,000,000 มูลค่ายุติธรรม 5,000,000
+
+บริษัท ข มีสินทรัพย์/หนี้สินตามบัญชี ดังนี้: เงินสด 3.2 ลบ., ลูกหนี้ 1.8 ลบ., สินค้า 3.0 ลบ., ที่ดิน 16.5 ลบ., รวม 24.5 ลบ. หนี้สิน เจ้าหนี้ 600,000 เงินกู้ 8,200,000
+
+ให้ทำ:
+1. คำนวณ Consideration Transferred
+2. คำนวณ FV ของสินทรัพย์สุทธิที่ระบุได้
+3. คำนวณ Goodwill หรือ Gain from Bargain Purchase
+4. บันทึกการรวมธุรกิจ`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ</h4>
+
+<div class="key-concept">
+<strong>หลัก TFRS 3:</strong> Goodwill = Consideration + NCI + Equity เดิม − FV สินทรัพย์สุทธิระบุได้
+</div>
+
+<p><strong>1. Consideration Transferred:</strong></p>
+<table>
+<tr><th>รายการ</th><th>จำนวน</th></tr>
+<tr><td>เงินสด</td><td>12,000,000</td></tr>
+<tr><td>หุ้นสามัญ 100,000 × 18 (FV)</td><td>1,800,000</td></tr>
+<tr><td>Contingent Consideration (FV)</td><td>80,000</td></tr>
+<tr><th>รวม Consideration</th><th>13,880,000</th></tr>
+</table>
+<p><em>หมายเหตุ: ค่าที่ปรึกษากฎหมาย 250,000 = Acquisition-related Cost — รับรู้เป็นค่าใช้จ่ายในงวด ไม่นับเข้า Consideration</em></p>
+
+<p><strong>2. FV สินทรัพย์สุทธิที่ระบุได้:</strong></p>
+<table>
+<tr><th>รายการ</th><th>FV</th></tr>
+<tr><td>เงินสด</td><td>3,200,000</td></tr>
+<tr><td>ลูกหนี้</td><td>1,800,000</td></tr>
+<tr><td>สินค้าคงเหลือ</td><td>3,000,000</td></tr>
+<tr><td>ที่ดิน 1</td><td>7,000,000</td></tr>
+<tr><td>อาคาร</td><td>5,000,000</td></tr>
+<tr><td>อุปกรณ์</td><td>5,000,000</td></tr>
+<tr><th>สินทรัพย์รวม</th><th>25,000,000</th></tr>
+<tr><td>− เจ้าหนี้</td><td>(600,000)</td></tr>
+<tr><td>− เงินกู้</td><td>(8,200,000)</td></tr>
+<tr><th>FV สินทรัพย์สุทธิ</th><th>16,200,000</th></tr>
+</table>
+
+<p><strong>3. คำนวณ Goodwill:</strong></p>
+<p><span class="formula">Goodwill = 13,880,000 − 16,200,000 = (2,320,000) → Bargain Purchase Gain</span></p>
+<p>เนื่องจาก FV สินทรัพย์สุทธิ > Consideration → ต้องทบทวนการประเมิน FV ก่อน หากยืนยันแล้ว → รับรู้ Gain from Bargain Purchase 2,320,000 ใน P/L</p>
+
+<p><strong>4. บันทึกการรวมธุรกิจ:</strong></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>เงินสด</td><td>3,200,000</td><td></td></tr>
+<tr><td>ลูกหนี้</td><td>1,800,000</td><td></td></tr>
+<tr><td>สินค้าคงเหลือ</td><td>3,000,000</td><td></td></tr>
+<tr><td>ที่ดิน</td><td>7,000,000</td><td></td></tr>
+<tr><td>อาคาร</td><td>5,000,000</td><td></td></tr>
+<tr><td>อุปกรณ์</td><td>5,000,000</td><td></td></tr>
+<tr><td>เจ้าหนี้</td><td></td><td>600,000</td></tr>
+<tr><td>เงินกู้</td><td></td><td>8,200,000</td></tr>
+<tr><td>เงินสด (จ่าย Consideration)</td><td></td><td>12,000,000</td></tr>
+<tr><td>หุ้นสามัญ (Par 10)</td><td></td><td>1,000,000</td></tr>
+<tr><td>ส่วนเกินมูลค่าหุ้น</td><td></td><td>800,000</td></tr>
+<tr><td>Contingent Consideration Liability</td><td></td><td>80,000</td></tr>
+<tr><td>Gain from Bargain Purchase</td><td></td><td>2,320,000</td></tr>
+</table>
+
+<p>+ บันทึก Acquisition Cost:</p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>ค่าใช้จ่ายที่ปรึกษากฎหมาย</td><td>250,000</td><td></td></tr>
+<tr><td>เงินสด</td><td></td><td>250,000</td></tr>
+</table>
+
+<div class="key-concept">
+<strong>หลักสำคัญ:</strong> Bargain Purchase ต้องทบทวนการประเมิน FV ของสินทรัพย์/หนี้สินทั้งหมดก่อน — เพราะปกติ Goodwill ควรเป็นบวก
+</div>
+`
+  },
+
+  // ===== TAS 16 - PPE =====
+  {
+    chap: 1,
+    num: 1,
+    ref: "AC1 2/2568 ข้อ 1",
+    title: "TAS 16 — ราคาคงค้างจ่ายเงิน + Capitalize Cost",
+    body: `บริษัท ค ซื้อเครื่องจักรเมื่อ 1 ม.ค. 25x1 ดังนี้:
+
+• ราคาตามสัญญา 5,000,000 บาท ผ่อนชำระ 5 ปี ปลายปีจ่าย 1,184,615 บาท/ปี
+• อัตราดอกเบี้ยตลาด (Implicit Rate) 6%
+• ค่าขนส่งและติดตั้ง 200,000 บาท
+• ค่าใช้จ่ายในการทดสอบเครื่อง 80,000 บาท (รวมเป็นต้นทุน เพราะจำเป็นในการเตรียมสภาพ)
+• ค่าใช้จ่ายในการฝึกอบรมพนักงาน 50,000 บาท
+• ประมาณการต้นทุนรื้อถอนเมื่อสิ้นสุดอายุ (PV) 150,000 บาท
+• อายุการใช้งาน 5 ปี — มูลค่าซาก 200,000 บาท — วิธีเส้นตรง
+• PVA(6%, 5 ปี) = 4.2124
+
+ให้ทำ:
+1. คำนวณต้นทุนของเครื่องจักร
+2. บันทึกบัญชี ณ วันซื้อ
+3. ค่าเสื่อมราคารายปี
+4. การบันทึกดอกเบี้ยและการจ่ายปลายปีที่ 1`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ</h4>
+
+<div class="key-concept">
+<strong>TAS 16.16-17 + 23:</strong> ต้นทุน PPE รวม Directly Attributable Cost + Dismantling Provision — กรณี Deferred Payment ใช้ PV
+</div>
+
+<p><strong>1. คำนวณต้นทุนเครื่องจักร:</strong></p>
+<table>
+<tr><th>รายการ</th><th>จำนวน</th></tr>
+<tr><td>PV ของราคาผ่อน (1,184,615 × 4.2124)</td><td>4,990,000</td></tr>
+<tr><td>+ ค่าขนส่งและติดตั้ง</td><td>200,000</td></tr>
+<tr><td>+ ค่าทดสอบเครื่อง</td><td>80,000</td></tr>
+<tr><td>+ ประมาณการต้นทุนรื้อถอน (PV)</td><td>150,000</td></tr>
+<tr><th>ต้นทุนเครื่องจักรรวม</th><th>5,420,000</th></tr>
+</table>
+<p><em>ค่าฝึกอบรม 50,000 = รับรู้เป็นค่าใช้จ่าย ไม่รวมในต้นทุน (TAS 16.19)</em></p>
+
+<p><strong>2. บันทึกบัญชี ณ วันซื้อ (1 ม.ค. 25x1):</strong></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>เครื่องจักร</td><td>5,420,000</td><td></td></tr>
+<tr><td>เจ้าหนี้ค่าผ่อน (PV)</td><td></td><td>4,990,000</td></tr>
+<tr><td>เงินสด (ค่าขนส่ง+ทดสอบ)</td><td></td><td>280,000</td></tr>
+<tr><td>ประมาณการหนี้สินรื้อถอน</td><td></td><td>150,000</td></tr>
+</table>
+<p>+ ค่าฝึกอบรม:</p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>ค่าใช้จ่ายฝึกอบรม</td><td>50,000</td><td></td></tr>
+<tr><td>เงินสด</td><td></td><td>50,000</td></tr>
+</table>
+
+<p><strong>3. ค่าเสื่อมราคารายปี (เส้นตรง):</strong></p>
+<p>(5,420,000 − 200,000) ÷ 5 = <strong>1,044,000 บาท/ปี</strong></p>
+
+<p><strong>4. ดอกเบี้ย + จ่ายปลายปีที่ 1:</strong></p>
+<p>ดอกเบี้ย = 4,990,000 × 6% = 299,400 บาท</p>
+<p>เงินต้นที่ลดลง = 1,184,615 − 299,400 = 885,215 บาท</p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>ดอกเบี้ยจ่าย</td><td>299,400</td><td></td></tr>
+<tr><td>เจ้าหนี้ค่าผ่อน</td><td>885,215</td><td></td></tr>
+<tr><td>เงินสด</td><td></td><td>1,184,615</td></tr>
+</table>
++ ค่าเสื่อม:
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>ค่าเสื่อมราคา</td><td>1,044,000</td><td></td></tr>
+<tr><td>ค่าเสื่อมราคาสะสม</td><td></td><td>1,044,000</td></tr>
+</table>
++ Unwinding of Discount ของ Dismantling:
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>ดอกเบี้ยจ่าย (150,000 × 6%)</td><td>9,000</td><td></td></tr>
+<tr><td>ประมาณการหนี้สินรื้อถอน</td><td></td><td>9,000</td></tr>
+</table>
+`
+  },
+
+  // ===== TFRS 16 - Leases =====
+  {
+    chap: 2,
+    num: 1,
+    ref: "AC1 1/2566 ข้อ 1",
+    title: "TFRS 16 — บันทึกผู้เช่า ROU + Lease Liability",
+    body: `บริษัท ก ทำสัญญาเช่าอาคารระยะเวลา 5 ปี (1 ม.ค. 25x1 − 31 ธ.ค. 25x5):
+• ค่าเช่ารายปี 500,000 บาท ปลายปีจ่าย
+• สิทธิซื้อสินทรัพย์เมื่อสิ้นสุดสัญญาในราคา 200,000 (FV ขณะนั้นคาดว่า 800,000) — ผู้เช่าค่อนข้างแน่ใจจะใช้สิทธิ
+• ค่าเช่าจ่ายล่วงหน้า ณ วันเริ่มสัญญา 100,000 บาท
+• Initial Direct Cost 50,000 บาท
+• Incremental Borrowing Rate 7%
+• PVA(7%, 5 ปี) = 4.1002, PV(7%, 5 ปี) = 0.7130
+
+ให้ทำ:
+1. คำนวณ Lease Liability ณ วันเริ่มต้น
+2. คำนวณ Right-of-Use Asset
+3. ค่าเสื่อมราคา ROU
+4. Amortization Schedule ปี 25x1`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ</h4>
+
+<p><strong>1. Lease Liability ณ Commencement:</strong></p>
+<table>
+<tr><th>รายการ</th><th>จำนวน</th></tr>
+<tr><td>PV ค่าเช่ารายปี (500,000 × 4.1002)</td><td>2,050,100</td></tr>
+<tr><td>+ PV ของ Purchase Option (200,000 × 0.7130)</td><td>142,600</td></tr>
+<tr><th>Lease Liability</th><th>2,192,700</th></tr>
+</table>
+<p><em>เนื่องจากผู้เช่าค่อนข้างแน่ใจจะใช้ Purchase Option ต้องรวม PV ของราคาใช้สิทธิใน Lease Payments</em></p>
+
+<p><strong>2. Right-of-Use Asset:</strong></p>
+<table>
+<tr><th>รายการ</th><th>จำนวน</th></tr>
+<tr><td>Lease Liability</td><td>2,192,700</td></tr>
+<tr><td>+ ค่าเช่าจ่ายล่วงหน้า</td><td>100,000</td></tr>
+<tr><td>+ Initial Direct Cost</td><td>50,000</td></tr>
+<tr><th>ROU Asset</th><th>2,342,700</th></tr>
+</table>
+
+<p><strong>3. ค่าเสื่อมราคา ROU:</strong></p>
+<p>เนื่องจากผู้เช่าจะใช้สิทธิซื้อ → ค่าเสื่อมตามอายุการใช้งานสินทรัพย์ (สมมติ 10 ปี)</p>
+<p>หากไม่ใช้สิทธิซื้อ → ค่าเสื่อมตามอายุสัญญา 5 ปี = Lower of (อายุสัญญา, อายุสินทรัพย์)</p>
+<p>กรณีนี้ใช้ 10 ปี → ค่าเสื่อม = 2,342,700 ÷ 10 = <strong>234,270 บาท/ปี</strong></p>
+
+<p><strong>4. Amortization Schedule ปี 25x1:</strong></p>
+<table>
+<tr><th>วันที่</th><th>ยอดต้น</th><th>ดอกเบี้ย 7%</th><th>ชำระ</th><th>ลดเงินต้น</th><th>ยอดปลาย</th></tr>
+<tr><td>31/12/x1</td><td>2,192,700</td><td>153,489</td><td>500,000</td><td>346,511</td><td>1,846,189</td></tr>
+</table>
+
+<p><strong>บันทึกบัญชีปี 25x1:</strong></p>
+<p><em>ณ 1 ม.ค.:</em></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>ROU Asset</td><td>2,342,700</td><td></td></tr>
+<tr><td>เงินสด (จ่ายล่วงหน้า + IDC)</td><td></td><td>150,000</td></tr>
+<tr><td>Lease Liability</td><td></td><td>2,192,700</td></tr>
+</table>
+
+<p><em>ณ 31 ธ.ค.:</em></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>ดอกเบี้ยจ่าย</td><td>153,489</td><td></td></tr>
+<tr><td>Lease Liability</td><td>346,511</td><td></td></tr>
+<tr><td>เงินสด</td><td></td><td>500,000</td></tr>
+<tr><td>ค่าเสื่อมราคา ROU</td><td>234,270</td><td></td></tr>
+<tr><td>ค่าเสื่อมราคาสะสม ROU</td><td></td><td>234,270</td></tr>
+</table>
+`
+  },
+
+  // ===== TAS 2 =====
+  {
+    chap: 3,
+    num: 1,
+    ref: "AC1 2/2566 ข้อ 1",
+    title: "TAS 2 — สินค้าคงเหลือ + NRV Test",
+    body: `บริษัทค้าปลีกมีสินค้าคงเหลือ ณ 31 ธ.ค. 25x1 จำแนกตามประเภท:
+
+ประเภท A:
+• ราคาทุน 500,000 บาท
+• ราคาขายปกติ 600,000 บาท
+• ต้นทุนการขาย 30,000 บาท
+
+ประเภท B:
+• ราคาทุน 800,000 บาท
+• ราคาขายปกติ 900,000 บาท
+• ต้นทุนการขาย 50,000 บาท
+
+ประเภท C (สินค้ารับสัญญาเฉพาะ):
+• ราคาทุน 400,000 บาท
+• ราคาตามสัญญา 380,000 บาท (Firm Sales Contract)
+• ไม่มีต้นทุนเพิ่มในการส่งมอบ
+
+ประเภท D (สินค้าตกค้าง):
+• ราคาทุน 200,000 บาท
+• ราคาขายในตลาด 150,000 บาท
+• ต้นทุนการขาย 20,000 บาท
+
+ให้ทำ:
+1. คำนวณ NRV ของแต่ละประเภท
+2. มูลค่าที่บันทึกในงบ
+3. ขาดทุนจากการลดมูลค่าสินค้า`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ</h4>
+
+<div class="key-concept">
+<strong>TAS 2.9:</strong> Lower of Cost and NRV — ทำต่อรายการ (Item-by-item) ไม่รวมเฉลี่ย
+</div>
+
+<p><strong>การวิเคราะห์แต่ละประเภท:</strong></p>
+<table>
+<tr><th>ประเภท</th><th>Cost</th><th>NRV</th><th>Lower of</th><th>Write-down</th></tr>
+<tr><td>A</td><td>500,000</td><td>570,000 (600,000−30,000)</td><td>500,000</td><td>0</td></tr>
+<tr><td>B</td><td>800,000</td><td>850,000 (900,000−50,000)</td><td>800,000</td><td>0</td></tr>
+<tr><td>C (Firm Contract)</td><td>400,000</td><td>380,000</td><td>380,000</td><td>20,000</td></tr>
+<tr><td>D (ตกค้าง)</td><td>200,000</td><td>130,000 (150,000−20,000)</td><td>130,000</td><td>70,000</td></tr>
+<tr><th>รวม</th><th>1,900,000</th><th></th><th>1,810,000</th><th>90,000</th></tr>
+</table>
+
+<p><strong>1. NRV แต่ละประเภท:</strong> ดูตาราง</p>
+
+<p><strong>2. มูลค่าที่บันทึกในงบ:</strong></p>
+<p>สินค้าคงเหลือสุทธิ = <strong>1,810,000 บาท</strong></p>
+
+<p><strong>3. ขาดทุนจากการลดมูลค่าสินค้า:</strong></p>
+<p>Write-down รวม = 20,000 (C) + 70,000 (D) = <strong>90,000 บาท</strong></p>
+
+<p><strong>บันทึกบัญชี:</strong></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>ขาดทุนจากการลดมูลค่าสินค้า (P/L)</td><td>90,000</td><td></td></tr>
+<tr><td>ค่าเผื่อการลดมูลค่าสินค้า</td><td></td><td>90,000</td></tr>
+</table>
+
+<div class="key-concept">
+<strong>หลักสำคัญ:</strong><br>
+• TAS 2.31 - สินค้าที่มี Firm Sales Contract: ใช้ราคาสัญญาเป็น NRV<br>
+• สินค้าที่ไม่มีสัญญา: ใช้ราคาขายตลาดสุทธิ<br>
+• Write-down รับรู้ใน P/L ทันที (บางบริษัทใช้บัญชี Allowance, บางบริษัทลด Inventory โดยตรง)<br>
+• การกลับ Write-down ทำได้ในงวดต่อไป (TAS 2.33) แต่ไม่เกินยอด Original Cost
+</div>
+`
+  },
+
+  // ===== TAS 40 =====
+  {
+    chap: 4,
+    num: 1,
+    ref: "AC1 2/2566 ข้อ 1",
+    title: "TAS 40 — Investment Property + การโอนจาก PPE",
+    body: `บริษัท ก เป็นเจ้าของอาคารพาณิชย์ ใช้ในการดำเนินงานของกิจการเอง ราคาทุน 50,000,000 บาท (1 ม.ค. 25x0) ค่าเสื่อมตามวิธีเส้นตรง 20 ปี ไม่มีมูลค่าซาก
+
+ณ 1 ม.ค. 25x3: บริษัทเปลี่ยนนโยบาย — ปล่อยให้เช่าทั้งอาคาร และตัดสินใจใช้ FV Model สำหรับ Investment Property
+
+ข้อมูลเพิ่มเติม:
+• Fair Value ของอาคาร ณ 1 ม.ค. 25x3 = 52,000,000 บาท
+• Fair Value ของอาคาร ณ 31 ธ.ค. 25x3 = 55,000,000 บาท
+• Fair Value ของอาคาร ณ 31 ธ.ค. 25x4 = 50,000,000 บาท
+
+ก่อนหน้านี้ใช้ Cost Model สำหรับ PPE และมีนโยบายไม่ตีราคาใหม่
+
+ให้ทำ:
+1. คำนวณ Carrying Amount ของ PPE ณ 1 ม.ค. 25x3
+2. การบันทึกการโอน PPE → Investment Property
+3. การเปลี่ยน FV ในปี 25x3 และ 25x4
+4. ผลกระทบใน P/L`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ</h4>
+
+<div class="key-concept">
+<strong>TAS 40.61:</strong> โอนจาก PPE → IP ที่ใช้ FV Model: ใช้วิธีตามที่ TAS 16 กำหนด (Revaluation Model) — ผลต่างรับรู้ใน OCI
+</div>
+
+<p><strong>1. Carrying Amount ของ PPE ณ 1 ม.ค. 25x3:</strong></p>
+<p>ใช้งานมาแล้ว 3 ปี (25x0, 25x1, 25x2) — ค่าเสื่อมสะสม = (50,000,000 / 20) × 3 = 7,500,000</p>
+<p>Carrying Amount = 50,000,000 − 7,500,000 = <strong>42,500,000 บาท</strong></p>
+
+<p><strong>2. การโอน PPE → Investment Property:</strong></p>
+<p>FV 52,000,000 − Carrying 42,500,000 = ส่วนเพิ่ม 9,500,000 บาท</p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>Investment Property</td><td>52,000,000</td><td></td></tr>
+<tr><td>ค่าเสื่อมราคาสะสม</td><td>7,500,000</td><td></td></tr>
+<tr><td>อาคาร (PPE)</td><td></td><td>50,000,000</td></tr>
+<tr><td>Revaluation Surplus (OCI)</td><td></td><td>9,500,000</td></tr>
+</table>
+
+<p><strong>3. การเปลี่ยน FV ปี 25x3 และ 25x4:</strong></p>
+
+<p><em>ปี 25x3 — FV เพิ่ม 3,000,000:</em></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>Investment Property</td><td>3,000,000</td><td></td></tr>
+<tr><td>กำไรจากการเปลี่ยนแปลง FV (P/L)</td><td></td><td>3,000,000</td></tr>
+</table>
+
+<p><em>ปี 25x4 — FV ลด 5,000,000 (จาก 55 → 50):</em></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>ขาดทุนจากการเปลี่ยนแปลง FV (P/L)</td><td>5,000,000</td><td></td></tr>
+<tr><td>Investment Property</td><td></td><td>5,000,000</td></tr>
+</table>
+
+<p><strong>4. ผลกระทบใน P/L:</strong></p>
+<table>
+<tr><th>ปี</th><th>P/L Effect</th><th>OCI Effect</th></tr>
+<tr><td>25x3 (โอน)</td><td>0</td><td>+9,500,000 (Revaluation Surplus)</td></tr>
+<tr><td>25x3 (FV เพิ่ม)</td><td>+3,000,000</td><td>0</td></tr>
+<tr><td>25x4 (FV ลด)</td><td>−5,000,000</td><td>0</td></tr>
+</table>
+
+<div class="key-concept">
+<strong>หลักสำคัญ:</strong><br>
+• การโอน PPE → IP ครั้งแรก: ส่วนเพิ่มจาก FV เข้า <strong>OCI</strong> (เหมือน Revaluation Model)<br>
+• การเปลี่ยน FV ของ IP หลังจากนั้น: เข้า <strong>P/L ทั้งหมด</strong> (TAS 40 FV Model)<br>
+• IP ภายใต้ FV Model — ไม่คิดค่าเสื่อมราคา<br>
+• Revaluation Surplus ในส่วนของเจ้าของ — โอนเข้ากำไรสะสมเมื่อจำหน่าย IP
+</div>
+`
+  },
+
+  // ===== TAS 23 =====
+  {
+    chap: 5,
+    num: 1,
+    ref: "AC1 1/2566 ข้อ 1.1",
+    title: "TAS 23 — Capitalize ต้นทุนการกู้ยืม (Specific + General Borrowing)",
+    body: `บริษัท ค ก่อสร้างโรงงานใหม่ (Qualifying Asset) ในระหว่างปี 25x1:
+
+ต้นทุนการก่อสร้างที่จ่ายในระหว่างปี:
+• 1 ม.ค.: 2,000,000 บาท
+• 1 ก.ค.: 4,000,000 บาท
+• 1 ต.ค.: 3,000,000 บาท
+• สิ้นปี: ยังไม่เสร็จ จะเสร็จในปี 25x2
+
+เงินกู้:
+• เงินกู้เฉพาะสำหรับโรงงาน 5,000,000 บาท อัตรา 6% (กู้ตลอดปี)
+• เงินกู้ทั่วไป A: 10,000,000 บาท อัตรา 8%
+• เงินกู้ทั่วไป B: 5,000,000 บาท อัตรา 10%
+
+ดอกเบี้ยรับจากการลงทุนชั่วคราวของเงินกู้เฉพาะ: 50,000 บาท
+
+ให้ทำ:
+1. คำนวณ Weighted Average Borrowing Rate ของ General Borrowings
+2. คำนวณ Weighted Average Expenditure
+3. ต้นทุนการกู้ยืมที่ Capitalize ได้`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ</h4>
+
+<div class="key-concept">
+<strong>TAS 23.12-14:</strong> Specific Borrowing → Capitalize ดอกเบี้ยจริง − ดอกเบี้ยรับจาก Investment ของเงินกู้นั้น<br>
+General Borrowing → ใช้ Weighted Average Capitalization Rate × Expenditure ที่ใช้จาก General Funds
+</div>
+
+<p><strong>1. Weighted Average Borrowing Rate (General):</strong></p>
+<table>
+<tr><th>เงินกู้</th><th>จำนวน</th><th>ดอกเบี้ย</th></tr>
+<tr><td>A</td><td>10,000,000</td><td>800,000 (8%)</td></tr>
+<tr><td>B</td><td>5,000,000</td><td>500,000 (10%)</td></tr>
+<tr><th>รวม</th><th>15,000,000</th><th>1,300,000</th></tr>
+</table>
+<p>Capitalization Rate = 1,300,000 ÷ 15,000,000 = <strong>8.67%</strong></p>
+
+<p><strong>2. Weighted Average Expenditure:</strong></p>
+<table>
+<tr><th>วันที่</th><th>จำนวน</th><th>ระยะเวลา</th><th>Weighted</th></tr>
+<tr><td>1 ม.ค.</td><td>2,000,000</td><td>12/12</td><td>2,000,000</td></tr>
+<tr><td>1 ก.ค.</td><td>4,000,000</td><td>6/12</td><td>2,000,000</td></tr>
+<tr><td>1 ต.ค.</td><td>3,000,000</td><td>3/12</td><td>750,000</td></tr>
+<tr><th>Total Weighted</th><th></th><th></th><th>4,750,000</th></tr>
+</table>
+
+<p><strong>3. ต้นทุนการกู้ยืมที่ Capitalize:</strong></p>
+
+<p><em>Specific Borrowing:</em></p>
+<p>ดอกเบี้ยจ่าย = 5,000,000 × 6% = 300,000 บาท</p>
+<p>− ดอกเบี้ยรับ = 50,000 บาท</p>
+<p>Specific Capitalize = <strong>250,000 บาท</strong></p>
+
+<p><em>General Borrowing:</em></p>
+<p>Weighted Expenditure ที่เกิน Specific = 4,750,000 − 5,000,000 = (250,000) — ต่ำกว่า Specific แล้ว</p>
+<p>หมายความว่า Weighted Average Expenditure (4,750,000) น้อยกว่าเงินกู้เฉพาะ (5,000,000) — ไม่ต้องใช้ General Borrowings</p>
+<p>General Capitalize = <strong>0 บาท</strong></p>
+
+<p><strong>สรุป Total Capitalized Interest:</strong></p>
+<p>Capitalize ใน Carrying Amount ของโรงงาน = <strong>250,000 บาท</strong></p>
+
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>โรงงานในการก่อสร้าง</td><td>250,000</td><td></td></tr>
+<tr><td>ดอกเบี้ยจ่าย</td><td></td><td>250,000</td></tr>
+</table>
+
+<div class="key-concept">
+<strong>หลักสำคัญ:</strong><br>
+• Specific Borrowing คำนวณก่อน Capitalize เต็มจำนวน (หักดอกเบี้ยรับ)<br>
+• General Borrowing ใช้กับ Expenditure ส่วนที่เกินจำนวน Specific Borrowing<br>
+• Capitalized Interest ไม่เกิน Total Actual Borrowing Costs ในงวด<br>
+• หยุด Capitalize เมื่อสินทรัพย์เกือบทั้งหมดพร้อมใช้
+</div>
+`
+  },
+
+  // ===== TAS 38 - Intangibles =====
+  {
+    chap: 6,
+    num: 1,
+    ref: "AC1 1/2566 ข้อ 1 R&D",
+    title: "TAS 38 — R&D Cost (Research vs Development)",
+    body: `บริษัทเทคโนโลยี A วิจัยและพัฒนาผลิตภัณฑ์ใหม่ ค่าใช้จ่ายในปี 25x1:
+
+ขั้น Research (ม.ค. − มิ.ย.):
+• ค่าเงินเดือนนักวิจัย 800,000 บาท
+• ค่าวัสดุที่ใช้ในการทดลอง 200,000 บาท
+• ค่าทดลองในห้องปฏิบัติการ 150,000 บาท
+
+ขั้น Development (ก.ค. − ธ.ค.) — เข้าเงื่อนไข 6 ข้อของ TAS 38.57:
+• ค่าเงินเดือนวิศวกร 1,200,000 บาท
+• ค่าวัสดุในการพัฒนา 400,000 บาท
+• ค่าใช้สิทธิเทคโนโลยี 300,000 บาท
+• ค่าทดสอบต้นแบบ 250,000 บาท
+• ค่าใช้จ่ายในการเปิดตัว/โฆษณา (Marketing) 500,000 บาท
+
+ผลิตภัณฑ์เริ่มจำหน่าย 1 ม.ค. 25x2 อายุประโยชน์ 5 ปี ตัดจำหน่ายเส้นตรง
+
+ให้ทำ:
+1. แยกค่าใช้จ่าย Research vs Development ที่ Capitalize ได้
+2. คำนวณค่าตัดจำหน่ายปี 25x2
+3. บันทึกบัญชี`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ</h4>
+
+<div class="key-concept">
+<strong>TAS 38.54-57:</strong><br>
+• Research Cost → รับรู้เป็นค่าใช้จ่ายเสมอ<br>
+• Development Cost → Capitalize ได้ <em>เฉพาะ</em> เมื่อเข้าเงื่อนไข 6 ข้อ (PIRATE)
+</div>
+
+<p><strong>1. แยกค่าใช้จ่าย Research vs Development:</strong></p>
+
+<p><em>Research (รับรู้เป็นค่าใช้จ่ายทันที):</em></p>
+<table>
+<tr><th>รายการ</th><th>จำนวน</th></tr>
+<tr><td>เงินเดือนนักวิจัย</td><td>800,000</td></tr>
+<tr><td>วัสดุทดลอง</td><td>200,000</td></tr>
+<tr><td>ค่าทดลอง</td><td>150,000</td></tr>
+<tr><th>รวม Research Expense</th><th>1,150,000</th></tr>
+</table>
+
+<p><em>Development (Capitalize เป็น Intangible):</em></p>
+<table>
+<tr><th>รายการ</th><th>Capitalize?</th><th>จำนวน</th></tr>
+<tr><td>เงินเดือนวิศวกร</td><td>✓</td><td>1,200,000</td></tr>
+<tr><td>วัสดุพัฒนา</td><td>✓</td><td>400,000</td></tr>
+<tr><td>ค่าใช้สิทธิเทคโนโลยี</td><td>✓</td><td>300,000</td></tr>
+<tr><td>ค่าทดสอบต้นแบบ</td><td>✓</td><td>250,000</td></tr>
+<tr><td>ค่าโฆษณา/Marketing</td><td>✗ (ค่าใช้จ่าย)</td><td>500,000</td></tr>
+<tr><th>Capitalized Development Cost</th><th></th><th>2,150,000</th></tr>
+</table>
+<p><em>ค่าโฆษณาไม่ใช่ส่วนของการสร้างสินทรัพย์ — รับรู้เป็นค่าใช้จ่ายในงวด (TAS 38.65, 69)</em></p>
+
+<p><strong>2. ค่าตัดจำหน่ายปี 25x2:</strong></p>
+<p>Amortization = 2,150,000 ÷ 5 = <strong>430,000 บาท/ปี</strong></p>
+
+<p><strong>3. บันทึกบัญชี:</strong></p>
+
+<p><em>ระหว่างปี 25x1:</em></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>ค่าใช้จ่าย Research</td><td>1,150,000</td><td></td></tr>
+<tr><td>Intangible Asset — Development Cost</td><td>2,150,000</td><td></td></tr>
+<tr><td>ค่าใช้จ่ายโฆษณา</td><td>500,000</td><td></td></tr>
+<tr><td>เงินสด/เจ้าหนี้</td><td></td><td>3,800,000</td></tr>
+</table>
+
+<p><em>สิ้นปี 25x2 (เริ่มตัดจำหน่าย):</em></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>ค่าตัดจำหน่าย (Amortization)</td><td>430,000</td><td></td></tr>
+<tr><td>ค่าตัดจำหน่ายสะสม</td><td></td><td>430,000</td></tr>
+</table>
+
+<div class="key-concept">
+<strong>เงื่อนไข 6 ข้อ Capitalize Development Cost (PIRATE):</strong><br>
+P - Probable future economic benefits<br>
+I - Intention to complete and use/sell<br>
+R - Resources adequate to complete<br>
+A - Ability to use/sell<br>
+T - Technical feasibility<br>
+E - Expenditure can be measured reliably
+</div>
+`
+  },
+
+  // ===== TAS 36 - Impairment =====
+  {
+    chap: 7,
+    num: 1,
+    ref: "AC1 2/2563 ข้อ 1",
+    title: "TAS 36 — Impairment Test และ Cash-Generating Unit (CGU)",
+    body: `บริษัท ก มี Cash-Generating Unit (CGU) "สายการผลิต A" ประกอบด้วย:
+
+สินทรัพย์ใน CGU (Carrying Amount ณ 31 ธ.ค. 25x1):
+• Goodwill 2,000,000 บาท
+• อาคาร 8,000,000 บาท
+• เครื่องจักร 6,000,000 บาท
+• สิทธิบัตร 4,000,000 บาท
+
+รวม Carrying Amount = 20,000,000 บาท
+
+ข้อมูลทดสอบ Impairment:
+• Fair Value less Cost to Sell ของ CGU = 14,000,000 บาท
+• Value in Use ของ CGU = 15,000,000 บาท
+• สินทรัพย์แต่ละชนิดมี FV less Cost to Sell ที่กำหนดได้: อาคาร 7,000,000, เครื่องจักร 5,000,000, สิทธิบัตร 3,500,000
+
+ให้ทำ:
+1. คำนวณ Recoverable Amount ของ CGU
+2. คำนวณ Impairment Loss
+3. ปันส่วน Impairment Loss
+4. บันทึกบัญชี`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ</h4>
+
+<div class="key-concept">
+<strong>TAS 36.104:</strong> ปันส่วน Impairment ใน CGU<br>
+1. หัก Goodwill ก่อนทั้งหมด<br>
+2. ส่วนที่เหลือปันส่วนตามสัดส่วน CA ของสินทรัพย์อื่น<br>
+3. ไม่ทำให้สินทรัพย์ใดต่ำกว่า Higher of (FVLCTS, VIU, 0)
+</div>
+
+<p><strong>1. Recoverable Amount:</strong></p>
+<p>= Higher of (FVLCTS 14,000,000, VIU 15,000,000) = <strong>15,000,000 บาท</strong></p>
+
+<p><strong>2. Impairment Loss:</strong></p>
+<p>= Carrying 20,000,000 − Recoverable 15,000,000 = <strong>5,000,000 บาท</strong></p>
+
+<p><strong>3. การปันส่วน:</strong></p>
+
+<p><em>ขั้นที่ 1: หัก Goodwill ก่อน:</em></p>
+<table>
+<tr><th>รายการ</th><th>CA เดิม</th><th>Impairment</th><th>CA ใหม่</th></tr>
+<tr><td>Goodwill</td><td>2,000,000</td><td>(2,000,000)</td><td>0</td></tr>
+</table>
+<p>Impairment คงเหลือต้องปันส่วนเพิ่ม = 5,000,000 − 2,000,000 = 3,000,000</p>
+
+<p><em>ขั้นที่ 2: ปันส่วน 3,000,000 ตามสัดส่วน CA สินทรัพย์อื่น:</em></p>
+<table>
+<tr><th>สินทรัพย์</th><th>CA</th><th>สัดส่วน</th><th>Impairment</th><th>CA หลังหัก</th><th>FVLCTS (Floor)</th></tr>
+<tr><td>อาคาร</td><td>8,000,000</td><td>44.44%</td><td>1,333,333</td><td>6,666,667</td><td>7,000,000 ✗</td></tr>
+<tr><td>เครื่องจักร</td><td>6,000,000</td><td>33.33%</td><td>1,000,000</td><td>5,000,000</td><td>5,000,000 ✓</td></tr>
+<tr><td>สิทธิบัตร</td><td>4,000,000</td><td>22.22%</td><td>666,667</td><td>3,333,333</td><td>3,500,000 ✗</td></tr>
+<tr><th>รวม</th><th>18,000,000</th><th>100%</th><th>3,000,000</th><th></th><th></th></tr>
+</table>
+
+<p>อาคาร (FVLCTS 7,000,000) และสิทธิบัตร (FVLCTS 3,500,000) ถูก Floor — Impairment ไม่ควรลดต่ำกว่า FVLCTS</p>
+
+<p><em>ขั้นที่ 3: ปรับใหม่ — Floor:</em></p>
+<table>
+<tr><th>สินทรัพย์</th><th>CA สุดท้าย</th><th>Impairment จริง</th></tr>
+<tr><td>อาคาร (Floor 7,000,000)</td><td>7,000,000</td><td>1,000,000</td></tr>
+<tr><td>สิทธิบัตร (Floor 3,500,000)</td><td>3,500,000</td><td>500,000</td></tr>
+<tr><td>เครื่องจักร (รับ Excess)</td><td>4,500,000</td><td>1,500,000</td></tr>
+<tr><th>รวม Impairment Other Assets</th><th></th><th>3,000,000</th></tr>
+</table>
+
+<p><strong>4. บันทึกบัญชี:</strong></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>ขาดทุนจากการด้อยค่า (P/L)</td><td>5,000,000</td><td></td></tr>
+<tr><td>Goodwill</td><td></td><td>2,000,000</td></tr>
+<tr><td>อาคาร</td><td></td><td>1,000,000</td></tr>
+<tr><td>เครื่องจักร</td><td></td><td>1,500,000</td></tr>
+<tr><td>สิทธิบัตร</td><td></td><td>500,000</td></tr>
+</table>
+
+<div class="key-concept">
+<strong>หลักสำคัญ:</strong><br>
+• Goodwill ห้ามกลับรายการ Impairment<br>
+• สินทรัพย์อื่นกลับรายการได้ — ไม่เกิน CA ที่ควรเป็นถ้าไม่มี Impairment<br>
+• Floor: Impairment ไม่ทำให้สินทรัพย์ต่ำกว่า Higher of (FVLCTS, VIU, 0)
+</div>
+`
+  },
+
+  // ===== TFRS 9 =====
+  {
+    chap: 8,
+    num: 1,
+    ref: "AC1 2/2566 ข้อ 1.3",
+    title: "TFRS 9 — ECL (Expected Credit Loss) — 3-Stage Model",
+    body: `ธนาคารปล่อยสินเชื่อให้ลูกค้า ณ 1 ม.ค. 25x1:
+
+• ยอดเงินกู้ 10,000,000 บาท
+• อัตราดอกเบี้ย 8% ปลายปีจ่าย
+• ระยะเวลา 5 ปี
+
+ข้อมูลสำหรับ ECL:
+• PD (Probability of Default) 12 เดือน = 2%
+• PD ตลอดอายุ = 15%
+• LGD (Loss Given Default) = 50%
+• EAD (Exposure at Default) = ยอดคงเหลือเฉลี่ย
+
+สถานการณ์ในแต่ละปี:
+• ปี 25x1: ลูกค้าชำระตามปกติ (Stage 1)
+• ปี 25x2: คุณภาพเครดิตของลูกค้าลดลงอย่างมีนัยสำคัญ (Stage 2)
+• ปี 25x3: ลูกค้าผิดนัดชำระ (Stage 3 - Credit-Impaired)
+
+ให้ทำ:
+1. คำนวณ ECL ในแต่ละ Stage
+2. บันทึกบัญชีรับรู้ ECL ณ สิ้นปี 25x1, 25x2
+3. การคำนวณรายได้ดอกเบี้ยใน Stage 3`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ</h4>
+
+<div class="key-concept">
+<strong>TFRS 9 — 3-Stage Model:</strong><br>
+Stage 1 (Performing) → 12-month ECL<br>
+Stage 2 (Significant Increase in Credit Risk) → Lifetime ECL<br>
+Stage 3 (Credit-impaired) → Lifetime ECL + Interest from Net Carrying Amount
+</div>
+
+<p><strong>1. คำนวณ ECL แต่ละ Stage:</strong></p>
+
+<p><em>Stage 1 (สิ้นปี 25x1):</em></p>
+<p>12-month ECL = PD × LGD × EAD = 2% × 50% × 10,000,000 = <strong>100,000 บาท</strong></p>
+
+<p><em>Stage 2 (สิ้นปี 25x2):</em></p>
+<p>Lifetime ECL = PD ตลอดอายุ × LGD × EAD = 15% × 50% × 10,000,000 = <strong>750,000 บาท</strong></p>
+
+<p><em>Stage 3 (สิ้นปี 25x3) — Credit-Impaired:</em></p>
+<p>Lifetime ECL จะคำนวณตามที่ประเมินใหม่ (เช่น 30% × 50% × 10,000,000 = 1,500,000)</p>
+
+<p><strong>2. บันทึกบัญชี ECL:</strong></p>
+
+<p><em>สิ้นปี 25x1 (Stage 1):</em></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>ขาดทุนจาก ECL (P/L)</td><td>100,000</td><td></td></tr>
+<tr><td>ค่าเผื่อ ECL (Loss Allowance)</td><td></td><td>100,000</td></tr>
+</table>
+
+<p><em>สิ้นปี 25x2 (Stage 2 - เพิ่ม):</em></p>
+<p>เพิ่ม Loss Allowance จาก 100,000 → 750,000 = ปรับเพิ่ม 650,000</p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>ขาดทุนจาก ECL (P/L)</td><td>650,000</td><td></td></tr>
+<tr><td>ค่าเผื่อ ECL</td><td></td><td>650,000</td></tr>
+</table>
+
+<p><strong>3. การคำนวณดอกเบี้ยรับใน Stage 3:</strong></p>
+
+<div class="key-concept">
+ในขณะ Stage 1 และ 2: คำนวณดอกเบี้ยจาก <strong>Gross Carrying Amount</strong> (ยอดเงินกู้ก่อนหัก ECL)<br>
+ในขณะ Stage 3: คำนวณดอกเบี้ยจาก <strong>Net Carrying Amount</strong> (ยอดเงินกู้ − ECL Allowance)
+</div>
+
+<p><em>ตัวอย่าง Stage 3 (สิ้นปี 25x3):</em></p>
+<p>Gross = 10,000,000 | ECL Allowance = 1,500,000 | Net = 8,500,000</p>
+<p>ดอกเบี้ยรับ = 8,500,000 × 8% = 680,000 บาท (ไม่ใช่ 10,000,000 × 8% = 800,000)</p>
+
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>เงินสด/ลูกหนี้ดอกเบี้ย</td><td>680,000</td><td></td></tr>
+<tr><td>รายได้ดอกเบี้ย</td><td></td><td>680,000</td></tr>
+</table>
+
+<div class="key-concept">
+<strong>สรุปองค์ประกอบ ECL:</strong><br>
+ECL = PD (Probability of Default) × LGD (Loss Given Default) × EAD (Exposure at Default)<br>
+หาก PD × LGD เป็น Lifetime — ใช้ Lifetime ECL<br>
+หาก PD × LGD เป็น 12-month — ใช้ 12-month ECL<br>
+ทุก Stage วัด LGD และ EAD เหมือนกัน — ต่างที่ PD horizon
+</div>
+`
+  },
+
+  // ===== TAS 12 - Income Taxes =====
+  {
+    chap: 9,
+    num: 1,
+    ref: "AC1 1/2568 ข้อ 1.2",
+    title: "TAS 12 — Deferred Tax Asset/Liability + การคำนวณ",
+    body: `บริษัท ก มีข้อมูลทางบัญชี ณ 31 ธ.ค. 25x1:
+
+รายการที่ทำให้เกิดผลต่างชั่วคราว:
+• อุปกรณ์: Carrying Amount 2,000,000, Tax Base 1,400,000
+• ค่าเผื่อหนี้สงสัยจะสูญ: Carrying Amount (500,000), Tax Base 0
+• สินค้าคงเหลือ (Write-down): Carrying 800,000, Tax Base 900,000
+• ประมาณการหนี้สิน (Provision): Carrying 600,000, Tax Base 0
+• Revaluation Surplus: PPE มูลค่าเพิ่ม 1,000,000 ใน OCI
+
+อัตราภาษี 20% (ในงวดที่คาดว่าจะ Reverse)
+
+ให้ทำ:
+1. คำนวณ Temporary Difference แต่ละรายการ
+2. ระบุเป็น DTA หรือ DTL
+3. คำนวณยอดรวม DTA, DTL
+4. ผลกระทบใน P/L vs OCI`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ</h4>
+
+<div class="key-concept">
+<strong>หลัก:</strong><br>
+สินทรัพย์: CA > TB → Taxable TD → DTL | CA < TB → Deductible TD → DTA<br>
+หนี้สิน: CA > TB → Deductible TD → DTA | CA < TB → Taxable TD → DTL
+</div>
+
+<p><strong>1. คำนวณ Temporary Difference:</strong></p>
+<table>
+<tr><th>รายการ</th><th>CA</th><th>TB</th><th>TD</th><th>ประเภท</th></tr>
+<tr><td>อุปกรณ์</td><td>2,000,000</td><td>1,400,000</td><td>600,000</td><td>Taxable → DTL</td></tr>
+<tr><td>ค่าเผื่อหนี้สงสัย (Contra)</td><td>(500,000)</td><td>0</td><td>500,000</td><td>Deductible → DTA</td></tr>
+<tr><td>สินค้าคงเหลือ Write-down</td><td>800,000</td><td>900,000</td><td>100,000</td><td>Deductible → DTA</td></tr>
+<tr><td>Provision (หนี้สิน)</td><td>600,000</td><td>0</td><td>600,000</td><td>Deductible → DTA</td></tr>
+<tr><td>Revaluation Surplus (PPE เพิ่ม)</td><td>1,000,000</td><td>0</td><td>1,000,000</td><td>Taxable → DTL (OCI)</td></tr>
+</table>
+
+<p><strong>2. ระบุ DTA/DTL:</strong></p>
+<table>
+<tr><th>รายการ</th><th>TD</th><th>Tax 20%</th><th>DTA</th><th>DTL</th></tr>
+<tr><td>อุปกรณ์</td><td>600,000</td><td>120,000</td><td></td><td>120,000</td></tr>
+<tr><td>ค่าเผื่อหนี้สงสัย</td><td>500,000</td><td>100,000</td><td>100,000</td><td></td></tr>
+<tr><td>สินค้า Write-down</td><td>100,000</td><td>20,000</td><td>20,000</td><td></td></tr>
+<tr><td>Provision</td><td>600,000</td><td>120,000</td><td>120,000</td><td></td></tr>
+<tr><td>Revaluation</td><td>1,000,000</td><td>200,000</td><td></td><td>200,000</td></tr>
+<tr><th>รวม</th><th></th><th></th><th>240,000</th><th>320,000</th></tr>
+</table>
+
+<p><strong>3. สรุปยอด:</strong></p>
+<p>DTA = 240,000 บาท | DTL = 320,000 บาท</p>
+<p>Net DTL = 80,000 บาท (แสดงสุทธิเมื่อมีสิทธิหักกลบ)</p>
+
+<p><strong>4. ผลกระทบใน P/L vs OCI:</strong></p>
+<table>
+<tr><th>รายการ</th><th>P/L</th><th>OCI</th></tr>
+<tr><td>DTL — อุปกรณ์ (Dr. Tax Expense)</td><td>120,000</td><td></td></tr>
+<tr><td>DTA — หนี้สงสัย (Cr. Tax Expense)</td><td>(100,000)</td><td></td></tr>
+<tr><td>DTA — สินค้า (Cr. Tax Expense)</td><td>(20,000)</td><td></td></tr>
+<tr><td>DTA — Provision (Cr. Tax Expense)</td><td>(120,000)</td><td></td></tr>
+<tr><td>DTL — Revaluation (Dr. OCI Tax)</td><td></td><td>200,000</td></tr>
+<tr><th>รวม</th><th>(120,000)</th><th>200,000</th></tr>
+</table>
+
+<p><strong>บันทึกบัญชี:</strong></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>Deferred Tax Asset</td><td>240,000</td><td></td></tr>
+<tr><td>Tax Expense — P/L (Net Benefit)</td><td></td><td>120,000</td></tr>
+<tr><td>Tax Expense — OCI (Revaluation)</td><td>200,000</td><td></td></tr>
+<tr><td>Deferred Tax Liability</td><td></td><td>320,000</td></tr>
+</table>
+
+<div class="key-concept">
+<strong>หลักสำคัญ:</strong><br>
+• Tax ที่เกี่ยวกับรายการใน OCI → รับรู้ใน OCI ด้วย (Revaluation Surplus, FVOCI, Cash Flow Hedge)<br>
+• Tax ที่เกี่ยวกับรายการใน Equity → รับรู้ใน Equity<br>
+• DTA จาก Tax Losses → รับรู้เฉพาะที่ Probable จะใช้ในอนาคต<br>
+• ห้ามคิดลด (Discount) DTA/DTL
+</div>
+`
+  },
+
+  // ===== TAS 19 =====
+  {
+    chap: 10,
+    num: 1,
+    ref: "AC1 1/2568 ข้อ 1",
+    title: "TAS 19 — Defined Benefit Plan (Pension)",
+    body: `บริษัท ก มี Defined Benefit Plan ข้อมูลปี 25x1:
+
+ยอดต้นปี:
+• Present Value of DBO: 8,000,000 บาท
+• Fair Value of Plan Assets: 7,500,000 บาท
+• Net DB Liability: 500,000 บาท
+
+รายการระหว่างปี:
+• Current Service Cost: 600,000 บาท
+• Past Service Cost (จาก Amendment): 200,000 บาท
+• Discount Rate ต้นปี: 5%
+• Benefits Paid ในระหว่างปี: 300,000 บาท (จ่ายจาก Plan)
+• Contributions ที่กิจการจ่ายเข้า Plan: 700,000 บาท
+• Expected Return on Plan Assets: 5% (เท่ากับ Discount Rate)
+
+ยอดสิ้นปี (ประเมินใหม่):
+• PV of DBO: 9,200,000 บาท
+• FV of Plan Assets: 8,200,000 บาท
+
+ให้ทำ:
+1. คำนวณ Net Interest
+2. คำนวณ Actuarial G/L บน DBO
+3. คำนวณ Return on Plan Assets ส่วนที่เกินคาดการณ์
+4. คำนวณ Net DB Liability สิ้นปี
+5. ผลกระทบ P/L vs OCI`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ</h4>
+
+<div class="key-concept">
+<strong>TAS 19 — 3 องค์ประกอบของ DB Plan:</strong><br>
+1. Service Cost (P/L) — Current + Past + Settlement<br>
+2. Net Interest (P/L) — Net DB Liability × Discount Rate<br>
+3. Remeasurements (OCI) — Actuarial G/L + Return on Plan Assets ส่วนเกินดอกเบี้ย
+</div>
+
+<p><strong>1. Net Interest:</strong></p>
+<p>Net Interest = Net DB Liability ต้นปี × Discount Rate</p>
+<p>= 500,000 × 5% = <strong>25,000 บาท (Expense ใน P/L)</strong></p>
+
+<p><em>หรือคำนวณแยก:</em></p>
+<p>Interest on DBO = 8,000,000 × 5% = 400,000 (Expense)</p>
+<p>Interest on Plan Assets = 7,500,000 × 5% = 375,000 (Income)</p>
+<p>Net Interest = 25,000 บาท (Expense)</p>
+
+<p><strong>2. DBO Roll-forward:</strong></p>
+<table>
+<tr><th>รายการ</th><th>จำนวน</th></tr>
+<tr><td>DBO ต้นปี</td><td>8,000,000</td></tr>
+<tr><td>+ Current Service Cost</td><td>600,000</td></tr>
+<tr><td>+ Past Service Cost</td><td>200,000</td></tr>
+<tr><td>+ Interest on DBO</td><td>400,000</td></tr>
+<tr><td>− Benefits Paid</td><td>(300,000)</td></tr>
+<tr><th>DBO คาดการณ์สิ้นปี</th><th>8,900,000</th></tr>
+<tr><td>DBO จริงสิ้นปี</td><td>9,200,000</td></tr>
+<tr><th>Actuarial Loss (OCI)</th><th>300,000</th></tr>
+</table>
+
+<p><strong>3. Plan Assets Roll-forward:</strong></p>
+<table>
+<tr><th>รายการ</th><th>จำนวน</th></tr>
+<tr><td>Plan Assets ต้นปี</td><td>7,500,000</td></tr>
+<tr><td>+ Interest Income (5%)</td><td>375,000</td></tr>
+<tr><td>+ Contributions</td><td>700,000</td></tr>
+<tr><td>− Benefits Paid</td><td>(300,000)</td></tr>
+<tr><th>Plan Assets คาดการณ์สิ้นปี</th><th>8,275,000</th></tr>
+<tr><td>Plan Assets จริงสิ้นปี</td><td>8,200,000</td></tr>
+<tr><th>Return Lower than Expected (OCI Loss)</th><th>(75,000)</th></tr>
+</table>
+
+<p><strong>4. Net DB Liability สิ้นปี:</strong></p>
+<p>= DBO 9,200,000 − Plan Assets 8,200,000 = <strong>1,000,000 บาท</strong></p>
+
+<p><strong>5. ผลกระทบใน P/L vs OCI:</strong></p>
+<table>
+<tr><th>รายการ</th><th>P/L</th><th>OCI</th></tr>
+<tr><td>Current Service Cost</td><td>600,000</td><td></td></tr>
+<tr><td>Past Service Cost</td><td>200,000</td><td></td></tr>
+<tr><td>Net Interest</td><td>25,000</td><td></td></tr>
+<tr><td>Actuarial Loss on DBO</td><td></td><td>300,000</td></tr>
+<tr><td>Loss on Plan Assets (Lower Return)</td><td></td><td>75,000</td></tr>
+<tr><th>รวม</th><th>825,000</th><th>375,000</th></tr>
+</table>
+
+<p><strong>บันทึกบัญชี:</strong></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>ค่าใช้จ่ายผลประโยชน์พนักงาน (P/L)</td><td>825,000</td><td></td></tr>
+<tr><td>Remeasurement Loss (OCI)</td><td>375,000</td><td></td></tr>
+<tr><td>Net DB Liability (เพิ่มขึ้น)</td><td></td><td>500,000</td></tr>
+<tr><td>เงินสด (Contributions)</td><td></td><td>700,000</td></tr>
+</table>
+
+<div class="key-concept">
+<strong>หลักสำคัญ:</strong><br>
+• Service Cost + Net Interest → P/L<br>
+• Remeasurements (Actuarial G/L + Return Difference) → OCI (ไม่ Reclassify เข้า P/L)<br>
+• Contribution = เงินที่กิจการจ่ายเข้า Plan — ลด Liability โดยตรง<br>
+• Benefits Paid = จ่ายให้พนักงาน — ลดทั้ง DBO และ Plan Assets เท่ากัน
+</div>
+`
+  },
+
+  // ===== TAS 37 =====
+  {
+    chap: 11,
+    num: 1,
+    ref: "AC1 1/2568 ข้อ 1",
+    title: "TAS 37 — Provision + Onerous Contract + Contingent Liability",
+    body: `บริษัท ก พบเหตุการณ์ในปี 25x1:
+
+(1) คดีฟ้องร้องจากลูกค้า: ทนายแจ้งว่า Probable (75%) จะแพ้ คาดว่าจะจ่ายชดเชย 5,000,000 บาท
+
+(2) สัญญาซื้อสินค้า: ทำสัญญาซื้อวัตถุดิบ 1,000,000 หน่วย ราคา 100 บาท/หน่วย ราคาตลาดปัจจุบัน 80 บาท/หน่วย — ต้องซื้อตามสัญญาภายใน 6 เดือน
+
+(3) การรับประกันสินค้า: ขายสินค้าได้ 10,000 หน่วย ในปี 25x1 คาดว่า 5% จะมีปัญหา ต้นทุนการซ่อมเฉลี่ย 500 บาท/หน่วย
+
+(4) เหตุการณ์ผลข้างเคียงจากผลิตภัณฑ์: Possible (40%) จะถูกฟ้องร้อง คาดผล 3,000,000 บาท
+
+(5) คดีฟ้องร้องคู่ค้า: บริษัทเป็นผู้ฟ้อง ทนายคาดว่า Virtually Certain (95%) จะชนะ ได้รับ 2,000,000 บาท
+
+ให้ทำ:
+1. จำแนกเป็น Provision, Contingent Liability, Contingent Asset
+2. คำนวณยอดที่ต้องบันทึก
+3. บันทึกบัญชี`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ</h4>
+
+<div class="key-concept">
+<strong>TAS 37 — เกณฑ์การรับรู้:</strong><br>
+• Probable (>50%) + วัดได้ + Present Obligation → <strong>Provision</strong> (รับรู้)<br>
+• Possible + Reliable Estimate → <strong>Contingent Liability</strong> (เปิดเผยในหมายเหตุ)<br>
+• Remote (<10%) → ไม่ทำอะไร<br>
+• Virtually Certain Inflow → <strong>Contingent Asset</strong> (รับรู้เป็นสินทรัพย์)<br>
+• Probable Inflow → เปิดเผยใน Contingent Asset
+</div>
+
+<p><strong>1. จำแนกแต่ละเหตุการณ์:</strong></p>
+<table>
+<tr><th>เหตุการณ์</th><th>ประเภท</th><th>การปฏิบัติ</th></tr>
+<tr><td>(1) คดีฟ้อง 75%</td><td><strong>Provision</strong></td><td>รับรู้ 5,000,000</td></tr>
+<tr><td>(2) สัญญาขาดทุน</td><td><strong>Onerous Contract</strong></td><td>รับรู้ 20,000,000</td></tr>
+<tr><td>(3) Warranty</td><td><strong>Provision</strong></td><td>รับรู้ 250,000</td></tr>
+<tr><td>(4) ฟ้องผลิตภัณฑ์ 40%</td><td><strong>Contingent Liability</strong></td><td>เปิดเผยในหมายเหตุ</td></tr>
+<tr><td>(5) ชนะคดี 95%</td><td><strong>Contingent Asset (Virtually Certain)</strong></td><td>รับรู้ 2,000,000</td></tr>
+</table>
+
+<p><strong>2. คำนวณยอดที่บันทึก:</strong></p>
+
+<p><em>(1) Provision คดีฟ้อง:</em> 5,000,000 บาท (Best Estimate)</p>
+
+<p><em>(2) Onerous Contract:</em></p>
+<p>ขาดทุนสุทธิ = (100 − 80) × 1,000,000 = 20,000,000 บาท</p>
+
+<p><em>(3) Warranty Provision:</em></p>
+<p>หน่วยที่คาดว่าจะมีปัญหา = 10,000 × 5% = 500 หน่วย</p>
+<p>ต้นทุน = 500 × 500 = 250,000 บาท</p>
+
+<p><em>(4) Contingent Liability:</em> เปิดเผยในหมายเหตุ ไม่บันทึก</p>
+
+<p><em>(5) Contingent Asset:</em> 2,000,000 บาท (Virtually Certain)</p>
+
+<p><strong>3. บันทึกบัญชี:</strong></p>
+
+<p><em>คดีฟ้อง:</em></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>ขาดทุนจากคดีฟ้อง (P/L)</td><td>5,000,000</td><td></td></tr>
+<tr><td>ประมาณการหนี้สิน — คดีฟ้อง</td><td></td><td>5,000,000</td></tr>
+</table>
+
+<p><em>Onerous Contract:</em></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>ขาดทุนจากสัญญาขาดทุน (P/L)</td><td>20,000,000</td><td></td></tr>
+<tr><td>ประมาณการหนี้สิน — Onerous Contract</td><td></td><td>20,000,000</td></tr>
+</table>
+
+<p><em>Warranty:</em></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>ค่ารับประกันสินค้า (P/L)</td><td>250,000</td><td></td></tr>
+<tr><td>ประมาณการหนี้สิน — รับประกัน</td><td></td><td>250,000</td></tr>
+</table>
+
+<p><em>Contingent Asset (ชนะคดี):</em></p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>ลูกหนี้จากคดี</td><td>2,000,000</td><td></td></tr>
+<tr><td>รายได้จากคดี (P/L)</td><td></td><td>2,000,000</td></tr>
+</table>
+
+<div class="key-concept">
+<strong>เกณฑ์ความน่าจะเป็น (TAS 37):</strong><br>
+• Virtually Certain: >95%<br>
+• Probable: >50%<br>
+• Possible: 5-50%<br>
+• Remote: <5%
+</div>
+`
+  },
+
+  // ===== TFRS 10 =====
+  {
+    chap: 12,
+    num: 1,
+    ref: "AC1 ตัวอย่าง งบรวม",
+    title: "TFRS 10 — งบการเงินรวม + ตัด Unrealized Profit",
+    body: `บริษัท P ถือหุ้น S 80% มูลค่าเงินลงทุน 5,000,000 บาท ณ 1 ม.ค. 25x1
+FV สินทรัพย์สุทธิ S = 5,500,000 บาท (ใช้ Full Goodwill)
+FV NCI = 1,300,000 บาท
+
+ในระหว่างปี 25x1:
+• S ขายสินค้าให้ P 1,000,000 บาท กำไรขั้นต้น 25% ขายแล้ว ณ สิ้นปียังคงเหลือใน P 200,000 บาท
+• P ขายเครื่องจักรให้ S ราคา 800,000 บาท (Carrying ของ P = 600,000) อายุการใช้งานคงเหลือ 4 ปี
+
+ผลการดำเนินงานปี 25x1:
+• P: กำไรสุทธิ 3,000,000 บาท
+• S: กำไรสุทธิ 1,500,000 บาท
+
+ให้ทำ:
+1. คำนวณ Goodwill (Full vs Partial)
+2. ตัด Unrealized Profit ในสินค้าคงเหลือ
+3. ตัด Unrealized Profit ในเครื่องจักร
+4. คำนวณกำไรสุทธิที่จัดสรรให้บริษัทแม่ vs NCI`,
+    solution: `
+<h4>🎯 แนวทางคำตอบ</h4>
+
+<p><strong>1. Goodwill — Full Method:</strong></p>
+<table>
+<tr><th>รายการ</th><th>จำนวน</th></tr>
+<tr><td>Consideration (สำหรับ 80%)</td><td>5,000,000</td></tr>
+<tr><td>+ FV NCI (20%)</td><td>1,300,000</td></tr>
+<tr><th>Total</th><th>6,300,000</th></tr>
+<tr><td>− FV สินทรัพย์สุทธิ</td><td>(5,500,000)</td></tr>
+<tr><th>Full Goodwill</th><th>800,000</th></tr>
+</table>
+
+<p><em>เปรียบเทียบ Partial Goodwill:</em> 5,000,000 − (80% × 5,500,000) = 5,000,000 − 4,400,000 = 600,000 บาท</p>
+
+<p><strong>2. Unrealized Profit ในสินค้าคงเหลือ (S → P, Upstream):</strong></p>
+<p>กำไรขั้นต้น = 25% × 200,000 (สินค้าคงเหลือ) = <strong>50,000 บาท</strong></p>
+<p>ตัดออกในการรวม:</p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>รายได้ขาย (S)</td><td>1,000,000</td><td></td></tr>
+<tr><td>ต้นทุนสินค้าขาย (S)</td><td></td><td>950,000</td></tr>
+<tr><td>สินค้าคงเหลือ (P)</td><td></td><td>50,000</td></tr>
+</table>
+<p>เนื่องจาก Upstream (S→P) → กระทบทั้ง Parent และ NCI ตามสัดส่วน</p>
+
+<p><strong>3. Unrealized Profit ในเครื่องจักร (P → S, Downstream):</strong></p>
+<p>กำไรจากการขาย = 800,000 − 600,000 = 200,000 บาท</p>
+<p>ค่าเสื่อมราคาปีแรก (S คิดบนราคา 800,000): 800,000 ÷ 4 = 200,000</p>
+<p>ค่าเสื่อมที่ควรเป็น (จาก Carrying 600,000): 600,000 ÷ 4 = 150,000</p>
+<p>กำไรที่ Realize ในปีแรก = 50,000 (ค่าเสื่อมส่วนเกิน)</p>
+<p>Unrealized Profit คงเหลือ = 200,000 − 50,000 = <strong>150,000 บาท</strong></p>
+
+<p>ตัดออก:</p>
+<table>
+<tr><th>รายการ</th><th>Dr.</th><th>Cr.</th></tr>
+<tr><td>กำไรจากการขายเครื่องจักร (P)</td><td>200,000</td><td></td></tr>
+<tr><td>เครื่องจักร (S)</td><td></td><td>200,000</td></tr>
+<tr><td>ค่าเสื่อมสะสมเครื่องจักร (S)</td><td>50,000</td><td></td></tr>
+<tr><td>ค่าเสื่อมราคา (S)</td><td></td><td>50,000</td></tr>
+</table>
+<p>เนื่องจาก Downstream (P→S) → กระทบเฉพาะ Parent</p>
+
+<p><strong>4. คำนวณกำไรสุทธิรวมและจัดสรร:</strong></p>
+<table>
+<tr><th>รายการ</th><th>Parent (P)</th><th>S</th></tr>
+<tr><td>กำไรสุทธิเริ่ม</td><td>3,000,000</td><td>1,500,000</td></tr>
+<tr><td>− Downstream Unrealized (เครื่อง)</td><td>(150,000)</td><td></td></tr>
+<tr><td>− Upstream Unrealized (สินค้า)</td><td></td><td>(50,000)</td></tr>
+<tr><th>กำไรปรับแล้ว</th><th>2,850,000</th><th>1,450,000</th></tr>
+</table>
+
+<p><em>การจัดสรรกำไรของ S:</em></p>
+<table>
+<tr><th>ผู้รับ</th><th>% Share</th><th>จำนวน</th></tr>
+<tr><td>Parent (80%)</td><td>80%</td><td>1,160,000</td></tr>
+<tr><td>NCI (20%)</td><td>20%</td><td>290,000</td></tr>
+<tr><th>รวม S</th><th>100%</th><th>1,450,000</th></tr>
+</table>
+
+<p><strong>กำไรสุทธิในงบรวม:</strong></p>
+<table>
+<tr><th>รายการ</th><th>จำนวน</th></tr>
+<tr><td>Parent กำไรปรับแล้ว</td><td>2,850,000</td></tr>
+<tr><td>S Share ของ Parent</td><td>1,160,000</td></tr>
+<tr><th>กำไรของผู้ถือหุ้นบริษัทแม่</th><th>4,010,000</th></tr>
+<tr><td>NCI Share</td><td>290,000</td></tr>
+<tr><th>กำไรสุทธิรวม</th><th>4,300,000</th></tr>
+</table>
+
+<div class="key-concept">
+<strong>หลักสำคัญ:</strong><br>
+• Upstream (Sub → Parent): Unrealized Profit ตัดในผลของ Sub — กระทบ NCI ตามสัดส่วน<br>
+• Downstream (Parent → Sub): Unrealized Profit ตัดในผลของ Parent — ไม่กระทบ NCI<br>
+• Inventory Profit ทั้งหมดเป็น Unrealized ถ้ายังไม่ขายออก<br>
+• PPE Unrealized Profit ลดลงตามค่าเสื่อมราคา (Realize ทีละน้อย)
+</div>
+`
+  }
+];
+
+const CHAPTERS = [
+  {name: "บท: TFRS 3 - การรวมธุรกิจ", idx: 0},
+  {name: "บท: TAS 16 - PPE", idx: 1},
+  {name: "บท: TFRS 16 - สัญญาเช่า", idx: 2},
+  {name: "บท: TAS 2 - สินค้าคงเหลือ", idx: 3},
+  {name: "บท: TAS 40 - Investment Property", idx: 4},
+  {name: "บท: TAS 23 - ต้นทุนการกู้ยืม", idx: 5},
+  {name: "บท: TAS 38 - สินทรัพย์ไม่มีตัวตน", idx: 6},
+  {name: "บท: TAS 36 - การด้อยค่า", idx: 7},
+  {name: "บท: TFRS 9 - เครื่องมือทางการเงิน", idx: 8},
+  {name: "บท: TAS 12 - ภาษีเงินได้", idx: 9},
+  {name: "บท: TAS 19 - ผลประโยชน์พนักงาน", idx: 10},
+  {name: "บท: TAS 37 - ประมาณการหนี้สิน", idx: 11},
+  {name: "บท: TFRS 10 - งบการเงินรวม", idx: 12}
+];
+
+let currentChap = 0;
+
+function render() {
+  const area = document.getElementById('problemArea');
+  area.innerHTML = '';
+  const problems = PROBLEMS.filter(p => p.chap === currentChap);
+
+  const title = document.createElement('div');
+  title.className = 'chapter-title';
+  title.textContent = CHAPTERS[currentChap].name + ` (${problems.length} ข้อ)`;
+  area.appendChild(title);
+
+  problems.forEach((p, i) => {
+    const div = document.createElement('div');
+    div.className = 'problem';
+    div.dataset.idx = i;
+    div.innerHTML = `
+      <div class="problem-head">
+        <span class="problem-num">${p.num}.</span>
+        <span class="problem-title">${escapeHtml(p.title)}</span>
+        <span class="problem-ref">${escapeHtml(p.ref)}</span>
+      </div>
+      <div class="problem-body">${escapeHtml(p.body)}</div>
+      <button class="show-answer" onclick="toggleSolution(this)">▼ ดูเฉลย</button>
+      <div class="solution">${p.solution}</div>
+    `;
+    area.appendChild(div);
+  });
+
+  document.getElementById('problemCount').textContent = PROBLEMS.length;
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function escapeHtml(s) {
+  if (!s) return '';
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function toggleSolution(btn) {
+  const sol = btn.nextElementSibling;
+  if (sol.classList.contains('shown')) {
+    sol.classList.remove('shown');
+    btn.textContent = '▼ ดูเฉลย';
+  } else {
+    sol.classList.add('shown');
+    btn.textContent = '▲ ซ่อนเฉลย';
+  }
+}
+
+function toggleAll(show) {
+  document.querySelectorAll('.solution').forEach(sol => {
+    if (show) sol.classList.add('shown');
+    else sol.classList.remove('shown');
+  });
+  document.querySelectorAll('.show-answer').forEach(btn => {
+    btn.textContent = show ? '▲ ซ่อนเฉลย' : '▼ ดูเฉลย';
+  });
+}
+
+function gotoChapter(idx) {
+  currentChap = parseInt(idx) || 0;
+  render();
+}
+
+document.addEventListener('DOMContentLoaded', render);
+</script>
+</body>
+</html>

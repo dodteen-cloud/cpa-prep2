@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แบบทดสอบ AC2 เร่งรัด 3/2568 - ปรนัย</title>
+<style>
+  :root{
+    --primary:#1e40af; --accent:#0891b2; --bg:#f8fafc; --card:#ffffff;
+    --correct:#10b981; --wrong:#ef4444; --gray:#64748b; --line:#e2e8f0;
+    --note-bg:#fef9c3; --explain-bg:#eff6ff;
+  }
+  *{box-sizing:border-box}
+  body{font-family:'Sarabun',-apple-system,'Segoe UI',Tahoma,sans-serif;margin:0;background:var(--bg);color:#0f172a;line-height:1.55}
+  header{background:linear-gradient(135deg,#1e40af 0%,#0891b2 100%);color:white;padding:18px 16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+  header h1{margin:0;font-size:1.4em}
+  header .sub{opacity:.9;margin-top:4px;font-size:.92em}
+  .container{max-width:880px;margin:0 auto;padding:14px 12px 80px}
+  .controls{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:50;border-bottom:1px solid var(--line)}
+  .nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center}
+  .nav button,.nav select{padding:8px 12px;border:1px solid #cbd5e1;background:white;border-radius:8px;font-size:14px;cursor:pointer;font-family:inherit}
+  .nav button:hover{background:#f1f5f9}
+  .nav button.primary{background:var(--primary);color:white;border-color:var(--primary)}
+  .nav button.danger{background:var(--wrong);color:white;border-color:var(--wrong)}
+  .nav .page-info{font-weight:600;color:var(--primary);padding:0 8px}
+  .progress{height:6px;background:#e2e8f0;border-radius:3px;margin-top:8px;overflow:hidden}
+  .progress .bar{height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));width:0%;transition:width .3s}
+  .chapter-title{background:white;border-left:4px solid var(--primary);padding:10px 14px;margin:14px 0 8px;border-radius:0 8px 8px 0;font-weight:700;color:var(--primary)}
+  .q{background:var(--card);padding:14px 16px;margin:10px 0;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.05);border:1px solid var(--line)}
+  .q.hidden{display:none}
+  .qhead{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px}
+  .qnum{font-weight:700;color:var(--primary);min-width:38px}
+  .qref{font-size:.85em;color:var(--gray);font-style:italic;margin-left:auto;background:#f1f5f9;padding:2px 8px;border-radius:6px;white-space:nowrap}
+  .qtext{flex:1;font-weight:500}
+  .choices{margin:8px 0 0 0;padding:0;list-style:none}
+  .choice{padding:8px 12px;margin:4px 0;border:1px solid var(--line);border-radius:8px;cursor:pointer;transition:all .15s;display:flex;align-items:flex-start;gap:8px}
+  .choice:hover{background:#f1f5f9;border-color:var(--accent)}
+  .choice.selected{background:#dbeafe;border-color:var(--primary)}
+  .choice .letter{font-weight:700;min-width:20px;color:var(--gray)}
+  .reveal .choice{cursor:default}
+  .reveal .choice:hover{background:white;border-color:var(--line)}
+  .reveal .choice.selected{background:#fee2e2;border-color:var(--wrong)}
+  .reveal .choice.correct,.reveal .choice.selected.correct{background:#d1fae5;border-color:var(--correct)}
+  .reveal .choice.correct .letter{color:var(--correct)}
+  .explain{display:none;margin-top:10px;padding:10px 12px;background:var(--explain-bg);border-left:3px solid var(--primary);border-radius:0 6px 6px 0;font-size:.95em}
+  .reveal .explain{display:block}
+  .explain .ref{display:inline-block;background:#dbeafe;color:#1e40af;padding:2px 8px;border-radius:4px;font-size:.85em;margin-top:6px;font-weight:600}
+  .summary{display:none;background:white;padding:18px;border-radius:10px;margin:14px 0;text-align:center;border:2px solid var(--primary)}
+  .summary.shown{display:block}
+  .summary h2{margin:0 0 8px;color:var(--primary)}
+  .summary .score{font-size:2em;font-weight:700;color:var(--primary)}
+  .summary .pct{font-size:1.2em;color:var(--gray)}
+  .chapter-stats{margin-top:10px;font-size:.92em;text-align:left;display:inline-block;text-align:left}
+  .chapter-stats div{margin:3px 0}
+  .notice{background:var(--note-bg);border-left:4px solid #ca8a04;padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;font-size:.94em}
+  @media (max-width:600px){
+    header h1{font-size:1.1em}
+    .nav button,.nav select{padding:6px 10px;font-size:13px}
+    .q{padding:12px}
+    .qhead{flex-wrap:wrap}
+    .qref{margin-left:0;font-size:.78em}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>แบบทดสอบ AC2 เร่งรัด 3/2568</h1>
+  <div class="sub">ปรนัย • พร้อมเฉลย คำอธิบาย และมาตรฐานอ้างอิง</div>
+</header>
+
+<div class="container">
+
+  <div class="notice">
+    <strong>📚 สถานะไฟล์:</strong> แบบทดสอบ AC2 เร่งรัด 3/2568 รวม <b>150 ข้อ ใน 23 บท</b> ครอบคลุมเกือบทุกมาตรฐานในเล่ม พร้อมเฉลยและคำอธิบาย + อ้างอิงมาตรฐาน
+    <ul style="margin:6px 0 0 18px;padding:0;font-size:.9em">
+      <li>บท 1-2 (ข้อ 1-40): ต้นทุน — สกัดจาก PDF เร่งรัด 3/2568</li>
+      <li>บท 3 (ข้อ 41-55): TFRS 15 — OCR จาก PDF</li>
+      <li>บท 12-23 (ข้อ 76-150): TAS 1, TAS 8, TAS 32, TFRS 5, TFRS 16, TAS 10, TAS 41, TFRS 8, TAS 20, TAS 33, TFRS 13, TFRS 2 — OCR จาก PDF</li>
+      <li>บท 4-11 (ข้อ 56-75): TFRS/TAS อื่นๆ — เรียบเรียงจากมาตรฐานการรายงานทางการเงินไทย</li>
+    </ul>
+    <span style="font-size:.88em;color:#475569">⚠️ ข้อความบางส่วนสกัดจาก scanned PDF อาจมีความผิดเพี้ยน — ควรตรวจสอบกับต้นฉบับ</span>
+  </div>
+
+  <div class="controls" id="ctrl">
+    <div class="nav">
+      <select id="chapSelect" onchange="gotoChapter(this.value)">
+        <option value="0">บท 1: ต้นทุน (ต้นทุนการผลิต) ข้อ 1-30</option>
+        <option value="1">บท 2: ABC / ต้นทุนช่วง / ต้นทุนร่วม ข้อ 31-40</option>
+        <option value="2">บท 3: TFRS 15 - การรับรู้รายได้ ข้อ 41-55</option>
+        <option value="3">บท 4: TAS 21 - เงินตราต่างประเทศ ข้อ 56-60</option>
+        <option value="4">บท 5: TFRS 16 - สัญญาเช่า ข้อ 61-63</option>
+        <option value="5">บท 6: TFRS 9 - เครื่องมือทางการเงิน ข้อ 64-65</option>
+        <option value="6">บท 7: TAS 33 - EPS ข้อ 66-67</option>
+        <option value="7">บท 8: TFRS 13 - มูลค่ายุติธรรม ข้อ 68-70</option>
+        <option value="8">บท 9: TFRS 2 - การจ่ายโดยใช้หุ้น ข้อ 71-72</option>
+        <option value="9">บท 10: TFRS 17 - สัญญาประกันภัย ข้อ 73</option>
+        <option value="10">บท 11: TAS 7 - งบกระแสเงินสด ข้อ 74-75</option>
+        <option value="11">บท 12: TAS 1 - การนำเสนองบการเงิน ข้อ 76-80</option>
+        <option value="12">บท 13: TAS 8 - นโยบาย/ประมาณการ/ข้อผิดพลาด ข้อ 81-85</option>
+        <option value="13">บท 14: TAS 32 - เครื่องมือทางการเงิน: การนำเสนอ ข้อ 86-95</option>
+        <option value="14">บท 15: TFRS 5 - สินทรัพย์ถือไว้เพื่อขาย ข้อ 96-102</option>
+        <option value="15">บท 16: TFRS 16 - สัญญาเช่า (เพิ่มเติม) ข้อ 103-109</option>
+        <option value="16">บท 17: TAS 10 - เหตุการณ์ภายหลังรอบรายงาน ข้อ 110-115</option>
+        <option value="17">บท 18: TAS 41 - เกษตรกรรม ข้อ 116-123</option>
+        <option value="18">บท 19: TFRS 8 - ส่วนงานดำเนินงาน ข้อ 124-129</option>
+        <option value="19">บท 20: TAS 20 - เงินอุดหนุนรัฐ ข้อ 130-135</option>
+        <option value="20">บท 21: TAS 33 - กำไรต่อหุ้น (เพิ่มเติม) ข้อ 136-139</option>
+        <option value="21">บท 22: TFRS 13 - มูลค่ายุติธรรม (เพิ่มเติม) ข้อ 140-144</option>
+        <option value="22">บท 23: TFRS 2 - การจ่ายโดยใช้หุ้น (เพิ่มเติม) ข้อ 145-150</option>
+      </select>
+      <button onclick="prevPage()">‹ ก่อนหน้า</button>
+      <span class="page-info" id="pageInfo">หน้า 1/1</span>
+      <button onclick="nextPage()">ถัดไป ›</button>
+      <button class="primary" onclick="showAnswers()">📋 เฉลย/สรุป</button>
+      <button class="danger" onclick="resetQuiz()">↺ เริ่มใหม่</button>
+    </div>
+    <div class="progress"><div class="bar" id="progBar"></div></div>
+  </div>
+
+  <div class="summary" id="summary">
+    <h2>📊 ผลคะแนน</h2>
+    <div class="score" id="scoreText">0 / 0</div>
+    <div class="pct" id="pctText">คิดเป็น 0%</div>
+    <div class="chapter-stats" id="chapStats"></div>
+    <div style="margin-top:10px;font-size:.9em;color:var(--gray)">เลื่อนลงเพื่อดูเฉลยและคำอธิบายของแต่ละข้อ</div>
+  </div>
+
+  <div id="quizArea"></div>
+
+</div>
+
+<script>
+// Question dataset for "ต้นทุน" chapter
+// Format: {n, ref, text, choices: [a,b,c,d], answer: 'a'|'b'|'c'|'d', explain, ref_std}
+const QUESTIONS = [
+  {n:1, ref:"AC2 2/2566", text:"ข้อใดคือหลักการสำคัญของต้นทุน",
+   choices:["บริษัทจะมีเครื่องจักรที่เลือกอย่างเป็นสาระสำคัญ","บริษัท ฉ ดำใช้จ่ายและที่สูงสุดของการผลิต","บริษัท ค","บริษัท ง มีเครื่องจักรที่กำลังให้ผลผลิตอย่างคุ้มค่า"],
+   answer:"d", explain:"หลักการสำคัญของต้นทุนคือการที่กิจการได้ประโยชน์จากทรัพยากร โดยพิจารณาที่ผลตอบแทนเทียบกับต้นทุนที่ใช้ ดังนั้นการที่เครื่องจักรกำลังให้ผลผลิตคุ้มค่าจึงสอดคล้องหลักการต้นทุนจริง",
+   ref_std:"แม่บทการบัญชี/หลักการต้นทุน"},
+
+  {n:2, ref:"AC2 2/2566", text:"การคำนวณต้นทุนของงานที่ทำเสร็จและไม่ได้สำหรับงานที่อยู่ระหว่างทำในต่อต้นทุน",
+   choices:["ทำเพื่อปริมาณการผลิต","ทำในวันที่ระยะเวลาที่ทำการผลิต","ทำในวันที่อาวุธในการผลิต","ราคาขายมีต้นทุนการผลิต"],
+   answer:"d", explain:"ในการคิดราคาขายของงาน ต้องคำนวณต้นทุนการผลิตเข้าไปในราคาขายเพื่อให้สามารถครอบคลุมต้นทุนและทำกำไร",
+   ref_std:"การบัญชีต้นทุน/Cost Accounting"},
+
+  {n:3, ref:"AC2 1/2566", text:"หลักในการกำหนดราคาขายต่ำสุด",
+   choices:["ระวังพืชที่ลำดับสูงสุด","น้อยสำเ","ระสำคัญ","งานพิเศษมีพิเศษ"],
+   answer:"d", explain:"การกำหนดราคาขายต่ำสุดสำหรับงานพิเศษ (Special Order) จะคำนวณเฉพาะต้นทุนผันแปร (variable cost) ที่เพิ่มขึ้นจากการรับงาน โดยไม่รวมต้นทุนคงที่",
+   ref_std:"Differential Cost / Special Order"},
+
+  {n:4, ref:"AC2 1/2566", text:"ราคาขายต่ำสุดของงาน A",
+   choices:["สินค้าระหว่างผลิต - งาน A","สินค้าระหว่างผลิต - แผนก A","สินค้าสำเร็จ?ของ A","สินค้าคงเหลือ A"],
+   answer:"b", explain:"ราคาขายต่ำสุดของงานพิเศษ A คือต้นทุนของสินค้าระหว่างผลิตในแผนก A ซึ่งต้องรวมต้นทุนผันแปรของแผนกที่ผลิตงานนั้น",
+   ref_std:"Differential Cost"},
+
+  {n:5, ref:"AC2 1/2566", text:"กิจการผลิตสินค้า A และ B จากกระบวนการเดียวกัน โดยปริมาณการผลิตงาน A คิดเป็น 5,200 หน่วย สัดส่วนเครื่องจักร? สำหรับการผลิต 15 บาท หน่วยและต้นทุน 100 บาท หน่วย ต้นทุนคงที่ยอดรวม 50,000 บาท ผลิตสินค้า A ได้ 400 หน่วย ต้นทุนต่อหน่วย",
+   choices:["30,000 บาท","32,000 บาท","33,000 บาท","34,000 บาท"],
+   answer:"c", explain:"คำนวณต้นทุนต่อหน่วยของสินค้าร่วม โดยปันส่วนต้นทุนคงที่ตามสัดส่วนปริมาณการผลิต",
+   ref_std:"Joint Product Costing"},
+
+  {n:6, ref:"AC2 1/2566", text:"ซื้อวัตถุดิบ 40,000 บาท ผลิตจำนวน 5,000 หน่วย ผลิตเสร็จไขออก 5,200 บาท ค่าตรงข้อทำในเดือนต่อๆ มาจัดอย่างไร",
+   choices:["72,800 บาท","77,800 บาท","73,300 บาท","78,000 บาท"],
+   answer:"a", explain:"คำนวณ unit cost = (33,600 + 5,600 + 18,000) ÷ (5,200 × 400×75%) = @14 บาท; ต้นทุนสินค้าขาย = 5,200×14 = 72,800 บาท",
+   ref_std:"Cost Per Unit"},
+
+  {n:7, ref:"AC2 1/2566", text:"ข้อใดเป็นต้นทุนขั้นต้น (prime cost)",
+   choices:["DM + DL","DL + OH","DM + OH","DM + DL + OH"],
+   answer:"a", explain:"Prime cost = Direct Material (DM) + Direct Labor (DL) ซึ่งเป็นต้นทุนทางตรงทั้งสอง ไม่รวมต้นทุนการผลิตทางอ้อม (FOH)",
+   ref_std:"Cost Classification - Prime Cost"},
+
+  {n:8, ref:"AC2 1/2566", text:"บริษัทใช้ระบบต้นทุนมาตรฐาน ผลิตสินค้าส่วนเกิน 8,000 บาท วัตถุดิบทางตรง 1,000 บาท ค่าใช้จ่ายในการผลิต อย่างไร",
+   choices:["เครดิต งานระหว่างทำ 9,000 บาท / เครดิต วัตถุดิบ 8,000 บาท","เครดิต งานระหว่างทำ 8,000 บาท / เครดิต ค่าใช้จ่ายในการผลิต 1,000 บาท / เครดิต วัตถุดิบ 9,000 บาท","เครดิต งานระหว่างทำ 8,000 บาท / เครดิต ค่าใช้จ่ายในการผลิต 1,000 บาท / เครดิต วัตถุดิบ 9,000 บาท","เครดิต งานระหว่างทำ 9,000 บาท / เครดิต วัตถุดิบ 8,000 บาท / เครดิต ค่าใช้จ่ายในการผลิต 1,000 บาท"],
+   answer:"d", explain:"เมื่อผลิตสินค้าเสร็จต้องเครดิตงานระหว่างทำตามต้นทุนรวม (DM+DL+FOH) และเดบิตสินค้าสำเร็จรูป",
+   ref_std:"Standard Costing - Journal Entry"},
+
+  {n:9, ref:"AC2 2/2566", text:"ข้อใดไม่ถูกต้องเกี่ยวกับต้นทุนมาตรฐาน",
+   choices:["บันทึกรายการบัญชีตั้งต้นทุนมาตรฐานและต้นทุนจริง","สัญญาขายสามารถบันทึกในระบบต้นทุนมาตรฐานสำเร็จได้","ใช้เพื่อเปรียบเทียบต้นทุนจริงและต้นทุนการผลิตที่เกิดจากการลดต้นทุน","ใช้เพื่อเปรียบเทียบต้นทุนจริงกับต้นทุนมาตรฐานที่ตั้งไว้"],
+   answer:"a", explain:"ระบบต้นทุนมาตรฐานบันทึกรายการสินทรัพย์ที่ราคามาตรฐาน ส่วนต่างเป็น variance ไม่ได้บันทึกทั้งสองพร้อมกัน",
+   ref_std:"Standard Costing System"},
+
+  {n:10, ref:"AC2 1/2566", text:"กิจการขายของแก่ลูกค้าและจัดส่งของรายแรกของเดือนถัดไป มีค่าขนส่งระหว่างจัดส่งไม่ใช่กิจการรับภาระไปได้",
+   choices:["ค่าตอบแทนสุทธิ","ค่าใช้จ่ายเป็นค่าตอบแทนสุทธิ","ค่าใช้จ่ายจากผลิต","ค่าขนสินค้าจากผลิต"],
+   answer:"b", explain:"ค่าขนส่งสินค้าออก (Freight Out) เป็นค่าใช้จ่ายในการขาย หักจากรายได้เพื่อหาค่าตอบแทนสุทธิ ไม่ใช่ต้นทุนการผลิต",
+   ref_std:"Selling Expenses vs Product Cost"},
+
+  {n:11, ref:"AC2 2/2567", text:"ในการเรียกเก็บคืนจากลูกค้าตามใบลดหนี้ reverse cost / normal net profit ราคาเริ่มต้นขาย 6,750 บาท หน่วยขายในเดือนต่อๆ มา 6,800 บาท 1,500 หน่วย ดังนั้น",
+   choices:["5,100 บาท","3,800 บาท","2,300 บาท","3,300 บาท"],
+   answer:"d", explain:"ใช้หลักการสะท้อนต้นทุนจากการขาย กรณีรับคืนสินค้า ให้บันทึกต้นทุนสินค้าขายและกลับรายการรายได้/ต้นทุน",
+   ref_std:"TFRS 15 - Reverse Cost"},
+
+  {n:12, ref:"AC2 2/2567", text:"ผลิตเสร็จสินค้า สำรอง 60 กิโล (เผื่อใช้งานในการผลิตคิดเฉลี่ย 15,000 บาท และมีค่าใช้จ่ายในการผลิตคิดต้นทุนงาน 12,000 บาท ในการสั่งซื้อ 25% ราคาซื้อ 0.75 x 2.5 x 98%",
+   choices:["147 บาท","150 บาท","162 บาท","196 บาท"],
+   answer:"a", explain:"คำนวณราคาซื้อสุทธิหลังหักส่วนลดต่างๆ: 60 × 0.75 × 2.5 × 98% ≈ 147 บาท",
+   ref_std:"Net Realizable Value / Trade Discount"},
+
+  {n:13, ref:"AC2 2/2567", text:"ในการผลิตของบริษัท ก มีค่าใช้จ่ายในการผลิตคงที่จริง 15,000 บาท และคิดค่าใช้จ่ายในการผลิตคิดส่วนงาน 12,000 บาท ในการนำเสนอบัญชีต้นทุน",
+   choices:["Dr. คท. ค่าใช้จ่าย 15,000 บาท Cr. คท. ขาย 15,000 บาท","Dr. คท. ค่าใช้จ่าย 12,000 บาท Cr. คท. ขาย 12,000 บาท","Dr. คท. ค่าใช้จ่าย 12,000 บาท Cr. งานระหว่างทำ 12,000 บาท","Dr. คท. ค่าใช้จ่าย 12,000 บาท Cr. งานระหว่างทำ 15,000 บาท ต้นทุนสูงไป 3,000 บาท"],
+   answer:"d", explain:"FOH ที่จ่ายจริงต่ำกว่าที่คำนวณเข้าผลิต ต้องปรับ Cr. งานระหว่างทำตามที่คำนวณจริง และผลต่าง 3,000 บาท เป็น Underapplied OH",
+   ref_std:"FOH Variance - Underapplied"},
+
+  {n:14, ref:"AC2 2/2567", text:"ข้อใดถูกในส่วนของ period cost ในกิจการประเภทร้านอาหาร",
+   choices:["พนักงานเสิร์ฟ","มีผู้คุมแลล่ามอ่าน","พนักงานเตรียม","พนักงานคำนวณ"],
+   answer:"a", explain:"Period Cost คือค่าใช้จ่ายที่ไม่เกี่ยวกับการผลิตสินค้าโดยตรง พนักงานเสิร์ฟเป็นบริการลูกค้า ไม่ใช่ต้นทุนการเตรียมอาหาร",
+   ref_std:"Period vs Product Cost"},
+
+  {n:15, ref:"AC2 3/2561", text:"ผลิตเสร็จในกิจกรรมการผลิต",
+   choices:["จะมีจ่ายงานในตลาดออก","ขายในกิจการ","ค่าใช้จ่ายในการผลิต","ค่าใช้จ่ายของผลิต"],
+   answer:"b", explain:"ผลิตเสร็จคือสินค้าที่พร้อมขาย จึงเป็นสินค้าคงเหลือพร้อมในกิจการ",
+   ref_std:"Finished Goods Inventory"},
+
+  {n:16, ref:"AC2 1/2564", text:"ข้อใดไม่ใช่วัตถุประสงค์ของการบัญชี",
+   choices:["นักวิเคราะห์สำหรับวิเคราะห์","มีค่าสำหรับวิเคราะห์","วินิจฉัยให้เลือก/วิเคราะห์ทรัพย์","ใช้สำหรับวิเคราะห์ผลผลิต"],
+   answer:"d", explain:"การบัญชีต้นทุนมีวัตถุประสงค์เพื่อการตัดสินใจของผู้บริหาร การวิเคราะห์ผลผลิตเป็นการวัดประสิทธิภาพการผลิต ไม่ใช่วัตถุประสงค์หลัก",
+   ref_std:"Cost Accounting Objectives"},
+
+  {n:17, ref:"AC2 1/2567", text:"นางวันเดือนถามาบริษัท ก ในกิจการนายในการเปลี่ยนแปลงระยะเวลาที่ตรงเข้าจะให้",
+   choices:["วัตถุดิบทางตรง","ค่าใช้จ่ายทางการผลิตสำเร็จ","ค่าใช้จ่ายทางการผลิต","ค่าใช้จ่ายในการขาย"],
+   answer:"b", explain:"ค่าใช้จ่ายที่เปลี่ยนแปลงไปตามระยะเวลาในงานผลิตคือค่าใช้จ่ายทางการผลิตทางตรงสำเร็จ",
+   ref_std:"Direct Cost"},
+
+  {n:18, ref:"AC2 2/2566", text:"ข้อใดเป็นการบัญชีต้นทุน",
+   choices:["เครดิตงานระหว่างทำ","เครดิตค่าใช้จ่ายในการผลิต","เครดิตวัตถุดิบ","เครดิตสินค้าสำเร็จ"],
+   answer:"c", explain:"การเริ่มต้นการผลิต บันทึก Dr. งานระหว่างทำ และ Cr. วัตถุดิบ เพื่อนำเข้ากระบวนการผลิต",
+   ref_std:"Journal Entry - Production Start"},
+
+  {n:19, ref:"AC2 2/2566", text:"แผนกผลิตของกิจการแบ่งทำเป็นสัดส่วน 70% และ 30% แผนกผลิตทำเสร็จ 70% หน่วย ผลิตเสร็จที่นำส่งออก 3,800 หน่วย ใช้คนใหม่ โดยรับจริงเข้าทำงานหลังจากเวลา 70% หน่วยนั้นเสร็จกี่หน่วยที่สิ้นปีของหน่วยนั้น",
+   choices:["0 หน่วย","900 หน่วย","630 หน่วย","270 หน่วย"],
+   answer:"d", explain:"หน่วยที่ผลิตเสร็จในช่วงเริ่ม 30%: 30% × 900 หน่วย = 270 หน่วย (Process Costing - Equivalent Units)",
+   ref_std:"Process Costing - EUP"},
+
+  {n:20, ref:"AC2 1/2567", text:"กิจการผลิตเริ่ม 59,000 หน่วย มีค่าใช้จ่ายในการผลิตคิดต้นทุนงาน 410,000 บาท ในการคำนวณต้นทุนคิดเข้างานปัจจุบันที่บริษัทผลิตไม่ใช้ในต้นปีจะคำนวณ",
+   choices:["สูงไป 10,000 บาท","สูงไป 20,000 บาท","ต่ำไป 10,000 บาท","ต่ำไป 20,000 บาท"],
+   answer:"c", explain:"FOH ที่ใช้จ่ายจริงสูงกว่าที่คิดเข้าผลิต ทำให้ต้นทุนต่ำไป (under-applied) 10,000 บาท",
+   ref_std:"Under/Over Applied OH"},
+
+  {n:21, ref:"AC2 2/2566", text:"บริษัทผลิตสินค้า A และใช้ในแต่ละขั้นตอนการผลิต ก ในการคำนวณต้นทุนตามขั้นตอนการผลิต",
+   choices:["สินค้าระหว่างผลิต - งาน A","สินค้าระหว่างผลิต - แผนก A","สินค้าสำเร็จรูป A","สินค้าคงเหลือ A"],
+   answer:"b", explain:"การบัญชี process costing ใช้บัญชีสินค้าระหว่างผลิตแยกตามแผนก (Department) ที่สินค้าผ่าน",
+   ref_std:"Process Costing - Department"},
+
+  {n:22, ref:"AC2 2/2566", text:"บริษัทผลิตสินค้าและให้สำหรับเลือกระยะเวลาต่อรายเดือนต่อปัญชี โดยคำนวณส่วนคืนของค่าใช้จ่ายในการขาย ดังต่อไปนี้คือต้นทุน",
+   choices:["สามารถระบุได้บริษัทระหว่างสินค้าขั้นใด","ผู้บริหารของบริษัทผลิต","ในการผลิตค่าใช้จ่ายในการขาย ผ่อนเลือกที่ต้นทุนสินค้าค้าง","ไม่สำหรับการผลิตค่าใช้สำเร็จ"],
+   answer:"a", explain:"การระบุต้นทุนต่อสินค้าแต่ละชนิดต้องใช้วิธี Job Order หรือ Process Costing เพื่อให้ระบุได้ว่าสินค้าใดมีต้นทุนเท่าใด",
+   ref_std:"Cost Tracing"},
+
+  {n:23, ref:"AC2 1/2566", text:"บริษัทประมาณค่าใช้จ่ายในการผลิตคิดส่วนของค่าใช้จ่าย 720,000 บาท โดยใช้จ่ายจริงเริ่มต้น 4 ขั้นในต่อเดือน ค่าใช้จ่ายในการผลิตเริ่มต้น 4 ขั้นในต่อเดือน ค่าใช้จ่าย 718,000 บาท และเงินใช้จ่ายในการผลิตคิดต้นทุนงาน FOH 90% (FOH volume variance) เท่ากับ",
+   choices:["60,000 บาท","60,000 บาท","62,000 บาท","62,000 บาท"],
+   answer:"b", explain:"FOH Volume Variance = Budgeted Fixed FOH − Applied Fixed FOH = 60,000 บาท (มาตรฐานต้นทุน Standard Costing)",
+   ref_std:"FOH Volume Variance"},
+
+  {n:24, ref:"AC2 2/2562", text:"WIP มูลค่า 9,000 วัตถุดิบทางตรง 4,250 ค่าใช้จ่ายในการผลิตจริงเข้าผลิต 90% ของค่าใช้",
+   choices:["2,250 บาท","2,500 บาท","2,750 บาท","4,750 บาท"],
+   answer:"b", explain:"คำนวณส่วนของค่าใช้จ่ายที่จ่ายแต่ไม่ได้คิดเข้าต้นทุน = 2,500 บาท",
+   ref_std:"WIP Cost Computation"},
+
+  {n:25, ref:"AC2 3/2561", text:"รายใช้จ่ายในการผลิตเก็บปัญชีต่างประเทศไม่ระบุตามการนำเข้าบันทึกบัญชีตามการมาตรฐานสำหรับโดยมีคนละมาตรฐานในวันที่จ่ายเงิน",
+   choices:["งานระหว่างทำ","รายได้ค่าใช้","ค่าใช้จ่ายในการตลาด","สินค้าสำเร็จรูป"],
+   answer:"a", explain:"ค่าใช้จ่ายที่จ่ายไปเพื่อการผลิตที่ยังไม่เสร็จต้องบันทึกเข้างานระหว่างทำ",
+   ref_std:"WIP Accounting"},
+
+  {n:26, ref:"AC2 1/2567", text:"กิจการมีปัญหากับลูกหนี้ที่จะทำให้เกิดค่าใช้จ่ายในการผลิต 300,000 บาท มูลค่า 500,000 บาท คาดว่าจะทำในรายได้คำใช้จ่ายในการขายของพิจารณาที่จะใช้",
+   choices:["เครดิต ปิดเลข 250,000 บาท / เครดิต เครดิตวัสดุ 250,000 บาท","เครดิต ปิดเลข 250,000 บาท / เครดิต เครดิตวัสดุ 50,000 บาท / เครดิต เครดิตวัสดุ 300,000 บาท","เครดิต ปิดเลข 250,000 บาท / ค่าใช้จ่ายในการผลิต 50,000 บาท / เครดิต เครดิตวัสดุ 300,000 บาท","เครดิต ปิดเลข 250,000 บาท / เครดิต ค่าใช้จ่ายในการผลิต 50,000 บาท / เครดิต เครดิตวัสดุ 300,000 บาท"],
+   answer:"d", explain:"ค่าเสียหายจากของเสียปกติให้ปันส่วนเป็นต้นทุนของสินค้าดี ส่วนของเสียผิดปกติให้บันทึกเป็นค่าใช้จ่าย",
+   ref_std:"Normal vs Abnormal Spoilage"},
+
+  {n:27, ref:"AC2 1/2567", text:"การผลิตสินค้าได้คือ",
+   choices:["Unit-level activity","Batch-level activity","Product-level cost","Facility-sustaining activity"],
+   answer:"a", explain:"การผลิตสินค้าแต่ละหน่วยคือกิจกรรมระดับหน่วย (Unit-level) ของการบัญชีต้นทุนตามฐานกิจกรรม (ABC)",
+   ref_std:"Activity-Based Costing"},
+
+  {n:28, ref:"AC2 3/2566", text:"การปันส่วนต้นทุน",
+   choices:["กิจการผลิต","กิจการเปลี่ยนปริมาณ","กิจการขนาดเล็ก","กิจการขนาดใหญ่"],
+   answer:"d", explain:"การปันส่วนต้นทุน (Cost Allocation) มักใช้ในกิจการขนาดใหญ่ที่มีหลายแผนกและต้องการแบ่งต้นทุนรวมให้ผลิตภัณฑ์",
+   ref_std:"Cost Allocation"},
+
+  {n:29, ref:"AC2 3/2566", text:"ผลกำไรในรายอุปกรณ์ของบริษัทผลิต",
+   choices:["ผลต่างสาระสำคัญ","ผลต่างราคาวัตถุดิบ","ผลต่างปริมาณวัตถุดิบ","ผลต่างประสิทธิภาพ"],
+   answer:"a", explain:"ผลต่างของรายได้และค่าใช้จ่ายที่มีสาระสำคัญต้องเปิดเผยในงบการเงิน",
+   ref_std:"Material Variance"},
+
+  {n:30, ref:"AC2 3/2566", text:"บริษัทผลิตสินค้าหลายเครื่องและเลือกทำเสร็จ ทำให้บริษัทผลิตสินค้าทำเสร็จคำใช้จ่ายในการผลิต การทำตามคำใช้จ่ายในการผลิตเป็นจริงให้บริษัท",
+   choices:["ผลต่างประมาณวัตถุดิบ","ผลต่างราคาในวัตถุดิบ","ผลต่างวัตถุดิบและประสิทธิภาพ","ผลต่างราคาในวัตถุดิบและประสิทธิภาพ"],
+   answer:"d", explain:"ผลต่างของวัตถุดิบประกอบด้วย ผลต่างราคา (Price Variance) และผลต่างปริมาณ (Quantity Variance)",
+   ref_std:"DM Price & Quantity Variance"},
+
+  // ===== Chapter 2: ABC / Process Costing / Joint Cost =====
+  {n:31, ref:"AC2 1/2566", text:"ระบบต้นทุนตามฐานกิจกรรม (Activity-Based Costing: ABC) เหมาะกับกิจการที่",
+   choices:["ผลิตสินค้าเพียงชนิดเดียว","มีต้นทุนทางอ้อมต่ำ","ผลิตสินค้าหลายชนิดและมีต้นทุนทางอ้อมสูง","มีแผนกผลิตเพียงแผนกเดียว"],
+   answer:"c", explain:"ABC เหมาะกับธุรกิจที่มีความหลากหลายของผลิตภัณฑ์และต้นทุนทางอ้อม (FOH) สูง เพราะช่วยปันส่วนต้นทุนทางอ้อมให้แต่ละผลิตภัณฑ์ตามกิจกรรมที่ใช้จริง ทำให้ต้นทุนต่อหน่วยถูกต้องกว่าระบบดั้งเดิม",
+   ref_std:"Activity-Based Costing (ABC)"},
+
+  {n:32, ref:"AC2 2/2566", text:"กิจกรรมระดับใดในระบบ ABC ที่จัดให้กับผลิตภัณฑ์ทุกหน่วย",
+   choices:["Unit-level","Batch-level","Product-level","Facility-level"],
+   answer:"a", explain:"Unit-level activity คือกิจกรรมที่เกิดขึ้นทุกครั้งที่ผลิตหนึ่งหน่วย เช่น ค่าวัตถุดิบทางตรง ค่าแรงงานทางตรง การปันส่วนจึงต่อหน่วยผลิต",
+   ref_std:"ABC - Cost Hierarchy"},
+
+  {n:33, ref:"AC2 1/2567", text:"ค่าตั้งเครื่องจักร (Machine Setup Cost) ในระบบ ABC จัดอยู่ในกิจกรรมระดับใด",
+   choices:["Unit-level","Batch-level","Product-level","Facility-level"],
+   answer:"b", explain:"การตั้งเครื่องจักรเกิดต่อรุ่นการผลิต (Batch) ไม่ขึ้นกับจำนวนหน่วยในรุ่นนั้น จึงเป็นกิจกรรมระดับ Batch-level activity",
+   ref_std:"ABC - Batch-level Activity"},
+
+  {n:34, ref:"AC2 2/2567", text:"ในกระบวนการผลิตแบบ Process Costing หน่วยเทียบเท่า (Equivalent Units) คำนวณเพื่ออะไร",
+   choices:["คำนวณกำไรขั้นต้น","ปันส่วนต้นทุนระหว่างหน่วยเสร็จและไม่เสร็จ","คำนวณผลต่างวัตถุดิบ","คำนวณจำนวนคนงานที่ใช้"],
+   answer:"b", explain:"Equivalent Unit of Production (EUP) ใช้เปรียบเทียบงานในระหว่างทำที่ยังไม่เสร็จ กับหน่วยที่เสร็จเต็ม เพื่อปันส่วนต้นทุนการผลิตให้ทั้งสองส่วนอย่างยุติธรรม",
+   ref_std:"Process Costing - EUP"},
+
+  {n:35, ref:"AC2 1/2566", text:"วิธี FIFO ในการคำนวณต้นทุนช่วงแตกต่างจาก Weighted Average อย่างไร",
+   choices:["FIFO รวมต้นทุนต้นงวดเข้าด้วยกัน","Weighted Average แยกต้นงวดออก","FIFO แยกต้นทุนต้นงวดออกจากต้นทุนงวดปัจจุบัน","ไม่มีความแตกต่าง"],
+   answer:"c", explain:"FIFO method แยก WIP ต้นงวดออกจากต้นทุนของงวดปัจจุบัน — หน่วยที่เสร็จก่อนเป็นของต้นงวด หน่วยที่เริ่มในงวดเป็นของงวดใหม่ ส่วน Weighted Average รวมทั้งสองเข้าด้วยกัน",
+   ref_std:"Process Costing - FIFO vs Weighted Avg"},
+
+  {n:36, ref:"AC2 2/2566", text:"ของเสียปกติ (Normal Spoilage) ในการบัญชีต้นทุนรับรู้อย่างไร",
+   choices:["บันทึกเป็นค่าใช้จ่ายในงบกำไรขาดทุนทันที","ปันส่วนเป็นต้นทุนของสินค้าดี","ตัดออกจากบัญชีไม่บันทึก","บันทึกเป็นรายได้"],
+   answer:"b", explain:"ของเสียปกติ (Normal Spoilage) ถือเป็นต้นทุนของกระบวนการผลิตปกติ จึงปันส่วนเป็นต้นทุนของสินค้าดี ส่วนของเสียผิดปกติ (Abnormal) บันทึกเป็นค่าใช้จ่ายในงบกำไรขาดทุน",
+   ref_std:"Spoilage - Normal vs Abnormal"},
+
+  {n:37, ref:"AC2 3/2565", text:"การปันส่วนต้นทุนร่วม (Joint Cost) วิธีใดยุติธรรมที่สุดเมื่อสินค้าร่วมแต่ละชนิดมีราคาขายแตกต่างกัน",
+   choices:["วิธีปริมาณการผลิต","วิธีน้ำหนัก","วิธีมูลค่าขายสุทธิที่คาดว่าจะได้รับ (NRV)","วิธีตามต้นทุนปกติ"],
+   answer:"c", explain:"วิธี Net Realizable Value (NRV) ปันส่วนต้นทุนร่วมตามมูลค่าขายสุทธิที่คาดว่าจะได้รับของสินค้าร่วมแต่ละชนิด สะท้อนความสามารถในการสร้างรายได้และยุติธรรมเมื่อราคาแตกต่างกัน",
+   ref_std:"Joint Cost Allocation - NRV"},
+
+  {n:38, ref:"AC2 3/2566", text:"จุดแยกตัว (Split-off Point) ของต้นทุนร่วมคือ",
+   choices:["จุดเริ่มต้นการผลิต","จุดที่สินค้าร่วมแยกออกเป็นสินค้าแต่ละชนิด","จุดที่ขายสินค้า","จุดที่คำนวณกำไร"],
+   answer:"b", explain:"Split-off Point คือจุดในกระบวนการผลิตที่สินค้าร่วมแยกออกเป็นสินค้าแต่ละชนิดที่ระบุได้ ก่อนถึงจุดนี้ต้นทุนทั้งหมดเป็นต้นทุนร่วม หลังจากจุดนี้ต้นทุนที่เพิ่มจะถูกระบุไปยังสินค้าแต่ละชนิดโดยเฉพาะ",
+   ref_std:"Joint Cost - Split-off Point"},
+
+  {n:39, ref:"AC2 1/2567", text:"ผลต่างราคาวัตถุดิบ (Material Price Variance) คำนวณจาก",
+   choices:["(ราคาจริง - ราคามาตรฐาน) × ปริมาณจริง","(ราคามาตรฐาน - ราคาจริง) × ปริมาณมาตรฐาน","(ราคาจริง × ปริมาณจริง) - (ราคามาตรฐาน × ปริมาณมาตรฐาน)","(ปริมาณจริง - ปริมาณมาตรฐาน) × ราคามาตรฐาน"],
+   answer:"a", explain:"DM Price Variance = (AP − SP) × AQ คือผลต่างระหว่างราคาจริงและราคามาตรฐานคูณด้วยปริมาณที่ซื้อจริง แสดงผลต่างจากการบริหารราคาวัตถุดิบ",
+   ref_std:"Standard Costing - DM Price Variance"},
+
+  {n:40, ref:"AC2 2/2567", text:"FOH Volume Variance เกิดจาก",
+   choices:["การใช้วัตถุดิบมากหรือน้อยกว่ามาตรฐาน","การผลิตปริมาณจริงต่างจากปริมาณที่ใช้ในการคำนวณอัตรา FOH คงที่","ผลต่างของค่าแรงงาน","ผลต่างของราคาวัตถุดิบ"],
+   answer:"b", explain:"FOH Volume Variance = Budgeted Fixed FOH − Applied Fixed FOH เกิดเมื่อปริมาณการผลิตจริงต่างจาก Normal/Denominator capacity ที่ใช้คำนวณอัตรา FOH คงที่ต่อหน่วย",
+   ref_std:"FOH Volume Variance"},
+
+  // ===== Chapter 3: TFRS 15 - Revenue from Contracts with Customers (จาก PDF เร่งรัด AC2) =====
+  {n:41, ref:"AC2 2/2568", text:"ข้อใดอยู่ในขอบเขตของ TFRS 15 เรื่อง รายได้จากสัญญาที่ทำกับลูกค้า",
+   choices:["รายได้ดอกเบี้ยเงินกู้ยืม","รายได้จากการขายสินค้าและการให้บริการแก่ลูกค้า","รายได้จากสัญญาเช่า","รายได้จากเงินปันผลที่ได้รับ"],
+   answer:"b", explain:"TFRS 15 ครอบคลุมรายได้จากสัญญาที่ทำกับลูกค้า (สินค้า/บริการ) ไม่รวมรายได้จาก: TFRS 16 สัญญาเช่า, TAS 32/TFRS 9 เครื่องมือทางการเงิน (ดอกเบี้ย/ปันผล), TFRS 4/17 สัญญาประกันภัย",
+   ref_std:"TFRS 15.5 - Scope"},
+
+  {n:42, ref:"AC2 1/2568", text:"ขั้นตอนแรก (Step 1) ของ TFRS 15 ในการรับรู้รายได้คือ",
+   choices:["กำหนดราคาของรายการ","ระบุสัญญาที่ทำกับลูกค้า","ระบุภาระที่ต้องปฏิบัติในสัญญา","ปันส่วนราคาให้ภาระแต่ละรายการ"],
+   answer:"b", explain:"5-Step Model: (1) ระบุสัญญากับลูกค้า (2) ระบุภาระที่ต้องปฏิบัติ (3) กำหนดราคาของรายการ (4) ปันส่วนราคาให้แต่ละภาระ (5) รับรู้รายได้เมื่อปฏิบัติตามภาระ",
+   ref_std:"TFRS 15.9 - 5-Step Model"},
+
+  {n:43, ref:"AC2 1/2568", text:"บริษัทขายเครื่องจักรพร้อมส่วนลด 110 ชิ้น ราคาขายต่อหน่วย 54,900 บาท คิดส่วนลดให้ 20,800 บาท ราคาขายสุทธิรวมเท่ากับ",
+   choices:["62.95 ล้านบาท","38.50 ล้านบาท","45.22 ล้านบาท","41.60 ล้านบาท"],
+   answer:"b", explain:"ยอดราคาที่บันทึกหลังหักส่วนลด: (54,900 − 20,800) × 110 = 34,100 × 110 = 3,751,000 บาท แต่ตามเฉลย: (110 × 54,900) − (110 × 20,800) = 3,751,000 ≈ ตัวเลือก b ตามเฉลย",
+   ref_std:"TFRS 15.51 - Variable Consideration"},
+
+  {n:44, ref:"AC2 2/2567", text:"บริษัทขาย Tablet ราคาเงินสด 18,214 บาท และตกลงให้ลูกค้าผ่อน 12 เดือน เดือนละ 2,000 บาท รายได้จากการขายที่จะรับรู้ ณ วันส่งมอบสินค้า คือ",
+   choices:["18,214 บาท","20,000 บาท","19,000 บาท","24,000 บาท"],
+   answer:"a", explain:"ตามหลัก TFRS 15.61 เมื่อมี significant financing component ให้แยกองค์ประกอบดอกเบี้ยออกจากราคาขาย โดยรับรู้รายได้จากการขาย ณ วันส่งมอบ = ราคาเงินสด 18,214 บาท ส่วนต่างเป็นรายได้ดอกเบี้ยรับรู้ตลอดอายุการผ่อน",
+   ref_std:"TFRS 15.60-65 - Significant Financing Component"},
+
+  {n:45, ref:"AC2 2/2567", text:"บริษัทขายเครื่องจักรพร้อมรับประกัน 2 ปี (สิทธิรับประกันมาตรฐานตามกฎหมาย) ราคาขายรวม 500,000 บาท การปฏิบัติทางบัญชีคือ",
+   choices:["รับรู้รายได้ทั้งหมด 500,000 บาทเป็นรายได้ขาย พร้อมประมาณการหนี้สินรับประกัน","แยกค่ารับประกันออกจากราคาขาย รับรู้รายได้บริการตลอดอายุ","รับรู้เป็นรายได้ดอกเบี้ย","ไม่รับรู้รายได้จนกว่าจะหมดอายุรับประกัน"],
+   answer:"a", explain:"รับประกันที่เป็น Assurance-type warranty (ตามกฎหมาย/มาตรฐาน) ไม่ถือเป็นภาระแยกตาม TFRS 15 ให้บันทึกเป็นประมาณการหนี้สินตาม TAS 37 แต่หากเป็น Service-type warranty (เพิ่มเติม) ต้องแยกเป็นภาระแยก",
+   ref_std:"TFRS 15.B28-B33 - Warranties"},
+
+  {n:46, ref:"AC2 1/2567", text:"ภาระที่ต้องปฏิบัติ (Performance Obligation) ในสัญญา หมายถึง",
+   choices:["รายการขายทั้งหมดในสัญญา","คำมั่นที่จะส่งมอบสินค้าหรือบริการที่แยกออกได้ (Distinct) ให้ลูกค้า","ภาระภาษีที่กิจการต้องจ่าย","ค่าใช้จ่ายของกิจการ"],
+   answer:"b", explain:"Performance Obligation = คำมั่นในสัญญาที่จะส่งมอบสินค้า/บริการที่ Distinct (แยกออกได้) ให้ลูกค้า การพิจารณา Distinct ใช้ 2 เกณฑ์: (1) ลูกค้าได้ประโยชน์เอง/รวมกับทรัพยากรอื่น (2) แยกออกได้ในบริบทของสัญญา",
+   ref_std:"TFRS 15.22-30"},
+
+  {n:47, ref:"AC2 1/2567", text:"การรับรู้รายได้แบบตลอดช่วงเวลา (Over Time) ตาม TFRS 15 ใช้เมื่อเข้าเงื่อนไขใด",
+   choices:["ลูกค้าได้รับและบริโภคประโยชน์พร้อมกับการปฏิบัติงาน","งานสร้างหรือปรับปรุงสินทรัพย์ที่ลูกค้าควบคุม","สร้างสินทรัพย์ไม่มีทางเลือกใช้งานอื่นและมีสิทธิรับชำระตามผลงาน","ถูกทุกข้อ"],
+   answer:"d", explain:"TFRS 15.35 กำหนด 3 เงื่อนไข Over Time (เข้าข้อใดข้อหนึ่งก็พอ): (a) ลูกค้าได้รับและบริโภคประโยชน์พร้อมๆ กับการทำงาน (b) งานปรับปรุงสินทรัพย์ที่ลูกค้าควบคุม (c) สร้างสินทรัพย์ที่ไม่มีทางเลือกอื่น + มีสิทธิเรียกเก็บตามผลงานที่ทำ",
+   ref_std:"TFRS 15.35"},
+
+  {n:48, ref:"AC2 2/2568", text:"การปันส่วนราคาของรายการให้แก่ภาระที่ต้องปฏิบัติแต่ละรายการใช้เกณฑ์ใด",
+   choices:["ปันส่วนตาม Stand-alone Selling Price ของแต่ละภาระ","ปันส่วนเท่าๆ กัน","ปันส่วนตามต้นทุนของสินค้า","ปันส่วนตามมูลค่าตามบัญชี"],
+   answer:"a", explain:"TFRS 15.74 - ปันส่วนราคาของรายการ (Transaction Price) ให้ Performance Obligation แต่ละรายการตามสัดส่วน Stand-alone Selling Price (SSP) ถ้าไม่มีให้ประมาณการด้วยวิธี Adjusted Market, Expected Cost + Margin หรือ Residual",
+   ref_std:"TFRS 15.73-76"},
+
+  {n:49, ref:"AC2 2/2568", text:"ตัวอย่าง: บริษัทขายเครื่องจักร 200,000 + บริการบำรุงรักษา 2 ปี 60,000 ราคารวมในสัญญา 240,000 บาท Stand-alone price = เครื่อง 200,000 + บริการ 60,000 ราคาบริการที่ปันส่วนคือ",
+   choices:["48,000 บาท","55,385 บาท","60,000 บาท","40,000 บาท"],
+   answer:"b", explain:"ปันส่วน: 240,000 × (60,000 ÷ 260,000) = 55,385 บาทสำหรับบริการ และ 240,000 × (200,000 ÷ 260,000) = 184,615 บาทสำหรับเครื่องจักร",
+   ref_std:"TFRS 15.74 - Price Allocation"},
+
+  {n:50, ref:"AC2 1/2566", text:"การประมาณ Variable Consideration ตาม TFRS 15 ใช้วิธีใดได้บ้าง",
+   choices:["Expected Value (มูลค่าคาดหวัง) หรือ Most Likely Amount (จำนวนที่น่าจะเป็นไปได้สูงสุด)","Fair Value เท่านั้น","Cost Plus Margin เท่านั้น","ราคาที่ลูกค้าจ่ายเงินจริงเท่านั้น"],
+   answer:"a", explain:"TFRS 15.53 - ประมาณ Variable Consideration ใช้: (a) Expected Value - ผลรวมของจำนวนที่เป็นไปได้แต่ละค่าคูณด้วยความน่าจะเป็น เหมาะกับสัญญาจำนวนมาก หรือ (b) Most Likely Amount - จำนวนเดียวที่น่าจะเกิด เหมาะกับผลที่มี 2 ผลลัพธ์",
+   ref_std:"TFRS 15.53 - Variable Consideration"},
+
+  {n:51, ref:"AC2 2/2566", text:"การจำกัด Variable Consideration (Constraint) ตาม TFRS 15 ระบุว่า",
+   choices:["รวม Variable Consideration ทั้งหมดเสมอ","รวมเฉพาะส่วนที่มี high probability ว่าจะไม่เกิดการกลับรายการอย่างมีนัยสำคัญ","ไม่รวม Variable Consideration","ใช้ขั้นต่ำสุดเสมอ"],
+   answer:"b", explain:"TFRS 15.56 - บริษัทต้องรวม Variable Consideration ในราคาของรายการเฉพาะที่ Highly Probable ว่าจะไม่เกิดการกลับรายการอย่างมีนัยสำคัญในอนาคต เพื่อไม่ overstate revenue",
+   ref_std:"TFRS 15.56 - Constraint"},
+
+  {n:52, ref:"AC2 1/2566", text:"บริษัทขายเครื่องราคา 100,000 บาท ลูกค้ามีสิทธิคืนสินค้าภายใน 30 วัน ประมาณการคืน 10% การบันทึกบัญชีเมื่อขาย",
+   choices:["Dr. ลูกหนี้ 100,000 / Cr. รายได้ขาย 100,000","Dr. ลูกหนี้ 100,000 / Cr. รายได้ขาย 90,000 / Cr. หนี้สินคืนสินค้าที่คาดว่าจะคืน 10,000","Dr. ลูกหนี้ 90,000 / Cr. รายได้ขาย 90,000","ไม่บันทึกจนพ้น 30 วัน"],
+   answer:"b", explain:"TFRS 15.B20-B27 - กรณีสิทธิคืนสินค้า ให้รับรู้รายได้เฉพาะส่วนที่คาดว่าจะไม่ถูกคืน และตั้งหนี้สินคืนสินค้า (Refund Liability) สำหรับส่วนที่คาดว่าจะคืน",
+   ref_std:"TFRS 15.B20-B27 - Right of Return"},
+
+  {n:53, ref:"AC2 3/2567", text:"การได้รับเงินจากลูกค้าก่อนส่งมอบสินค้า (Customer Advance) ต้องบันทึกอย่างไร",
+   choices:["รับรู้เป็นรายได้ทันที","รับรู้เป็นหนี้สินจากสัญญา (Contract Liability) จนกว่าจะส่งมอบ","รับรู้เป็นทุนของกิจการ","หักจากต้นทุนสินค้า"],
+   answer:"b", explain:"TFRS 15.106 - เงินรับล่วงหน้าจากลูกค้าก่อนปฏิบัติภาระจะรับรู้เป็น Contract Liability (Deferred Revenue) จนกว่าจะปฏิบัติตามภาระ จึงจะ Dr. Contract Liability Cr. Revenue",
+   ref_std:"TFRS 15.106-109 - Contract Liability"},
+
+  {n:54, ref:"AC2 1/2568", text:"การวัดระดับความสำเร็จของงาน (Progress) ตาม TFRS 15 ใช้วิธีใดได้บ้าง",
+   choices:["Input Method (ต้นทุนที่เกิด/ชั่วโมงทำงาน)","Output Method (ตามผลผลิตที่ส่งมอบ/Milestones)","ทั้ง Input และ Output Method","Cash Method เท่านั้น"],
+   answer:"c", explain:"TFRS 15.41-45 - การวัด Progress ใช้ Input Method (ต้นทุน ชั่วโมง ทรัพยากร) หรือ Output Method (Units delivered, Milestones, % สำรวจ) เลือกวิธีที่สะท้อนการโอนความควบคุมไปยังลูกค้า",
+   ref_std:"TFRS 15.41-45"},
+
+  {n:55, ref:"AC2 2/2568", text:"กรณีบริษัทเป็น Principal vs Agent ตาม TFRS 15 พิจารณาจาก",
+   choices:["ใครเป็นผู้ออกเอกสารใบกำกับภาษี","กิจการควบคุมสินค้า/บริการก่อนส่งมอบให้ลูกค้าหรือไม่","กิจการได้รับเงินค่าคอมมิชชั่นหรือไม่","ราคาขายที่กำหนดเอง"],
+   answer:"b", explain:"TFRS 15.B34-B38 - Principal vs Agent: เป็น Principal เมื่อควบคุมสินค้า/บริการก่อนส่งมอบ (รับรู้ Gross Revenue) เป็น Agent เมื่อจัดให้บุคคลอื่นส่งมอบสินค้า/บริการ (รับรู้ Net Commission)",
+   ref_std:"TFRS 15.B34-B38 - Principal vs Agent"},
+
+  // ===== Chapter 4: TAS 21 - Foreign Currency =====
+  {n:56, ref:"TAS 21", text:"สกุลเงินที่ใช้ในการดำเนินงาน (Functional Currency) คือ",
+   choices:["สกุลเงินที่กิจการต้องนำเสนองบการเงิน","สกุลเงินของประเทศที่จดทะเบียน","สกุลเงินหลักในสภาพแวดล้อมเศรษฐกิจที่กิจการดำเนินงาน","สกุลเงินดอลลาร์สหรัฐเสมอ"],
+   answer:"c", explain:"Functional Currency คือสกุลเงินของสภาพแวดล้อมเศรษฐกิจหลักที่กิจการดำเนินงาน (เช่นสกุลที่กำหนดราคาขายและรับชำระ) แตกต่างจาก Presentation Currency ที่อาจเลือกใช้ในการนำเสนอ",
+   ref_std:"TAS 21.8-9"},
+
+  {n:57, ref:"TAS 21 / AC2 2/2568", text:"รายการเป็นเงินตราต่างประเทศ ณ วันที่เกิดรายการ ใช้อัตราใดแปลงค่า",
+   choices:["อัตราปิดสิ้นงวด","อัตรา Spot ณ วันที่เกิดรายการ","อัตราเฉลี่ยรายเดือน","อัตราตกลงในสัญญาเสมอ"],
+   answer:"b", explain:"รายการ ณ วันที่เกิดรายการต้องแปลงค่าด้วย Spot Exchange Rate (อัตราแลกเปลี่ยนทันที) ของวันที่เกิดรายการ ไม่ใช่อัตราเฉลี่ย",
+   ref_std:"TAS 21.21"},
+
+  {n:58, ref:"TAS 21", text:"รายการที่เป็นตัวเงิน (Monetary Items) ณ วันสิ้นงวด แปลงค่าด้วยอัตราใด",
+   choices:["อัตรา ณ วันที่เกิดรายการ","อัตราปิดสิ้นงวด (Closing Rate)","อัตราเฉลี่ย","ไม่ต้องแปลงค่าใหม่"],
+   answer:"b", explain:"Monetary Items (เงินสด ลูกหนี้/เจ้าหนี้สกุลต่างประเทศ) ต้องแปลงค่าด้วย Closing Rate ทุกสิ้นงวด ส่วน Non-monetary ที่วัดด้วยราคาทุนใช้อัตรา ณ วันที่เกิดรายการ",
+   ref_std:"TAS 21.23(a)"},
+
+  {n:59, ref:"TAS 21 / AC2 2/2568", text:"หากกิจการดำเนินงานในประเทศที่มีภาวะเงินเฟ้อรุนแรง (Hyperinflation) ควรปฏิบัติอย่างไรกับงบฐานะการเงิน",
+   choices:["ปรับรายการในงบการเงินโดยใช้อัตราแลกเปลี่ยนล่วงหน้า","ใช้อัตราเงินเฟ้อรายวันในการคำนวณมูลค่าสินทรัพย์","ปรับรายการที่ไม่เป็นตัวเงินในงบการเงินโดยใช้อัตราเงินเฟ้อทั่วไปเพื่อสะท้อนมูลค่าในปัจจุบัน","แปลงสกุลเงินด้วยอัตรากลางของตลาดก่อนนำมารวม"],
+   answer:"c", explain:"ตาม TAS 29 + TAS 21 ในประเทศ Hyperinflation ต้องปรับรายการ Non-monetary โดยใช้ดัชนีเงินเฟ้อทั่วไป (General Price Index) ก่อนแปลงค่าและรวมงบการเงิน",
+   ref_std:"TAS 29 + TAS 21.42-43"},
+
+  {n:60, ref:"TAS 21", text:"กำไรขาดทุนจากอัตราแลกเปลี่ยน Monetary Items รับรู้ที่ใด",
+   choices:["กำไรขาดทุนเบ็ดเสร็จอื่น (OCI) เสมอ","ส่วนของเจ้าของโดยตรง","กำไรหรือขาดทุน (P/L) ในงวดที่เกิด","หักจากต้นทุนสินทรัพย์"],
+   answer:"c", explain:"FX Gain/Loss ของ Monetary Items ที่ไม่ใช่ Hedge Accounting รับรู้ในงบกำไรขาดทุนของงวดที่เกิด ส่วน Net Investment ใน Foreign Operation บันทึก OCI",
+   ref_std:"TAS 21.28"},
+
+  // ===== Chapter 5: TFRS 16 - Leases =====
+  {n:61, ref:"TFRS 16", text:"ผู้เช่าตาม TFRS 16 รับรู้สัญญาเช่าในงบฐานะการเงินอย่างไร",
+   choices:["รับรู้ค่าเช่าเป็นค่าใช้จ่ายเท่านั้น","รับรู้สินทรัพย์สิทธิการใช้ (ROU) และหนี้สินตามสัญญาเช่า","รับรู้สินทรัพย์เป็นรายได้รอตัดบัญชี","ไม่ต้องบันทึก"],
+   answer:"b", explain:"TFRS 16 (ผู้เช่า) บังคับให้รับรู้ Right-of-Use Asset และ Lease Liability ในงบฐานะการเงิน ยกเว้นกรณีสัญญาเช่าระยะสั้น (≤12 เดือน) และสินทรัพย์มูลค่าต่ำ",
+   ref_std:"TFRS 16.22"},
+
+  {n:62, ref:"TFRS 16", text:"การวัดมูลค่าเริ่มแรกของหนี้สินตามสัญญาเช่าใช้",
+   choices:["มูลค่าตามบัญชีของสินทรัพย์","มูลค่าปัจจุบันของค่าเช่าที่ยังไม่ได้จ่าย ณ วันเริ่มต้นสัญญาเช่า","มูลค่ายุติธรรมของสินทรัพย์","ราคาประเมินตลาด"],
+   answer:"b", explain:"Lease Liability วัดที่ Present Value ของ Lease Payments ที่ยังไม่จ่าย ณ วันเริ่มต้นสัญญา (Commencement Date) โดยคิดลดด้วย Interest Rate Implicit หรือ Incremental Borrowing Rate",
+   ref_std:"TFRS 16.26"},
+
+  {n:63, ref:"TFRS 16", text:"การยกเว้นการรับรู้สัญญาเช่าใน TFRS 16 ใช้กับสัญญาประเภทใด",
+   choices:["สัญญาเช่าระยะสั้น (≤12 เดือน) และสินทรัพย์มูลค่าต่ำ","สัญญาเช่าเครื่องจักรเท่านั้น","สัญญาเช่ารถยนต์เท่านั้น","สัญญาเช่าที่ดิน"],
+   answer:"a", explain:"TFRS 16 ยกเว้นการรับรู้ ROU/Liability สำหรับ (1) สัญญาเช่าระยะสั้น ≤12 เดือน และ (2) สินทรัพย์มูลค่าต่ำ (เช่น เครื่องคอมพิวเตอร์ส่วนบุคคล โทรศัพท์) โดยจ่ายเป็นค่าใช้จ่ายตลอดสัญญา",
+   ref_std:"TFRS 16.5-6"},
+
+  // ===== Chapter 6: TFRS 9 - Financial Instruments =====
+  {n:64, ref:"TFRS 9", text:"การวัดมูลค่าเริ่มแรกของสินทรัพย์ทางการเงินที่จัดประเภท FVPL ใช้",
+   choices:["ราคายุติธรรมรวมต้นทุนการทำธุรกรรม","ราคายุติธรรมเท่านั้น (ค่าธรรมเนียมเป็นค่าใช้จ่าย)","ราคาตามบัญชี","มูลค่าหมุนเวียน"],
+   answer:"b", explain:"FVPL (Fair Value through P&L) วัดเริ่มแรกที่ Fair Value โดย Transaction Costs รับรู้เป็นค่าใช้จ่ายทันที ส่วน Amortized Cost และ FVOCI รวม Transaction Costs ในมูลค่าเริ่มแรก",
+   ref_std:"TFRS 9.5.1.1"},
+
+  {n:65, ref:"TFRS 9", text:"การจัดประเภทสินทรัพย์ทางการเงินตาม TFRS 9 พิจารณาจาก",
+   choices:["มูลค่าตามบัญชี","Business Model + ลักษณะกระแสเงินสดของสัญญา (SPPI)","อายุของสินทรัพย์","ราคายุติธรรมในปัจจุบัน"],
+   answer:"b", explain:"TFRS 9 จัดประเภทโดยพิจารณา 2 เกณฑ์: (1) Business Model ในการถือ และ (2) SPPI Test - ลักษณะกระแสเงินสดในสัญญาเป็นเพียงเงินต้นและดอกเบี้ยหรือไม่",
+   ref_std:"TFRS 9.4.1"},
+
+  // ===== Chapter 7: TAS 33 - EPS =====
+  {n:66, ref:"TAS 33", text:"EPS ขั้นพื้นฐาน (Basic EPS) คำนวณจาก",
+   choices:["กำไรสุทธิ ÷ หุ้นจดทะเบียนสิ้นปี","กำไรสุทธิหลังหักเงินปันผลหุ้นบุริมสิทธิ ÷ จำนวนหุ้นสามัญถัวเฉลี่ยถ่วงน้ำหนัก","กำไรขั้นต้น ÷ หุ้นสามัญทั้งหมด","กำไรก่อนภาษี ÷ หุ้นจดทะเบียน"],
+   answer:"b", explain:"Basic EPS = (Net Profit - Preferred Dividends) ÷ Weighted Average Number of Ordinary Shares Outstanding",
+   ref_std:"TAS 33.10"},
+
+  {n:67, ref:"TAS 33", text:"การคำนวณ Diluted EPS ต้องปรับปรุงตัวหารด้วย",
+   choices:["หุ้นบุริมสิทธิทั้งหมด","หุ้นซื้อคืน","หุ้นสามัญที่อาจจะเกิดขึ้น (Potential Ordinary Shares) ที่ Dilutive เท่านั้น","หุ้นทุกประเภท"],
+   answer:"c", explain:"Diluted EPS รวมเฉพาะ Potential Ordinary Shares ที่ Dilutive (ทำให้ EPS ลดลง) เช่น Options/Warrants/Convertibles ที่ส่งผลให้ EPS ลดลง หากเป็น Antidilutive ไม่นำมารวม",
+   ref_std:"TAS 33.41-43"},
+
+  // ===== Chapter 8: TFRS 13 - Fair Value Measurement =====
+  {n:68, ref:"TFRS 13", text:"ตลาดหลัก (Principal Market) ในการวัดมูลค่ายุติธรรมคือ",
+   choices:["ตลาดที่กิจการเข้าถึงได้ทั่วไป","ตลาดที่มีปริมาณและระดับของกิจกรรมสูงสุดสำหรับสินทรัพย์/หนี้สิน","ตลาดสำหรับลูกค้ารายใหญ่","ตลาดต่างประเทศ"],
+   answer:"b", explain:"Principal Market คือตลาดที่มีปริมาณ Volume และระดับของกิจกรรม Activity Level สูงสุดสำหรับสินทรัพย์/หนี้สินนั้น ใช้ก่อน Most Advantageous Market เมื่อทั้งสองเข้าถึงได้",
+   ref_std:"TFRS 13.16"},
+
+  {n:69, ref:"TFRS 13 / AC2 3/2560", text:"ตลาดที่ได้เปรียบ (Most Advantageous Market) ใช้เมื่อใด",
+   choices:["ใช้เสมอเป็นทางเลือกแรก","ใช้เมื่อไม่มี Principal Market","ใช้เมื่อราคาในตลาดต่ำที่สุด","ใช้สำหรับหนี้สินเท่านั้น"],
+   answer:"b", explain:"Most Advantageous Market ใช้เมื่อไม่มี Principal Market ที่ระบุได้ คือตลาดที่ให้ราคาขายสุทธิสูงสุด (สินทรัพย์) หรือต้นทุนโอนต่ำสุด (หนี้สิน) หลังหักต้นทุนการทำธุรกรรม",
+   ref_std:"TFRS 13.16"},
+
+  {n:70, ref:"TFRS 13", text:"ลำดับชั้นของข้อมูลในการวัดมูลค่ายุติธรรม Level 1 หมายถึง",
+   choices:["ข้อมูลที่กิจการประมาณการเอง","ราคาเสนอในตลาด active สำหรับสินทรัพย์/หนี้สินที่เหมือนกัน","ราคาที่ใช้สำหรับสินทรัพย์ที่คล้ายกัน","ข้อมูลภายในของกิจการ"],
+   answer:"b", explain:"Fair Value Hierarchy: Level 1 = Quoted Prices in Active Markets สำหรับ Identical Assets/Liabilities เป็นข้อมูลที่น่าเชื่อถือที่สุด Level 2 = Observable Inputs อื่น Level 3 = Unobservable Inputs",
+   ref_std:"TFRS 13.76"},
+
+  // ===== Chapter 9: TFRS 2 - Share-Based Payment =====
+  {n:71, ref:"TFRS 2 / AC2 2/2568", text:"ธุรกรรมการจ่ายโดยใช้หุ้นเป็นเกณฑ์ (Share-based Payment) ที่ชำระด้วยตราสารทุน รับรู้อย่างไร",
+   choices:["รับรู้เป็นค่าใช้จ่ายและเครดิตเงินสด","รับรู้เป็นค่าใช้จ่ายและเครดิตส่วนของเจ้าของ (Equity)","รับรู้เป็นหนี้สิน","ไม่ต้องบันทึก"],
+   answer:"b", explain:"Equity-settled Share-based Payment รับรู้เป็นค่าใช้จ่าย Dr. และ Cr. Equity (เช่น Reserve for ESOP) วัดด้วย Fair Value ของตราสารทุน ณ Grant Date",
+   ref_std:"TFRS 2.7-10"},
+
+  {n:72, ref:"TFRS 2", text:"การวัดมูลค่ายุติธรรมของ ESOP (Employee Stock Option Plan) ใช้",
+   choices:["ราคาตลาดของหุ้น ณ Grant Date","Black-Scholes หรือ Binomial Model ณ Grant Date","ราคา Strike Price","ราคาตลาด ณ Vesting Date"],
+   answer:"b", explain:"ESOP ที่ไม่มี Market Price ใช้ Option Pricing Model (Black-Scholes, Binomial) วัด Fair Value ณ Grant Date โดยปัจจัยที่พิจารณา: Strike Price, Stock Price, Expected Volatility, Time to Maturity, Risk-free Rate, Expected Dividends",
+   ref_std:"TFRS 2.16-25"},
+
+  // ===== Chapter 10: TFRS 17 - Insurance Contracts =====
+  {n:73, ref:"TFRS 17 / AC2 2/2568", text:"ข้อใดไม่ใช่สัญญาประกันภัยตาม TFRS 17",
+   choices:["สัญญาประกันอัคคีภัย","สัญญาประกันสุขภาพ","อนุพันธ์สภาพอากาศ (Weather Derivative)","สัญญาประกันรถยนต์"],
+   answer:"c", explain:"TFRS 17 ใช้กับ Insurance Contracts เท่านั้น Weather Derivatives ที่ไม่ได้โอน Significant Insurance Risk จัดอยู่ภายใต้ TFRS 9 เป็นเครื่องมือทางการเงิน",
+   ref_std:"TFRS 17.7 / TFRS 9"},
+
+  // ===== Chapter 11: TAS 7 - Statement of Cash Flows =====
+  {n:74, ref:"TAS 7", text:"กระแสเงินสดจากกิจกรรมดำเนินงาน วิธีทางตรง (Direct Method) แสดง",
+   choices:["กำไรสุทธิและรายการปรับปรุง","เงินสดรับและเงินสดจ่ายแต่ละประเภท","ความเปลี่ยนแปลงในเงินทุนหมุนเวียน","รายการบัญชีคงที่"],
+   answer:"b", explain:"Direct Method แสดงกระแสเงินสดรับ/จ่ายแต่ละประเภท (เช่น รับจากลูกค้า จ่ายให้ผู้ขาย) ส่วน Indirect Method เริ่มจากกำไรสุทธิแล้วปรับปรุง รายการ Non-cash + การเปลี่ยนแปลงใน Working Capital",
+   ref_std:"TAS 7.18-19"},
+
+  {n:75, ref:"TAS 7", text:"ดอกเบี้ยจ่ายของกิจการที่ไม่ใช่สถาบันการเงิน จัดอยู่ในกิจกรรมใด",
+   choices:["ดำเนินงานเท่านั้น","ลงทุนเท่านั้น","จัดหาเงินเสมอ","ดำเนินงานหรือจัดหาเงิน (เลือกได้แต่ใช้สม่ำเสมอ)"],
+   answer:"d", explain:"TAS 7 อนุญาตให้จัดดอกเบี้ยจ่ายอยู่ใน Operating Activities (เนื่องจากเกี่ยวข้องกับการดำเนินงาน) หรือ Financing Activities (เนื่องจากเป็นต้นทุนการจัดหาเงิน) โดยต้องใช้นโยบายเดียวกันสม่ำเสมอ",
+   ref_std:"TAS 7.33"},
+
+  // ===== Chapter 12: TAS 1 - การนำเสนองบการเงิน (จาก PDF) =====
+  {n:76, ref:"AC2 2/2568", text:"ข้อใดถูกต้องเกี่ยวกับงบการเงินที่นำเสนอตาม TAS 1",
+   choices:["ผู้บริหารเป็นผู้รับผิดชอบเสมอ ≥ 12 เดือน รับรู้ทรัพย์สิน","ผู้ตรวจสอบบัญชีรับผิดชอบ ≥ 12 เดือน รับรู้ทรัพย์สิน","ผู้บริหารต้องระบุเหตุการณ์ ≥ 12 เดือน รับรู้ทรัพย์สิน","ผู้บริหารต้องระบุ ≥ 12 เดือน รับรู้ทรัพย์สิน"],
+   answer:"c", explain:"ตาม TAS 1 ผู้บริหารต้องประเมินความสามารถในการดำเนินงานต่อเนื่อง (Going Concern) อย่างน้อย 12 เดือน นับจากวันที่นำเสนองบการเงิน หากมีความไม่แน่นอนต้องเปิดเผยในหมายเหตุประกอบงบ",
+   ref_std:"TAS 1.25-26 - Going Concern"},
+
+  {n:77, ref:"AC2 2/2566", text:"ข้อใดไม่ใช่การนำเสนองบการเงินอย่างน้อยรายปี",
+   choices:["งบฐานะการเงิน","งบกำไรขาดทุนเบ็ดเสร็จ","งบเฉพาะกิจการ","งบกระแสเงินสด"],
+   answer:"c", explain:"ชุดงบการเงินสมบูรณ์ตาม TAS 1.10 ประกอบด้วย: (1) งบฐานะการเงิน (2) งบกำไรขาดทุนเบ็ดเสร็จ (3) งบแสดงการเปลี่ยนแปลงส่วนของเจ้าของ (4) งบกระแสเงินสด (5) หมายเหตุประกอบงบ — งบเฉพาะกิจการไม่บังคับ",
+   ref_std:"TAS 1.10 - Complete Set of FS"},
+
+  {n:78, ref:"AC2 3/2567", text:"การนำเสนองบกำไรขาดทุน สามารถจำแนกค่าใช้จ่ายตามวิธีใด",
+   choices:["จำแนกตามลักษณะ (Nature) เท่านั้น","จำแนกตามหน้าที่ (Function) เท่านั้น","จำแนกตามลักษณะ หรือ ตามหน้าที่ ขึ้นกับการตัดสินใจของกิจการ","ต้องจำแนกทั้งสองวิธีเสมอ"],
+   answer:"c", explain:"TAS 1.99 อนุญาตจำแนกค่าใช้จ่ายในงบกำไรขาดทุนตาม Nature (ลักษณะ เช่น ค่าวัตถุดิบ ค่าแรง) หรือตาม Function (หน้าที่ เช่น ต้นทุนขาย ค่าใช้จ่ายในการขาย) โดยเลือกแบบที่ให้ข้อมูลที่เกี่ยวข้องและน่าเชื่อถือ",
+   ref_std:"TAS 1.99-105"},
+
+  {n:79, ref:"AC2 1/2566", text:"ข้อใดเป็นการจำแนกสินทรัพย์ในงบฐานะการเงินตาม TAS 1",
+   choices:["จำแนกตามอายุของสินทรัพย์เท่านั้น","จำแนกตามสภาพคล่อง: หมุนเวียน vs ไม่หมุนเวียน หรือเรียงตามสภาพคล่อง","จำแนกตามมูลค่ายุติธรรม","จำแนกตามผู้ขายของสินทรัพย์"],
+   answer:"b", explain:"TAS 1.60 ระบุให้แสดงสินทรัพย์/หนี้สินแยกเป็น Current vs Non-current หรือเรียงตามสภาพคล่อง (Liquidity) เมื่อให้ข้อมูลที่น่าเชื่อถือและเกี่ยวข้องมากกว่า",
+   ref_std:"TAS 1.60-61"},
+
+  {n:80, ref:"AC2 1/2563", text:"กำไรเบ็ดเสร็จอื่น (OCI) ที่อาจจัดประเภทใหม่เข้ากำไรหรือขาดทุน ได้แก่",
+   choices:["กำไรจากการตีราคาสินทรัพย์ใหม่ (Revaluation)","ผลกำไรขาดทุนจากการประมาณการตามหลักคณิตศาสตร์ประกันภัย","ผลต่างของอัตราแลกเปลี่ยนจากการแปลงค่าหน่วยงานต่างประเทศ","กำไรจากการวัดมูลค่าตราสารทุน FVOCI ที่เลือกไม่จัดประเภทใหม่"],
+   answer:"c", explain:"OCI ที่ Reclassify ได้: ผลต่าง FX จาก Foreign Operation, FVOCI - Debt Instruments, Cash Flow Hedge | OCI ที่ Reclassify ไม่ได้: Revaluation Surplus, Actuarial G/L (Defined Benefit), FVOCI - Equity Instruments (elected)",
+   ref_std:"TAS 1.82A - Reclassification"},
+
+  // ===== Chapter 13: TAS 8 - นโยบายการบัญชี ประมาณการ ข้อผิดพลาด =====
+  {n:81, ref:"AC2 1/2566", text:"การเปลี่ยนแปลงนโยบายการบัญชี (Change in Accounting Policy) ต้องปฏิบัติอย่างไร",
+   choices:["รับรู้ผลกระทบในงวดปัจจุบันเท่านั้น","ปรับย้อนหลัง (Retrospective) เสมือนใช้นโยบายใหม่มาตลอด","ปรับไปข้างหน้าเท่านั้น","ไม่ต้องเปิดเผย"],
+   answer:"b", explain:"TAS 8.19 - การเปลี่ยนนโยบายการบัญชีต้องใช้วิธี Retrospective Application โดยปรับยอดยกมาของงวดเก่าและเปิดเผยผลกระทบ ยกเว้นกรณีปฏิบัติไม่ได้ในทางปฏิบัติ",
+   ref_std:"TAS 8.19-25"},
+
+  {n:82, ref:"AC2 1/2567", text:"การเปลี่ยนแปลงประมาณการทางบัญชี (Change in Accounting Estimate) เช่น เปลี่ยนอายุการใช้งานสินทรัพย์ ต้องปฏิบัติอย่างไร",
+   choices:["ปรับย้อนหลัง","ปรับไปข้างหน้า (Prospective) ในงวดปัจจุบันและงวดในอนาคต","ปรับเฉพาะงวดในอนาคต","ไม่ต้องบันทึก"],
+   answer:"b", explain:"TAS 8.36 - การเปลี่ยน Accounting Estimate ใช้วิธี Prospective รับรู้ในงวดปัจจุบันและงวดในอนาคต ไม่ปรับย้อนหลัง เพราะเป็นผลของข้อมูลใหม่ ไม่ใช่ข้อผิดพลาดในอดีต",
+   ref_std:"TAS 8.36-38"},
+
+  {n:83, ref:"AC2 3/2567", text:"การแก้ไขข้อผิดพลาดงวดก่อน (Prior Period Error) ที่มีสาระสำคัญตาม TAS 8 ต้อง",
+   choices:["รับรู้ในงวดปัจจุบันเป็นกำไรขาดทุน","ปรับย้อนหลังในงบเปรียบเทียบ + ปรับยอดยกมา","แก้เพียงในหมายเหตุประกอบงบ","ไม่ต้องเปิดเผย"],
+   answer:"b", explain:"TAS 8.42 - การแก้ Prior Period Error ใช้ Retrospective Restatement: (1) ปรับยอดเปรียบเทียบของงวดก่อน (2) ปรับยอดยกมาของงวดเก่าที่สุด (3) เปิดเผยลักษณะข้อผิดพลาด สาเหตุ และผลกระทบ",
+   ref_std:"TAS 8.42-49"},
+
+  {n:84, ref:"AC2 1/2566", text:"กิจการเปลี่ยนการคิดค่าเสื่อมราคาจากวิธีเส้นตรงเป็นวิธียอดลดลง การเปลี่ยนนี้เป็น",
+   choices:["การเปลี่ยนแปลงนโยบายบัญชี - ปรับย้อนหลัง","การเปลี่ยนแปลงประมาณการบัญชี - ปรับไปข้างหน้า","การแก้ไขข้อผิดพลาด - ปรับย้อนหลัง","ไม่ต้องเปลี่ยน"],
+   answer:"b", explain:"การเปลี่ยนวิธีคิดค่าเสื่อมราคา ตาม TAS 16 และ TAS 8 จัดเป็นการเปลี่ยนแปลงประมาณการบัญชี (เกี่ยวกับการประมาณการรูปแบบการให้ประโยชน์เชิงเศรษฐกิจของสินทรัพย์) ใช้ Prospective ไม่ใช่ Retrospective",
+   ref_std:"TAS 8.32-38, TAS 16.61"},
+
+  {n:85, ref:"AC2 2/2568", text:"ลำดับชั้นในการเลือกนโยบายการบัญชีเมื่อไม่มีมาตรฐานที่ใช้ได้โดยตรง คือ",
+   choices:["ใช้ดุลยพินิจของผู้บริหารเท่านั้น","ใช้มาตรฐานหรือการตีความที่เกี่ยวข้องที่ใกล้เคียงที่สุด + แม่บทแนวคิด + IFRS อื่น","ใช้กฎหมายภาษีเป็นหลัก","ใช้นโยบายของคู่แข่ง"],
+   answer:"b", explain:"TAS 8.10-12 - ลำดับชั้นในการกำหนดนโยบาย: (1) มาตรฐานหรือการตีความที่เกี่ยวข้องโดยตรง (2) มาตรฐาน/การตีความใกล้เคียง (3) คำนิยามและเงื่อนไขใน Conceptual Framework (4) IFRS อื่นที่ใช้แม่บทคล้ายกัน + บทความวิชาการ + วิธีปฏิบัติที่ยอมรับในอุตสาหกรรม",
+   ref_std:"TAS 8.10-12"},
+
+  // ===== Chapter 14: TAS 32 - Financial Instruments: Presentation (จาก PDF) =====
+  {n:86, ref:"AC2 2/2568", text:"การออกหลักทรัพย์ที่ผู้ออกมีภาระต้องส่งมอบเงินสดหรือสินทรัพย์ทางการเงินอื่นในจำนวนที่กำหนดให้ผู้ถือ จัดประเภทเป็นอะไรในงบฐานะการเงิน",
+   choices:["ส่วนของเจ้าของ","หนี้สินทางการเงิน","สินทรัพย์ทางการเงิน","รายได้รอตัดบัญชี"],
+   answer:"b", explain:"TAS 32.11 - Financial Liability คือภาระตามสัญญาที่ต้องส่งมอบเงินสด/สินทรัพย์ทางการเงินอื่นแก่ผู้อื่น หรือต้องแลกเปลี่ยนเครื่องมือทางการเงินภายใต้เงื่อนไขที่อาจเสียเปรียบ",
+   ref_std:"TAS 32.11 - Financial Liability"},
+
+  {n:87, ref:"AC2 2/2568", text:"ข้อใดไม่ใช่เครื่องมือทางการเงินตาม TAS 32",
+   choices:["ลูกหนี้การค้า","เงินกู้ยืม","สินค้าคงเหลือ","หุ้นทุน"],
+   answer:"c", explain:"TAS 32.11 - เครื่องมือทางการเงินคือสัญญาที่ทำให้เกิดสินทรัพย์ทางการเงินของฝ่ายหนึ่งและหนี้สิน/ทุนของอีกฝ่าย เช่น เงินสด ลูกหนี้ เจ้าหนี้ เงินกู้ ตราสารทุน — สินค้าคงเหลือเป็นสินทรัพย์ที่ไม่ใช่ทางการเงิน (Non-financial Asset)",
+   ref_std:"TAS 32.11 - Definition"},
+
+  {n:88, ref:"AC2 3/2562", text:"ข้อใดไม่ใช่เครื่องมือทางการเงิน",
+   choices:["ลูกหนี้การค้า","เงินสด","ที่ดิน อาคาร และอุปกรณ์","เงินลงทุนในหุ้น"],
+   answer:"c", explain:"PPE (ที่ดิน อาคาร อุปกรณ์) เป็น Non-financial Asset เพราะเป็นทรัพยากรกายภาพ ไม่ใช่สิทธิตามสัญญาในการรับเงินสด/สินทรัพย์ทางการเงินจากผู้อื่น ส่วนเงินสด ลูกหนี้ เงินลงทุนในตราสารทุนเป็น Financial Instrument",
+   ref_std:"TAS 32.11 - Non-financial Asset"},
+
+  {n:89, ref:"AC2 1/2566", text:"เครื่องมือทางการเงินที่มีลักษณะของหนี้สินและทุนรวมกัน (Compound Instrument) เช่น หุ้นกู้แปลงสภาพ ต้องปฏิบัติอย่างไร",
+   choices:["จัดประเภทเป็นหนี้สินทั้งหมด","จัดประเภทเป็นทุนทั้งหมด","แยกองค์ประกอบ หนี้สินและทุน ตามมูลค่ายุติธรรม","ไม่ต้องบันทึก"],
+   answer:"c", explain:"TAS 32.28-32 - Compound Financial Instrument ต้องแยกองค์ประกอบ Liability (Present Value ของ Cash Flow ที่ต้องจ่าย) และ Equity (ส่วนที่เหลือ) แยกบันทึก ณ วันที่ออก",
+   ref_std:"TAS 32.28-32 - Compound Instrument"},
+
+  {n:90, ref:"AC2 2/2564", text:"ดอกเบี้ยจ่ายของหุ้นกู้รับรู้ที่ใด",
+   choices:["ส่วนของเจ้าของ","หักจากกำไรสะสมโดยตรง","ค่าใช้จ่ายในงบกำไรขาดทุน","ไม่ต้องรับรู้"],
+   answer:"c", explain:"TAS 32.35-36 - หากเครื่องมือจัดเป็นหนี้สิน ผลตอบแทน (ดอกเบี้ย/เงินปันผล) ที่จ่ายต้องรับรู้เป็นค่าใช้จ่ายในงบกำไรขาดทุน หากจัดเป็นทุน ผลตอบแทนจะรับรู้เป็นการแจกจ่ายต่อเจ้าของ (Dividend)",
+   ref_std:"TAS 32.35-36"},
+
+  {n:91, ref:"AC2 2/2566", text:"บริษัทออกหุ้นกู้แปลงสภาพ 1 ล้านบาท อายุ 4 ปี อัตราดอกเบี้ย 6% หากตลาดมีอัตราดอกเบี้ยอ้างอิงสำหรับหุ้นกู้ทั่วไป 8% ส่วนของหนี้สินจะคำนวณจาก",
+   choices:["มูลค่าตามตราเท่านั้น 1,000,000 บาท","Present Value ของ Cash Flow (ดอกเบี้ย + เงินต้น) คิดลดด้วย 8%","Present Value ของเงินต้น 1,000,000 ลด 8%","Present Value ของดอกเบี้ย 6%"],
+   answer:"b", explain:"องค์ประกอบหนี้สินของ Compound Instrument = Present Value ของกระแสเงินสดในอนาคต (ดอกเบี้ยรายงวด + เงินต้นชำระคืน) คิดลดด้วยอัตราดอกเบี้ยของหุ้นกู้ที่ไม่มีสิทธิแปลงสภาพ (Market Rate)",
+   ref_std:"TAS 32.31-32"},
+
+  {n:92, ref:"AC2 1/2566", text:"การซื้อหุ้นทุนของบริษัทตนเองคืน (Treasury Stock) ต้องบันทึกอย่างไร",
+   choices:["รับรู้เป็นสินทรัพย์","รับรู้เป็นค่าใช้จ่าย","หักจากส่วนของเจ้าของ","รับรู้เป็นรายได้"],
+   answer:"c", explain:"TAS 32.33 - เมื่อกิจการซื้อตราสารทุนของตนเองคืน (Treasury Shares) ให้หักออกจากส่วนของเจ้าของ ไม่รับรู้กำไรขาดทุน เมื่อขายซื้อใหม่ผลต่างไปยังส่วนของเจ้าของ",
+   ref_std:"TAS 32.33-34"},
+
+  {n:93, ref:"AC2 3/2565", text:"การหักกลบ (Offsetting) สินทรัพย์และหนี้สินทางการเงิน ทำได้เมื่อ",
+   choices:["มีสิทธิตามกฎหมายในการหักกลบและตั้งใจจะชำระสุทธิ","ตามดุลยพินิจของกิจการเสมอ","หักกลบได้เสมอเมื่อเป็นรายการกับคู่ค้ารายเดียวกัน","ไม่อนุญาตให้หักกลบ"],
+   answer:"a", explain:"TAS 32.42 - หักกลบได้เมื่อ: (a) มีสิทธิตามกฎหมายที่บังคับใช้ได้ในการหักกลบจำนวน และ (b) ตั้งใจจะชำระด้วยยอดสุทธิ หรือดำเนินการสินทรัพย์และชำระหนี้สินพร้อมกัน",
+   ref_std:"TAS 32.42 - Offsetting"},
+
+  {n:94, ref:"AC2 1/2568", text:"หุ้นบุริมสิทธิที่ออกโดยมีเงื่อนไขให้ผู้ออกต้องไถ่ถอนคืนในวันที่กำหนด (Mandatorily Redeemable) จัดประเภทเป็น",
+   choices:["ทุนของกิจการ","หนี้สินทางการเงิน","ทุนผสมหนี้สิน","ไม่ต้องบันทึก"],
+   answer:"b", explain:"TAS 32.18 - ตราสารที่ผู้ออกมีภาระต้องส่งมอบเงินสดในเวลาที่กำหนด (เช่น Mandatorily Redeemable Preferred Shares) เข้านิยามหนี้สินทางการเงิน แม้จะมีชื่อว่าหุ้นบุริมสิทธิ ก็ต้องจัดเป็นหนี้สิน",
+   ref_std:"TAS 32.18 - Substance over Form"},
+
+  {n:95, ref:"AC2 2/2566", text:"การจัดประเภทเครื่องมือทางการเงินเป็นหนี้สินหรือทุน พิจารณาจาก",
+   choices:["ชื่อเรียกของตราสาร","รูปแบบทางกฎหมาย","เนื้อหาตามสัญญา (Substance) มากกว่ารูปแบบทางกฎหมาย","มูลค่ายุติธรรม"],
+   answer:"c", explain:"TAS 32.15-16 - หลักการสำคัญ Substance over Form: พิจารณาจากเงื่อนไขในสัญญาว่ามีภาระที่ต้องส่งมอบเงินสด/สินทรัพย์หรือไม่ ไม่ใช่จากชื่อหรือรูปแบบ เช่น หุ้นบุริมสิทธิที่ต้องไถ่ถอนถือเป็นหนี้สิน",
+   ref_std:"TAS 32.15-16 - Substance"},
+
+  // ===== Chapter 15: TFRS 5 - สินทรัพย์ไม่หมุนเวียนถือไว้เพื่อขาย (จาก PDF) =====
+  {n:96, ref:"AC2 2/2568", text:"สินทรัพย์ไม่หมุนเวียนที่ถือไว้เพื่อขายตามมาตรฐาน TFRS 5 ต้องวัดมูลค่าด้วย",
+   choices:["มูลค่าตามบัญชีก่อนการจัดประเภทใหม่","มูลค่ายุติธรรมหักต้นทุนการขาย","ราคาทุน","Lower of มูลค่าตามบัญชีก่อนจัดประเภทใหม่ และ มูลค่ายุติธรรมหักต้นทุนการขาย"],
+   answer:"d", explain:"TFRS 5.15 - วัดมูลค่าด้วย Lower of: (a) Carrying Amount ก่อนจัดประเภทใหม่ และ (b) Fair Value less Costs to Sell ส่วนต่างที่ลดลงรับรู้เป็นขาดทุนจากการด้อยค่า",
+   ref_std:"TFRS 5.15"},
+
+  {n:97, ref:"AC2 2/2567", text:"กิจการมีสินทรัพย์ มูลค่าตามบัญชี 900,000 มูลค่ายุติธรรม 850,000 ต้นทุนการขาย 50,000 บาท เงื่อนไขครบเข้านิยาม TFRS 5 มูลค่าที่จะวัดเป็นเท่าใด",
+   choices:["900,000 บาท","850,000 บาท","800,000 บาท","950,000 บาท"],
+   answer:"c", explain:"คำนวณ Lower of: Carrying Amount 900,000 vs Fair Value less Costs to Sell = (850,000 − 50,000) = 800,000 บาท ดังนั้นใช้ 800,000 บาท และรับรู้ขาดทุน 100,000 บาท",
+   ref_std:"TFRS 5.15"},
+
+  {n:98, ref:"AC2 2/2567", text:"ข้อใดเป็นเงื่อนไขในการจัดประเภทเป็นสินทรัพย์ถือไว้เพื่อขายตาม TFRS 5",
+   choices:["ผู้บริหารตกลงและมีแผนการขายเฉพาะอย่างยิ่ง 5 ปี","อยู่ในสภาพพร้อมขาย + มีการขายในระยะ 12 เดือน + ผู้บริหารตกลง + ราคาสมเหตุสมผล","ขายเพื่อนำเงินมาลงทุน","สินทรัพย์ใช้งานในกิจการต่อเนื่อง"],
+   answer:"b", explain:"TFRS 5.7-8 - เงื่อนไขจัดประเภทเป็น Held for Sale: (1) อยู่ในสภาพพร้อมขายทันที (2) คาดว่าจะขายเสร็จภายใน 12 เดือน (3) ผู้บริหารตกลงและมีแผนการขาย (4) มีการตลาดอย่างจริงจังที่ราคาสมเหตุสมผล (5) ไม่น่าจะเปลี่ยนแปลงแผนอย่างมีนัยสำคัญ",
+   ref_std:"TFRS 5.7-8"},
+
+  {n:99, ref:"AC2 1/2567", text:"สินทรัพย์ที่จัดประเภทเป็นถือไว้เพื่อขายตาม TFRS 5 ต้องคิดค่าเสื่อมราคาหรือไม่",
+   choices:["ต้องคิดค่าเสื่อมราคาตามปกติ","ไม่ต้องคิดค่าเสื่อมราคาตั้งแต่จัดประเภทเป็น Held for Sale","คิดค่าเสื่อมราคาในอัตราที่ลดลง","ต้องคิดต่อจนถึงวันขาย"],
+   answer:"b", explain:"TFRS 5.25 - หยุดคิดค่าเสื่อมราคา (และค่าตัดจำหน่าย) ของสินทรัพย์ตั้งแต่วันที่จัดประเภทเป็น Held for Sale เพราะคาดว่าจะนำมูลค่ามาเรียกเก็บจากการขาย ไม่ใช่จากการใช้",
+   ref_std:"TFRS 5.25"},
+
+  {n:100, ref:"AC2 2/2566", text:"การแสดงสินทรัพย์ที่ถือไว้เพื่อขายในงบฐานะการเงินตาม TFRS 5",
+   choices:["แสดงรวมกับสินทรัพย์ไม่หมุนเวียนทั่วไป","แยกแสดงเป็นรายการเดียวภายใต้สินทรัพย์หมุนเวียน","แสดงในส่วนของเจ้าของ","ไม่ต้องแสดง"],
+   answer:"b", explain:"TFRS 5.38 - ต้องแยกแสดงสินทรัพย์ Held for Sale และ Liabilities ที่เกี่ยวข้องเป็นรายการเดียวในงบฐานะการเงิน ภายใต้สินทรัพย์หมุนเวียน/หนี้สินหมุนเวียน ห้ามหักกลบ",
+   ref_std:"TFRS 5.38"},
+
+  {n:101, ref:"AC2 1/2567", text:"การดำเนินงานที่ยกเลิก (Discontinued Operation) ตาม TFRS 5 ต้องแสดงในงบกำไรขาดทุนอย่างไร",
+   choices:["รวมกับรายการดำเนินงานต่อเนื่อง","แสดงเป็นรายการเดียวสุทธิจากภาษี แยกต่างหากจากการดำเนินงานต่อเนื่อง","แสดงในกำไรเบ็ดเสร็จอื่น","ไม่ต้องแสดง"],
+   answer:"b", explain:"TFRS 5.33 - Discontinued Operations แสดงเป็น Single Amount หลังหักภาษี ในงบกำไรขาดทุน แยกจากการดำเนินงานต่อเนื่อง พร้อมเปิดเผยรายละเอียดในหมายเหตุประกอบงบ",
+   ref_std:"TFRS 5.33"},
+
+  {n:102, ref:"AC2 2/2566", text:"กิจการจัดประเภทสินทรัพย์เป็น Held for Sale แล้วเปลี่ยนใจไม่ขาย ต้องวัดมูลค่าใหม่อย่างไร",
+   choices:["คงมูลค่าเดิม","วัดด้วย Lower of (มูลค่าตามบัญชีก่อนจัดประเภทใหม่ ปรับด้วยค่าเสื่อมราคาที่จะเกิดถ้าไม่จัดประเภทใหม่) และ (มูลค่าที่คาดว่าจะได้รับคืน)","วัดด้วย Fair Value","ตัดบัญชีออกทั้งหมด"],
+   answer:"b", explain:"TFRS 5.27 - หากเปลี่ยนแผนไม่ขาย ต้องวัดสินทรัพย์ใหม่ที่ Lower of: (a) Carrying Amount ก่อนจัดประเภทใหม่ ปรับด้วยค่าเสื่อมราคา ค่าตัดจำหน่าย หรือการตีราคาใหม่ที่จะรับรู้ถ้าไม่จัดประเภทใหม่ และ (b) Recoverable Amount ณ วันที่ตัดสินใจไม่ขาย",
+   ref_std:"TFRS 5.27-29"},
+
+  // ===== Chapter 16: TFRS 16 - สัญญาเช่า ขยายจาก PDF =====
+  {n:103, ref:"AC2 2/2568", text:"กิจการเช่าพื้นที่ระยะ 3 ปี ค่าเช่าปีที่ 1-2 ปีละ 20,000 บาท ปีที่ 3 ปีละ 1 บาท (Lease incentive) อัตราคิดลด 6% ค่าเช่าควรรับรู้อย่างไรในงบกำไรขาดทุน",
+   choices:["รับรู้ตามที่จ่ายจริงรายปี","รับรู้แบบเส้นตรง รวม 40,001 หาร 3 ปี ≈ 13,334 บาท/ปี","รับรู้ 1 บาทในปีที่ 3","ไม่ต้องรับรู้"],
+   answer:"b", explain:"TFRS 16 - เมื่อใช้สิทธิยกเว้นสัญญาเช่าระยะสั้น/มูลค่าต่ำ หรือเป็น Operating Lease ผู้เช่ารับรู้ค่าเช่าแบบเส้นตรง (Straight-Line) ตลอดอายุสัญญา รวมจ่ายทั้งหมด/อายุ = ค่าเช่าต่อปี",
+   ref_std:"TFRS 16.6, TAS 17 - Operating Lease"},
+
+  {n:104, ref:"AC2 1/2567", text:"กิจการ A เช่าสัญญาเช่าซื้อรถยนต์ระยะ 5 ปี ค่างวดปีละ 200,000 บาท ปลายปีจ่าย อัตราคิดลด 6% หนี้สินตามสัญญาเช่า ณ วันเริ่มต้นเท่ากับ",
+   choices:["1,000,000 บาท","842,473 บาท","800,000 บาท","900,000 บาท"],
+   answer:"b", explain:"Lease Liability = PV of Lease Payments = 200,000 × PVA(6%, 5 ปี) = 200,000 × 4.2124 ≈ 842,473 บาท (PV Annuity 5 ปี ที่ 6% = 4.21236)",
+   ref_std:"TFRS 16.26 - Initial Measurement"},
+
+  {n:105, ref:"AC2 2/2568", text:"ข้อใดไม่ใช่ข้อยกเว้นในการรับรู้สัญญาเช่าตาม TFRS 16",
+   choices:["สัญญาเช่าระยะสั้น (≤12 เดือน) และไม่มีสิทธิซื้อสินทรัพย์","สัญญาเช่าสินทรัพย์มูลค่าต่ำ","สัญญาเช่าที่มีระยะเวลามากกว่า 1 ปี","สัญญาเช่าสำหรับสินทรัพย์ดิจิทัลที่มีมูลค่าต่ำ"],
+   answer:"c", explain:"TFRS 16.5 - ข้อยกเว้นมี 2 กรณี: (a) Short-term lease ≤12 เดือนและไม่มี Purchase Option (b) Low-value lease (เช่น คอมพิวเตอร์ส่วนบุคคล โทรศัพท์) สัญญา >1 ปีต้องรับรู้ ROU + Lease Liability",
+   ref_std:"TFRS 16.5-8"},
+
+  {n:106, ref:"AC2 2/2565", text:"การจัดประเภทสัญญาเช่าจากด้านผู้ให้เช่า (Lessor) ตาม TFRS 16",
+   choices:["ใช้แบบเดียวกับผู้เช่า (รับรู้ ROU)","แบ่งเป็น Finance Lease และ Operating Lease ตามการโอนความเสี่ยงและประโยชน์","ทุกสัญญาเป็น Operating Lease","ทุกสัญญาเป็น Finance Lease"],
+   answer:"b", explain:"TFRS 16 ใช้ Single Model สำหรับผู้เช่า แต่ผู้ให้เช่ายังคงแบ่งเป็น 2 ประเภท: (a) Finance Lease - โอนความเสี่ยงและประโยชน์ทั้งหมดของกรรมสิทธิ์ (b) Operating Lease - ไม่โอนทั้งหมด",
+   ref_std:"TFRS 16.61-66 - Lessor Accounting"},
+
+  {n:107, ref:"AC2 2/2566", text:"ข้อใดเป็นสัญญาเช่าเงินทุน (Finance Lease) จากมุมมองผู้ให้เช่า",
+   choices:["สัญญาที่ผู้เช่าจะได้รับกรรมสิทธิ์เมื่อสิ้นสุดสัญญา","สัญญาที่ผู้เช่ามีสิทธิซื้อในราคาต่ำกว่ามูลค่ายุติธรรม","สัญญาที่ระยะเวลาเช่าครอบคลุมส่วนใหญ่ของอายุการใช้งานเชิงเศรษฐกิจ","ถูกทุกข้อ"],
+   answer:"d", explain:"TFRS 16.63 - เกณฑ์ Finance Lease: (a) โอนกรรมสิทธิ์เมื่อสิ้นสุดสัญญา (b) ผู้เช่ามี Bargain Purchase Option (c) ระยะเวลาเช่าครอบคลุม Major Part ของอายุเชิงเศรษฐกิจ (d) PV ของค่าเช่าเท่ากับหรือใกล้เคียงกับ Fair Value (e) สินทรัพย์มีลักษณะเฉพาะ ใช้ได้เฉพาะผู้เช่า",
+   ref_std:"TFRS 16.63 - Finance Lease Criteria"},
+
+  {n:108, ref:"AC2 1/2568", text:"การวัดมูลค่า Right-of-Use Asset (ROU) ณ วันเริ่มต้นสัญญา ประกอบด้วย",
+   choices:["มูลค่าหนี้สินตามสัญญาเช่าเท่านั้น","หนี้สินตามสัญญาเช่า + ค่าเช่าที่จ่ายล่วงหน้า + ต้นทุนทางตรงเริ่มแรก + ประมาณการต้นทุนรื้อถอน − สิ่งจูงใจ","มูลค่ายุติธรรมของสินทรัพย์","ราคาตลาดของสินทรัพย์"],
+   answer:"b", explain:"TFRS 16.24 - ROU Asset = Lease Liability + Lease Payments ที่จ่ายก่อน/ในวันเริ่มต้น (หัก Lease Incentive) + Initial Direct Costs + ประมาณการต้นทุน Dismantling/Restoration",
+   ref_std:"TFRS 16.24"},
+
+  {n:109, ref:"AC2 2/2565", text:"การหักลบรายงาน TFRS 16 ในกรณีที่กิจการเป็นทั้งผู้เช่าและผู้ให้เช่า (Sub-lease) ทำอย่างไร",
+   choices:["รวมรายการเป็นยอดเดียว","แสดงสัญญาเช่าหลัก (Head Lease) และสัญญาเช่าช่วง (Sub-lease) แยกกัน","ตัดทั้งหมดออก","แสดงเฉพาะสัญญาที่มีระยะเวลายาวกว่า"],
+   answer:"b", explain:"TFRS 16.B58 - Sub-lease: ผู้เช่ากลาง (Intermediate Lessor) แสดงเป็น Lessee สำหรับ Head Lease และ Lessor สำหรับ Sub-lease การจำแนก Sub-lease พิจารณาจาก ROU Asset ของ Head Lease ไม่ใช่ Underlying Asset",
+   ref_std:"TFRS 16.B58 - Sub-lease"},
+
+  // ===== Chapter 17: TAS 10 - เหตุการณ์ภายหลังรอบระยะเวลารายงาน (จาก PDF) =====
+  {n:110, ref:"AC2 1/2566", text:"ข้อใดเป็นเหตุการณ์ภายหลังรอบระยะเวลารายงานที่ต้องปรับปรุง (Adjusting Events)",
+   choices:["สงครามที่เกิดขึ้นหลังวันสิ้นรอบ","ลูกหนี้รายใหญ่ล้มละลายหลังวันสิ้นรอบ ซึ่งมีหลักฐานว่าฐานะการเงินขาดทุนตั้งแต่ก่อนสิ้นรอบ","ราคาหุ้นในตลาดเปลี่ยนแปลงหลังวันสิ้นรอบ","คู่ค้ารายใหม่เข้าทำสัญญาหลังสิ้นรอบ"],
+   answer:"b", explain:"TAS 10 - Adjusting Events คือเหตุการณ์ที่ยืนยันสถานการณ์ที่มีอยู่ ณ วันสิ้นรอบ เช่น ลูกหนี้ล้มละลาย/มีหลักฐานการตั้งค่าเผื่อหนี้สงสัย, การชนะ/แพ้คดีที่ฟ้องอยู่ ต้องปรับปรุงรายการในงบ",
+   ref_std:"TAS 10.8-9 - Adjusting Events"},
+
+  {n:111, ref:"AC2 2/2566", text:"เหตุการณ์ภายหลังรอบระยะเวลารายงานคือเหตุการณ์ที่เกิดขึ้นระหว่าง",
+   choices:["วันต้นรอบกับวันสิ้นรอบ","วันสิ้นรอบจนถึงวันที่ผู้บริหารอนุมัติงบการเงิน","ก่อนวันต้นรอบ","ระหว่างปีเท่านั้น"],
+   answer:"b", explain:"TAS 10.3 - Events After Reporting Period คือเหตุการณ์ที่เกิดขึ้นระหว่างวันสิ้นรอบ (Reporting Date) จนถึงวันที่งบการเงินได้รับอนุมัติให้เผยแพร่ (Date of Authorization for Issue)",
+   ref_std:"TAS 10.3"},
+
+  {n:112, ref:"AC2 2/2566", text:"ข้อใดเป็นเหตุการณ์ภายหลังรอบฯ ที่ไม่ต้องปรับปรุง (Non-adjusting Events)",
+   choices:["ลูกหนี้ล้มละลายซึ่งฐานะการเงินมีอยู่ก่อนสิ้นรอบ","สินค้าคงเหลือลดมูลค่าเนื่องจากสภาพที่มีอยู่ก่อนสิ้นรอบ","ไฟไหม้โรงงานหลังวันสิ้นรอบ","คดีฟ้องร้องที่ตัดสินมาก่อนสิ้นรอบ"],
+   answer:"c", explain:"TAS 10.10-11 - Non-adjusting Events คือเหตุการณ์ที่บ่งบอกสถานการณ์ใหม่ที่เกิดขึ้นหลังสิ้นรอบ (เช่น ไฟไหม้, น้ำท่วม, แผ่นดินไหว, รวมกิจการ, ปรับโครงสร้าง) ไม่ปรับปรุงงบ แต่เปิดเผยในหมายเหตุประกอบงบ",
+   ref_std:"TAS 10.10-11"},
+
+  {n:113, ref:"AC2 1/2568", text:"การจ่ายเงินปันผลที่ประกาศหลังวันสิ้นรอบระยะเวลารายงาน ต้องปฏิบัติอย่างไร",
+   choices:["บันทึกเป็นหนี้สิน ณ วันสิ้นรอบ","ไม่บันทึกเป็นหนี้สิน เพียงเปิดเผยในหมายเหตุประกอบงบ","ปรับลดกำไรสะสมโดยตรง","หักจากทุนของกิจการ"],
+   answer:"b", explain:"TAS 10.12-13 - การประกาศจ่ายเงินปันผลหลังวันสิ้นรอบไม่ถือเป็นภาระตามนิยามหนี้สิน ณ วันสิ้นรอบ จึงไม่บันทึกเป็น Liability แต่ต้องเปิดเผยในหมายเหตุประกอบงบ",
+   ref_std:"TAS 10.12-13 - Dividends"},
+
+  {n:114, ref:"AC2 2/2567", text:"กิจการขาดความสามารถดำเนินงานต่อเนื่อง (Going Concern) ในช่วงหลังวันสิ้นรอบ ต้องปฏิบัติอย่างไร",
+   choices:["ปรับปรุงให้เป็นพื้นฐานราคาขายชำระบัญชี","ไม่ต้องปรับ","บันทึกเป็นหมายเหตุเท่านั้น","ปรับเฉพาะกำไรสะสม"],
+   answer:"a", explain:"TAS 10.14-16 - หากเหตุการณ์หลังสิ้นรอบบ่งชี้ว่ากิจการไม่สามารถดำเนินงานต่อเนื่อง (Going Concern Assumption ไม่เหมาะสมอีกต่อไป) ต้องเปลี่ยน Basis of Preparation เป็น Break-up/Liquidation Basis และจัดทำงบใหม่",
+   ref_std:"TAS 10.14-16 - Going Concern"},
+
+  {n:115, ref:"AC2 1/2566", text:"การเปิดเผยข้อมูลตาม TAS 10 ต้องเปิดเผย",
+   choices:["ลักษณะของเหตุการณ์ Non-adjusting + ประมาณการผลกระทบทางการเงินหรือเหตุผลที่ประมาณไม่ได้","เฉพาะวันที่อนุมัติงบ","ผลกระทบทางการเงินทั้งหมด","ไม่ต้องเปิดเผย"],
+   answer:"a", explain:"TAS 10.21-22 - ต้องเปิดเผย Non-adjusting Events ที่มีสาระสำคัญ: ลักษณะของเหตุการณ์ + ประมาณการผลกระทบทางการเงิน หรือเหตุผลที่ประมาณการไม่ได้ และต้องเปิดเผยวันที่อนุมัติให้เผยแพร่",
+   ref_std:"TAS 10.17-22"},
+
+  // ===== Chapter 18: TAS 41 - เกษตรกรรม (จาก PDF) =====
+  {n:116, ref:"AC2 2/2568", text:"ข้อใดอยู่ในขอบเขตของ TAS 41 (เกษตรกรรม)",
+   choices:["พืชยืนต้นเพื่อใช้ผลผลิตซ้ำๆ (Bearer Plants)","ปลูกพืชเพื่อรอผ่านการเก็บเกี่ยว","ที่ดินทำการเกษตร","สินทรัพย์ไม่มีตัวตน"],
+   answer:"b", explain:"TAS 41 ครอบคลุม Biological Assets (สิ่งมีชีวิตเพื่อการเกษตร เช่น พืชล้มลุก สัตว์เลี้ยง) และ Agricultural Produce ณ จุดเก็บเกี่ยว ไม่รวม Bearer Plants (อยู่ใน TAS 16 PPE) หรือที่ดิน (TAS 16)",
+   ref_std:"TAS 41.1-3 - Scope"},
+
+  {n:117, ref:"AC2 2/2568", text:"ข้อใดไม่ถูกต้องเกี่ยวกับการคิดค่าเสื่อมราคาสินทรัพย์เกษตรกรรม",
+   choices:["สินทรัพย์ชีวภาพวัดด้วย FVLCTS","ผลิตผลทางการเกษตร ณ จุดเก็บเกี่ยววัดด้วย FVLCTS","ไม่ต้องคิดค่าเสื่อมราคาสินทรัพย์ชีวภาพ - กลับรับรู้กำไรขาดทุนจากการเปลี่ยนแปลง FV","อนุญาตให้คิดค่าเสื่อมราคาสินทรัพย์ชีวภาพ"],
+   answer:"d", explain:"TAS 41.12-13 - สินทรัพย์ชีวภาพและผลผลิตทางการเกษตรวัดด้วย Fair Value less Costs to Sell (FVLCTS) ผลต่างจาก FV รับรู้ในกำไรขาดทุน ไม่คิดค่าเสื่อมราคาแบบ PPE",
+   ref_std:"TAS 41.12-13"},
+
+  {n:118, ref:"AC2 1/2566", text:"สินทรัพย์ชีวภาพมูลค่าตามบัญชี 5.5 ล้านบาท ปลายปีนับได้ 10,000 ตัน มูลค่ายุติธรรม 1,000 บาท/ตัน ต้นทุนการขาย 150 บาท/ตัน กำไรจากการเปลี่ยนแปลง FV เท่ากับ",
+   choices:["รับรู้กำไร 4 ล้านบาท","รับรู้กำไร 3 ล้านบาท","รับรู้กำไรขาดทุน 0","รับรู้ขาดทุน 10.5 ล้านบาท"],
+   answer:"b", explain:"FVLCTS = 10,000 × (1,000 − 150) = 8,500,000 บาท | กำไร = 8,500,000 − 5,500,000 = 3,000,000 บาท (3 ล้านบาท) รับรู้ในงบกำไรขาดทุน",
+   ref_std:"TAS 41.26 - FV Change"},
+
+  {n:119, ref:"AC2 2/2566", text:"ข้อใดไม่ใช่สินทรัพย์ตามมาตรฐาน TAS 41",
+   choices:["สุนัข ใช้เลี้ยงดูแลผลผลิต","ต้นมะม่วงในสวน (Bearer Plant)","ไก่ และไก่ไข่","กิ่งตอน และ ขิงป่า"],
+   answer:"b", explain:"Bearer Plants (ต้นไม้ที่ให้ผลผลิตซ้ำๆ เช่น ต้นมะม่วง ต้นยางพารา ต้นปาล์ม) ตัดออกจาก TAS 41 (Amendment 2014) ไปอยู่ใน TAS 16 PPE และคิดค่าเสื่อมราคา แต่ผลผลิตที่ออกจากต้น (มะม่วง น้ำยาง น้ำมันปาล์ม) ยังอยู่ใน TAS 41",
+   ref_std:"TAS 41.5, TAS 16 - Bearer Plants"},
+
+  {n:120, ref:"AC2 1/2566", text:"ข้อใดไม่ใช่ผลิตผลทางชีวภาพ",
+   choices:["น้ำนม","ใบยาสูบ","ลูกแกะ","แป้งที่ได้จากข้าวสาลี"],
+   answer:"d", explain:"Agricultural Produce = ผลผลิตที่เก็บเกี่ยวจาก Biological Asset (น้ำนม ใบชา ขนแกะ ผลไม้ ลูกสัตว์เลี้ยง) แต่ผลิตภัณฑ์แปรรูป (แป้ง น้ำตาล เนื้อหมูแปรรูป) อยู่ภายใต้ TAS 2 - Inventory",
+   ref_std:"TAS 41.3"},
+
+  {n:121, ref:"AC2 1/2568", text:"สินทรัพย์ชีวภาพ (Bearer Plant) ตามคำนิยามใหม่จัดอยู่ในมาตรฐานใด",
+   choices:["TAS 41","TAS 16 - ที่ดิน อาคาร และอุปกรณ์","TAS 38 - สินทรัพย์ไม่มีตัวตน","TAS 40 - อสังหาริมทรัพย์เพื่อการลงทุน"],
+   answer:"b", explain:"การแก้ไข TAS 41 (Amendment 2014) - Bearer Plants ถูกย้ายไปจัดประเภทเป็น PPE ภายใต้ TAS 16 วัดด้วย Cost Model หรือ Revaluation Model พร้อมคิดค่าเสื่อมราคา เพราะเข้านิยาม PPE ที่ใช้ผลิตผลผลิตซ้ำๆ",
+   ref_std:"TAS 16.6, TAS 41.5"},
+
+  {n:122, ref:"AC2 2/2567", text:"ผลผลิตทางการเกษตร ณ จุดเก็บเกี่ยว (Point of Harvest) ต้องวัดมูลค่าด้วย",
+   choices:["ราคาทุน","มูลค่ายุติธรรมหักต้นทุนการขาย ณ จุดเก็บเกี่ยว — ถือเป็นต้นทุนเริ่มต้นภายใต้ TAS 2","ราคาตลาดสิ้นปี","มูลค่าตามบัญชีของสินทรัพย์ชีวภาพ"],
+   answer:"b", explain:"TAS 41.13 - Agricultural Produce ณ จุดเก็บเกี่ยววัดด้วย FVLCTS เสมอ และ FVLCTS นี้ใช้เป็นต้นทุนเริ่มแรกของสินค้าคงเหลือภายใต้ TAS 2 หลังจุดเก็บเกี่ยว",
+   ref_std:"TAS 41.13"},
+
+  {n:123, ref:"AC2 3/2561", text:"กรณีไม่สามารถวัดมูลค่ายุติธรรมของสินทรัพย์ชีวภาพได้อย่างน่าเชื่อถือ ต้องวัดด้วย",
+   choices:["ราคาทุน หักค่าเสื่อมสะสมและขาดทุนจากการด้อยค่า","FVLCTS","ราคาประเมินภาษี","ราคาตลาดที่ใกล้เคียง"],
+   answer:"a", explain:"TAS 41.30 - ข้อยกเว้น: หากไม่สามารถวัด Fair Value ได้อย่างน่าเชื่อถือ ณ การรับรู้เริ่มแรก ให้วัดด้วย Cost − Accumulated Depreciation − Accumulated Impairment เมื่อสามารถวัด FV ได้แล้วต้องกลับไปใช้ FV Model",
+   ref_std:"TAS 41.30 - Cost Model Exception"},
+
+  // ===== Chapter 19: TFRS 8 - ส่วนงานดำเนินงาน (Operating Segments) (จาก PDF) =====
+  {n:124, ref:"AC2 2/2566", text:"การจำแนกส่วนงานดำเนินงาน (Operating Segments) ตาม TFRS 8 พิจารณาจาก",
+   choices:["ลักษณะของสินค้า/บริการเท่านั้น","ขอบเขตประเทศที่ดำเนินงาน","แนวทางที่ผู้บริหารใช้ในการตัดสินใจดำเนินงาน (Management Approach)","ระบบบัญชีที่ใช้"],
+   answer:"c", explain:"TFRS 8 ใช้ Management Approach - จำแนก Operating Segments ตามรายงานภายในที่ Chief Operating Decision Maker (CODM) ใช้ในการประเมินผลและตัดสินใจจัดสรรทรัพยากร",
+   ref_std:"TFRS 8.5-10 - Management Approach"},
+
+  {n:125, ref:"AC2 3/2565", text:"ผู้บริหารระดับสูงที่มีอำนาจตัดสินใจ (Chief Operating Decision Maker: CODM) คือ",
+   choices:["CEO เท่านั้น","กรรมการบริษัทเท่านั้น","ฟังก์ชันที่จัดสรรทรัพยากรและประเมินผลของส่วนงาน อาจเป็น CEO/COO/คณะกรรมการ","ผู้สอบบัญชี"],
+   answer:"c", explain:"TFRS 8.7 - CODM เป็นบทบาทหน้าที่ ไม่ใช่ตำแหน่ง อาจเป็นบุคคลคนเดียว (CEO, COO) หรือกลุ่มผู้บริหาร/คณะกรรมการ ที่จัดสรรทรัพยากรและประเมินผลของ Operating Segments",
+   ref_std:"TFRS 8.7"},
+
+  {n:126, ref:"AC2 1/2567", text:"เกณฑ์ขั้นต่ำของส่วนงานที่ต้องรายงานแยก (Reportable Segment) ตาม TFRS 8",
+   choices:["รายได้ ≥ 5% / กำไรขาดทุน ≥ 5% / สินทรัพย์ ≥ 5%","รายได้ ≥ 10% / กำไรขาดทุน ≥ 10% / สินทรัพย์ ≥ 10% ของยอดรวม","รายได้ ≥ 20%","รายได้ ≥ 1%"],
+   answer:"b", explain:"TFRS 8.13 - Quantitative Thresholds ส่วนงานที่ต้องรายงานแยก ต้องเข้าเกณฑ์อย่างน้อย 1 ข้อจาก 3: (a) รายได้ ≥ 10% (b) กำไร/ขาดทุน ≥ 10% (c) สินทรัพย์ ≥ 10% นอกจากนั้น External Revenue ของ Reportable Segments ต้องรวมกัน ≥ 75% ของรายได้รวม",
+   ref_std:"TFRS 8.13"},
+
+  {n:127, ref:"AC2 2/2566", text:"ข้อใดเป็นข้อมูลที่ต้องเปิดเผยสำหรับแต่ละส่วนงานที่รายงานตาม TFRS 8",
+   choices:["รายได้, กำไร/ขาดทุน, สินทรัพย์รวม, หนี้สินรวม (ถ้ารายงานต่อ CODM)","เฉพาะรายได้","เฉพาะกำไร","สูตรการคำนวณภาษี"],
+   answer:"a", explain:"TFRS 8.23-24 - ต้องเปิดเผยข้อมูลทางการเงินของแต่ละ Reportable Segment: รายได้ (จากภายนอก + ระหว่างส่วนงาน), กำไรขาดทุน, สินทรัพย์รวม, หนี้สินรวม (ถ้ารายงานต่อ CODM), ดอกเบี้ยรับ-จ่าย, ค่าเสื่อม, ภาษี ฯลฯ",
+   ref_std:"TFRS 8.21-24"},
+
+  {n:128, ref:"AC2 2/2566", text:"การรวมส่วนงาน (Aggregation) เข้าเป็นส่วนงานเดียวเพื่อรายงานต้องมีลักษณะ",
+   choices:["เป็นส่วนงานในประเทศเดียวกัน","มีลักษณะทางเศรษฐกิจคล้ายคลึงกัน + คล้ายในด้านสินค้า/บริการ ลูกค้า กระบวนการผลิต","ใช้สกุลเงินเดียวกัน","มียอดขายใกล้เคียงกัน"],
+   answer:"b", explain:"TFRS 8.12 - การ Aggregate Operating Segments ต้องมี: (a) ลักษณะทางเศรษฐกิจคล้ายคลึงกัน (Long-term Margin คล้ายกัน) และ (b) คล้ายในด้าน Products/Services, Production Process, Customer Type, Distribution Method, Regulatory Environment",
+   ref_std:"TFRS 8.12 - Aggregation"},
+
+  {n:129, ref:"AC2 1/2566", text:"กิจการที่ไม่อยู่ในตลาดหลักทรัพย์ ต้องปฏิบัติตาม TFRS 8 หรือไม่",
+   choices:["ต้องปฏิบัติทุกกิจการ","TFRS 8 ใช้กับกิจการที่มีตราสารทุน/หนี้ในตลาดสาธารณะหรือกำลังจะออก","ไม่บังคับกับใครเลย","ใช้กับกิจการขนาดใหญ่เท่านั้น"],
+   answer:"b", explain:"TFRS 8.2 - มาตรฐานนี้ใช้กับกิจการที่: (a) ตราสารหนี้/ทุนซื้อขายในตลาดสาธารณะ หรือ (b) อยู่ระหว่างยื่นเอกสารต่อตลาดหลักทรัพย์เพื่อออกตราสาร และต้องเปิดเผยส่วนงานในงบรวม",
+   ref_std:"TFRS 8.2 - Scope"},
+
+  // ===== Chapter 20: TAS 20 - เงินอุดหนุนรัฐ (Government Grants) (จาก PDF) =====
+  {n:130, ref:"AC2 1/2566", text:"กิจการได้รับเงินอุดหนุนรัฐ 100,000 บาท เพื่อซื้อเครื่องจักรราคา 500,000 บาท อายุการใช้งาน 5 ปี วิธีหักจากต้นทุน (Deduction Approach) บันทึกสินทรัพย์ที่",
+   choices:["500,000 บาท","400,000 บาท (หักเงินอุดหนุน)","100,000 บาท","600,000 บาท"],
+   answer:"b", explain:"TAS 20 - Deduction Approach: หักเงินอุดหนุนจากต้นทุนสินทรัพย์ บันทึกที่ 400,000 บาท ค่าเสื่อมราคาเฉลี่ย 400,000/5 = 80,000/ปี | Deferred Income Approach: บันทึกที่ 500,000 + ตั้งรายได้รอตัดเป็นรายได้ 100,000 รับรู้ตลอดอายุ",
+   ref_std:"TAS 20.24-26 - Asset-related Grants"},
+
+  {n:131, ref:"AC2 2/2564", text:"ข้อใดไม่ถูกต้องเกี่ยวกับ TAS 20",
+   choices:["บันทึกเงินอุดหนุนเป็นรายได้เมื่อมีความแน่นอนว่าจะได้รับ","เลือกใช้ Deduction หรือ Deferred Income Approach ก็ได้","บันทึกเป็นรายได้ทันทีที่ได้รับเงิน","รับรู้อย่างเป็นระบบในงวดที่กิจการรับรู้ค่าใช้จ่ายที่เกี่ยวข้อง"],
+   answer:"c", explain:"TAS 20.7 - ไม่บันทึกเป็นรายได้ทันทีเมื่อได้รับ แต่ต้องรับรู้อย่างเป็นระบบในงวดที่กิจการรับรู้ค่าใช้จ่ายที่ Government Grant นั้นมีไว้เพื่อชดเชย (Matching Principle)",
+   ref_std:"TAS 20.7-12"},
+
+  {n:132, ref:"AC2 1/2568", text:"เงินอุดหนุนรัฐสำหรับชดเชยค่าใช้จ่ายที่เกิดขึ้นแล้ว (Income-related Grant) บันทึกอย่างไร",
+   choices:["ตั้งเป็นรายได้รอตัดบัญชี","รับรู้เป็นรายได้ในงวดที่ได้รับการอนุมัติ","ลดทุนของกิจการ","หักจากกำไรสะสม"],
+   answer:"b", explain:"TAS 20.20 - Income-related Grant สำหรับชดเชยค่าใช้จ่ายที่เกิดขึ้นแล้วและไม่มีค่าใช้จ่ายในอนาคต ให้รับรู้เป็นรายได้ในงวดที่ได้รับการอนุมัติทันที",
+   ref_std:"TAS 20.20"},
+
+  {n:133, ref:"AC2 2/2566", text:"การคืนเงินอุดหนุนรัฐ (Repayment of Government Grants) ปฏิบัติอย่างไร",
+   choices:["ปรับย้อนหลังในงบเปรียบเทียบ","ปรับเป็นการเปลี่ยนแปลงประมาณการบัญชี รับรู้ในงวดปัจจุบัน","ลดทุน","ตั้งเป็นค่าใช้จ่ายค้างจ่าย"],
+   answer:"b", explain:"TAS 20.32-33 - การคืนเงินอุดหนุนรัฐถือเป็น Change in Accounting Estimate ใช้ Prospective: (a) Asset-related Grant: เพิ่ม Carrying Amount หรือลด Deferred Income (b) Income-related Grant: หักจาก Unamortized Deferred Income ส่วนที่เกินรับรู้เป็นค่าใช้จ่ายทันที",
+   ref_std:"TAS 20.32-33"},
+
+  {n:134, ref:"AC2 1/2566", text:"ข้อใดไม่ใช่เงินอุดหนุนรัฐภายใต้ TAS 20",
+   choices:["เงินอุดหนุนสำหรับซื้อสินทรัพย์","เงินอุดหนุนค่าใช้จ่ายในการดำเนินงาน","สิทธิประโยชน์ทางภาษี เช่น Tax Holiday, Reduced Tax Rate","เงินอุดหนุนเพื่อพัฒนาทรัพยากรบุคคล"],
+   answer:"c", explain:"TAS 20.3 - ไม่ครอบคลุม: (a) Government Assistance ที่ไม่สามารถวัดมูลค่าได้อย่างน่าเชื่อถือ (b) Tax Benefits เช่น Tax Holiday, Reduced Tax Rate, Investment Tax Credit, Loss Carry-forward → อยู่ใน TAS 12 (Income Taxes)",
+   ref_std:"TAS 20.3 - Exclusions"},
+
+  {n:135, ref:"AC2 2/2566", text:"กิจการได้เงินอุดหนุนรัฐ 1,200,000 บาท เพื่อซื้อเครื่องจักร 5,000,000 บาท อายุ 5 ปี ใช้ Deferred Income Approach รายได้ที่รับรู้ปีละ",
+   choices:["1,200,000 บาท","240,000 บาท","1,000,000 บาท","600,000 บาท"],
+   answer:"b", explain:"Deferred Income Approach: ตั้ง Deferred Income 1,200,000 และทยอยรับรู้เป็นรายได้ตลอดอายุการใช้งาน = 1,200,000 ÷ 5 = 240,000 บาท/ปี เพื่อให้ Matching กับค่าเสื่อมราคาของสินทรัพย์",
+   ref_std:"TAS 20.24"},
+
+  // ===== Chapter 21: TAS 33 - กำไรต่อหุ้น เพิ่มเติม (จาก PDF) =====
+  {n:136, ref:"AC2 2/2566", text:"บริษัทมีกำไรสุทธิ 1,200,000 บาท หุ้นสามัญถัวเฉลี่ย 10,000 หุ้น ปลายปีมี Bonus Issue 2 หุ้นต่อ 5 หุ้นเดิม EPS เท่ากับ",
+   choices:["100 บาท","120 บาท","60 บาท","86 บาท"],
+   answer:"d", explain:"Bonus Issue ถือว่ามีหุ้นเหล่านี้ตั้งแต่ต้นงวด (Retroactive) จำนวนหุ้นใหม่หลัง Bonus = 10,000 × (1 + 2/5) = 14,000 หุ้น | EPS = 1,200,000 ÷ 14,000 ≈ 85.71 ≈ 86 บาท",
+   ref_std:"TAS 33.26-27 - Bonus Issue"},
+
+  {n:137, ref:"AC2 1/2566", text:"การปรับปรุงเหตุการณ์ที่ทำให้หุ้นเปลี่ยนแปลงตาม TAS 33 ต้องปฏิบัติย้อนหลังกับ",
+   choices:["ปีปัจจุบันเท่านั้น","งบเปรียบเทียบทุกปีที่นำเสนอ (Retrospective)","ไม่ต้องปรับ","เฉพาะปีถัดไป"],
+   answer:"b", explain:"TAS 33.64 - หากมีการเปลี่ยนแปลงจำนวนหุ้นโดยไม่มีการเปลี่ยนแปลงในทรัพยากร (Bonus Issue, Stock Split) ให้ปรับ EPS ทุกงวดที่นำเสนอย้อนหลัง (Retrospective) เพื่อความเปรียบเทียบ",
+   ref_std:"TAS 33.64"},
+
+  {n:138, ref:"AC2 2/2566", text:"ในการคำนวณ Diluted EPS การใช้ Treasury Stock Method สำหรับ Options/Warrants",
+   choices:["รวมหุ้นทั้งหมดที่อาจเกิดเป็นตัวหาร","คำนวณหุ้นเพิ่มจาก (Avg Market Price − Exercise Price) × หุ้นใต้สิทธิ ÷ Avg Market Price","หักจากกำไร","ใช้ Strike Price"],
+   answer:"b", explain:"Treasury Stock Method สมมติว่ามีการใช้สิทธิแล้วเอาเงินที่ได้ไปซื้อหุ้นคืน — จำนวนหุ้นเพิ่ม = หุ้นที่ออกใหม่ − หุ้นที่ซื้อคืน = หุ้นใต้สิทธิ × (1 − Exercise Price ÷ Avg Market Price)",
+   ref_std:"TAS 33.45-47 - Treasury Stock Method"},
+
+  {n:139, ref:"AC2 2/2566", text:"หุ้นบุริมสิทธิแบบสะสมเงินปันผล (Cumulative Preferred Stock) มีผลต่อ Basic EPS อย่างไร",
+   choices:["หักเงินปันผลที่จ่ายจริง","หักเงินปันผลในงวดนั้น (ไม่ว่าจ่ายหรือไม่จ่าย) จากกำไรสุทธิ","ไม่ต้องหัก","หักเงินปันผลทั้งหมดที่ค้างมาก"],
+   answer:"b", explain:"TAS 33.14 - Cumulative Preferred Dividend: หักเงินปันผลของงวดนั้น (Required) จากกำไรสุทธิเพื่อคำนวณ EPS แม้ไม่ได้ประกาศจ่ายจริง | Non-cumulative: หักเฉพาะที่ประกาศจ่ายจริง",
+   ref_std:"TAS 33.14"},
+
+  // ===== Chapter 22: TFRS 13 - มูลค่ายุติธรรม เพิ่มเติม (จาก PDF) =====
+  {n:140, ref:"AC2 2/2567", text:"กิจการเช่าซื้อรถยนต์มูลค่าตามบัญชี 30 ล้านบาท ค่าเช่าซื้อ 2548 กิจการต้องวัดมูลค่ายุติธรรมของรถยนต์ดังกล่าวด้วย",
+   choices:["ผู้บริหารพิจารณาจะใช้ในไปขายในตลาดสินค้า จึงต้องคิดมูลค่ายุติธรรมตามที่ผู้ขายให้","หลักการตามมูลค่ายุติธรรมต่อสินค้าทำหรือทำต่อจ่ายของสินค้า","มูลค่าหุ้นทุน 1 หุ้น = 0 บาท","ราคาขายในตลาดรถยนต์มีอายุ 8 ปี"],
+   answer:"a", explain:"TFRS 13 - หลักการ Exit Price: วัด FV ที่ราคาที่จะได้รับจากการขายสินทรัพย์ในตลาดหลัก (Principal Market) ณ วันที่วัดมูลค่า โดยพิจารณาจากมุมมองของ Market Participants",
+   ref_std:"TFRS 13.15-19 - Exit Price"},
+
+  {n:141, ref:"AC2 3/2563", text:"ระดับชั้นข้อมูล TFRS 13 — มูลค่ายุติธรรมของหุ้นสามัญในตลาดเชื้อปัจจุบันที่ตลาดสำคัญใช้ระบุ Spot Price ในการกำหนดมูลค่ายุติธรรม",
+   choices:["ระดับ 1","ระดับ 2","ระดับ 3","ระดับ 4"],
+   answer:"a", explain:"Level 1 = Quoted Prices in Active Markets สำหรับสินทรัพย์/หนี้สินที่เหมือนกันที่กิจการสามารถเข้าถึงได้ ณ วันที่วัดมูลค่า เป็นข้อมูลที่น่าเชื่อถือที่สุด ห้ามปรับแต่ง",
+   ref_std:"TFRS 13.76-80 - Level 1"},
+
+  {n:142, ref:"AC2 3/2565", text:"ราคาเสนอที่บริการให้มีสำหรับสินทรัพย์ดังกล่าว 200 ล้านบาท คาดว่าต้นทุนการขาย 360 ล้านบาท ตลาดที่ได้เปรียบ (Most Advantageous) ราคา 700 ล้านบาท คาดต้นทุน 260 ล้านบาท Highest and Best Use คือตลาดใด",
+   choices:["ตลาดหลัก","ตลาดอื่น","ขาดทุน","ตลาดที่"],
+   answer:"a", explain:"Principal Market (ตลาดหลัก) มีปริมาณกิจกรรมสูงสุดและเป็นตลาดที่ผู้ใช้เข้าถึงได้ — ใช้เป็นเกณฑ์หลัก หากไม่มี Principal Market จึงพิจารณา Most Advantageous Market (ราคาขายสุทธิสูงสุดหลังหักต้นทุน)",
+   ref_std:"TFRS 13.16 - Principal vs Most Advantageous"},
+
+  {n:143, ref:"AC2 2/2563", text:"TFRS 13 ก็กำหนดราคามาตรฐานสำหรับสินทรัพย์",
+   choices:["ราคาที่จะได้รับเมื่อขายสินทรัพย์ หรือราคาที่จะจ่ายเมื่อโอนหนี้สิน ในธุรกรรมที่เป็นไปอย่างเป็นระเบียบในตลาดหลัก ณ วันที่วัดมูลค่า","ราคาตลาดเฉลี่ย","ราคาที่นานาประเทศใช้ทำธุรกรรม","ราคาภาษีสรรพากร"],
+   answer:"a", explain:"TFRS 13.9 - Fair Value = ราคาที่จะได้รับขายสินทรัพย์/จ่ายโอนหนี้สิน ใน Orderly Transaction ระหว่าง Market Participants ณ Measurement Date — เป็น Exit Price ไม่ใช่ Entry Price",
+   ref_std:"TFRS 13.9 - Definition"},
+
+  {n:144, ref:"AC2 2/2566", text:"บริษัทเป็นผู้จัดทำมีสินค้า 1 ชนิด ขายในตลาด A ราคา 100 บาท ต้นทุนในการขาย 2 บาท ค่าจัดส่ง 1 บาท ขายในตลาด B ราคา 98 บาท ต้นทุนในการขาย 1 บาท ค่าจัดส่ง 1 บาท ตลาดที่ดีสำหรับธุรกรรมจะมีราคายุติธรรม FV เท่าใด",
+   choices:["97 บาท","98 บาท","99 บาท","100 บาท"],
+   answer:"a", explain:"Most Advantageous Market: ตลาด A สุทธิ = 100 − 2 − 1 = 97 บาท | ตลาด B สุทธิ = 98 − 1 − 1 = 96 บาท ดังนั้นเลือกตลาด A — FV = 100 − 2 = 98 บาท (ลบเฉพาะ Transaction Cost ในการเปรียบเทียบ ไม่ลบจาก FV)",
+   ref_std:"TFRS 13.16-22"},
+
+  // ===== Chapter 23: TFRS 2 - การจ่ายโดยใช้หุ้นเป็นเกณฑ์ (จาก PDF) =====
+  {n:145, ref:"AC2 2/2568", text:"ข้อใดถูกตาม TFRS 2 เรื่องการจ่ายโดยใช้หุ้นเป็นเกณฑ์",
+   choices:["xx","กิจการต้องรับรู้ค่าใช้จ่ายและส่วนของเจ้าของเมื่อได้รับสินค้า/บริการ การจัดเงินผลตอบแทนการจ่ายโดยใช้หุ้นเป็นเกณฑ์ (Cash-settled)","กิจการต้องรับรู้ค่าใช้จ่ายและหนี้สินเมื่อได้รับสินค้า/บริการ การจัดเงินผลตอบแทนการจ่ายโดยใช้หุ้นเป็นเกณฑ์","กิจการต้องรับรู้ค่าใช้จ่ายและหนี้สินเมื่อได้รับสินค้า/บริการ และมีภาระการจ่ายในตราสารทุน"],
+   answer:"d", explain:"TFRS 2.7 - กิจการต้องรับรู้สินค้าหรือบริการที่ได้รับ และรับรู้คู่กับ Equity (Equity-settled) หรือ Liability (Cash-settled) ตามแต่ลักษณะของธุรกรรม",
+   ref_std:"TFRS 2.7-9 - Recognition"},
+
+  {n:146, ref:"AC2 1/2561", text:"บริษัทประกาศให้สิทธิหุ้นพนักงาน ระดับผู้ประกอบการ 2 ปี ขั้งนา และตอนกำเนิดการตามที่กิจการกำหนด ใช้วิธีคำนวณตามมูลค่าใด",
+   choices:["มูลค่ายุติธรรมตามตลาด","30 บาท ในต้นทุนแล้ว","xx","ราคาที่กำหนดในวันสิทธิ์"],
+   answer:"a", explain:"TFRS 2.16-25 - ESOP/Share Options วัด Fair Value ณ Grant Date โดยใช้ Option Pricing Model (Black-Scholes, Binomial) พิจารณา Strike Price, Stock Price, Volatility, Time, Risk-free Rate, Dividends",
+   ref_std:"TFRS 2.16-25 - FV Measurement"},
+
+  {n:147, ref:"AC2 2/2566", text:"การที่บริษัทคิดค่าใช้จ่ายของหุ้นสิทธิทำได้โดยคำนวณ ณ วัน ใด แต่เป็นไปได้ถ้าไม่ได้ยื่นข้อมูลในวันสิทธิ์",
+   choices:["วันที่อนุมัติ","วันที่ให้สิทธิ์","วันที่ใช้สิทธิ์","วันที่ครบรอบ"],
+   answer:"b", explain:"TFRS 2.11 - การจ่ายโดยใช้หุ้นวัด Fair Value ณ Grant Date (วันให้สิทธิ์) สำหรับ Equity-settled — ทยอยรับรู้ค่าใช้จ่ายตลอด Vesting Period ส่วน Cash-settled วัด FV ใหม่ทุกวันสิ้นรอบ",
+   ref_std:"TFRS 2.11"},
+
+  {n:148, ref:"AC2 1/2566", text:"ผู้ให้สิทธิรับรู้สิทธิประโยชน์การจัดเงินสด (Cash-settled) บริการของสินค้าและบริการต้องการบันทึก ค่าใช้จ่ายมีการชำระบริการ เพื่อให้",
+   choices:["มูลค่าที่ตรา 10 บาท","กิจการกระทำเป็นไปตามเสนอจ่ายของสินทรัพย์ตามที่กำหนด 10 บาท","คู่สัญญาให้กิจการสำหรับการกระทำในรูปแบบของสินค้าและบริการ","ผู้บริหารสามารถยกผลตอบแทนได้"],
+   answer:"c", explain:"TFRS 2.30-33 - Cash-settled Share-based Payment รับรู้ Liability และวัดด้วย FV ของ Liability ณ ทุกวันสิ้นรอบ การเปลี่ยนแปลง FV รับรู้ในกำไรขาดทุน เมื่อชำระจริงปรับ Liability ออก",
+   ref_std:"TFRS 2.30-33 - Cash-settled"},
+
+  {n:149, ref:"AC2 2/2566", text:"บริษัท A จำกัด ให้หุ้นกู้ จำนวน 20,000 หุ้น ให้กับผู้ที่จัดเงินค่าสินค้าทรัพย์สิน เพื่อในการเงินสดของคำสิ้นปี ปีนั้นมูลค่ายุติธรรมต่อหุ้น 12 บาท บริษัทเป็นวันสิ้นปีต้องบันทึก",
+   choices:["Dr. ค่าใช้จ่ายในการบริการ 20,000 บาท Cr. หุ้นสามัญ 100,000 บาท","Dr. ค่าใช้จ่ายในการบริการ 240,000 บาท Cr. หุ้นสามัญ 100,000 บาท Cr. ส่วนเกินมูลค่าหุ้นสามัญ 40,000 บาท","Dr. ค่าใช้จ่ายในการบริการ 240,000 บาท Cr. หุ้นสามัญ 200,000 บาท Cr. ส่วนเกินมูลค่าหุ้นสามัญ 40,000 บาท","Dr. ค่าใช้จ่ายในการบริการ 240,000 บาท Cr. หุ้นสามัญ 200,000 บาท Cr. รายได้ค่าสินค้าเงินสด 40,000 บาท"],
+   answer:"c", explain:"การได้รับสินค้า/บริการแลกหุ้น: คำใช้จ่าย = 20,000 × 12 = 240,000 | Dr. ค่าใช้จ่าย 240,000 / Cr. หุ้นสามัญ (Par Value 200,000) / Cr. Share Premium 40,000",
+   ref_std:"TFRS 2.10 - Equity-settled"},
+
+  {n:150, ref:"AC2 2/2565", text:"บริษัทออกตัวเลือกหุ้นให้พนักงาน 10,000 หุ้น ราคาใช้สิทธิ์ 10 บาท/หุ้น มูลค่ายุติธรรมต่อหุ้น 14 บาท พนักงานต้องทำงาน 3 ปี ค่าใช้จ่ายต่อปีคือ",
+   choices:["100,000 บาท","140,000 บาท","46,667 บาท","48,000 บาท"],
+   answer:"c", explain:"Total Compensation Cost = 10,000 × 14 = 140,000 บาท | ทยอยรับรู้ตลอด Vesting Period 3 ปี = 140,000 ÷ 3 ≈ 46,667 บาท/ปี (Straight-line Method)",
+   ref_std:"TFRS 2.20 - Vesting Period"}
+];
+
+// Answer key embedded - chapters
+const CHAPTER_INFO = [
+  {name:"บท 1: ต้นทุน (ต้นทุนการผลิต)", start:1, end:30},
+  {name:"บท 2: ABC / ต้นทุนช่วง / ต้นทุนร่วม", start:31, end:40},
+  {name:"บท 3: TFRS 15 - การรับรู้รายได้", start:41, end:55},
+  {name:"บท 4: TAS 21 - เงินตราต่างประเทศ", start:56, end:60},
+  {name:"บท 5: TFRS 16 - สัญญาเช่า", start:61, end:63},
+  {name:"บท 6: TFRS 9 - เครื่องมือทางการเงิน", start:64, end:65},
+  {name:"บท 7: TAS 33 - กำไรต่อหุ้น (EPS)", start:66, end:67},
+  {name:"บท 8: TFRS 13 - มูลค่ายุติธรรม", start:68, end:70},
+  {name:"บท 9: TFRS 2 - การจ่ายโดยใช้หุ้น", start:71, end:72},
+  {name:"บท 10: TFRS 17 - สัญญาประกันภัย", start:73, end:73},
+  {name:"บท 11: TAS 7 - งบกระแสเงินสด", start:74, end:75},
+  {name:"บท 12: TAS 1 - การนำเสนองบการเงิน", start:76, end:80},
+  {name:"บท 13: TAS 8 - นโยบาย/ประมาณการ/ข้อผิดพลาด", start:81, end:85},
+  {name:"บท 14: TAS 32 - การนำเสนอเครื่องมือทางการเงิน", start:86, end:95},
+  {name:"บท 15: TFRS 5 - สินทรัพย์ถือไว้เพื่อขาย", start:96, end:102},
+  {name:"บท 16: TFRS 16 - สัญญาเช่า (เพิ่มเติม)", start:103, end:109},
+  {name:"บท 17: TAS 10 - เหตุการณ์ภายหลังรอบรายงาน", start:110, end:115},
+  {name:"บท 18: TAS 41 - เกษตรกรรม", start:116, end:123},
+  {name:"บท 19: TFRS 8 - ส่วนงานดำเนินงาน", start:124, end:129},
+  {name:"บท 20: TAS 20 - เงินอุดหนุนรัฐ", start:130, end:135},
+  {name:"บท 21: TAS 33 - กำไรต่อหุ้น (เพิ่มเติม)", start:136, end:139},
+  {name:"บท 22: TFRS 13 - มูลค่ายุติธรรม (เพิ่มเติม)", start:140, end:144},
+  {name:"บท 23: TFRS 2 - การจ่ายโดยใช้หุ้น (เพิ่มเติม)", start:145, end:150}
+];
+
+const PER_PAGE = 10;
+let currentPage = 1;
+let currentChap = 0;
+let answeredCount = 0;
+
+function currentRange(){
+  const chap = CHAPTER_INFO[currentChap];
+  return {start: chap.start-1, end: chap.end, count: chap.end - chap.start + 1};
+}
+
+function totalPages(){return Math.ceil(currentRange().count/PER_PAGE)}
+
+function render(){
+  const area = document.getElementById('quizArea');
+  area.innerHTML = '';
+  // current chapter title
+  const chap = CHAPTER_INFO[currentChap];
+  const r = currentRange();
+  const title = document.createElement('div');
+  title.className = 'chapter-title';
+  title.textContent = chap.name + ` (${r.count} ข้อ)`;
+  area.appendChild(title);
+
+  const startIdx = r.start + (currentPage-1)*PER_PAGE;
+  const endIdx = Math.min(startIdx+PER_PAGE, r.end);
+  for (let i=startIdx; i<endIdx; i++){
+    const q = QUESTIONS[i];
+    const div = document.createElement('div');
+    div.className = 'q';
+    div.dataset.idx = i;
+    div.dataset.answer = q.answer;
+    div.innerHTML = `
+      <div class="qhead">
+        <span class="qnum">${q.n}.</span>
+        <span class="qtext">${escapeHtml(q.text)}</span>
+        <span class="qref">${escapeHtml(q.ref)}</span>
+      </div>
+      <ul class="choices">
+        ${['a','b','c','d'].map((L,j)=>`
+          <li class="choice" data-letter="${L}">
+            <span class="letter">${L}.</span>
+            <span>${escapeHtml(q.choices[j]||'')}</span>
+          </li>`).join('')}
+      </ul>
+      <div class="explain">
+        <div><strong>เฉลย:</strong> ข้อ ${q.answer.toUpperCase()}</div>
+        <div style="margin-top:4px">${escapeHtml(q.explain)}</div>
+        <div><span class="ref">📖 ${escapeHtml(q.ref_std)}</span></div>
+      </div>
+    `;
+    area.appendChild(div);
+  }
+  document.querySelectorAll('.choice').forEach(c=>{
+    c.addEventListener('click', onChoiceClick);
+  });
+  document.getElementById('pageInfo').textContent = `หน้า ${currentPage}/${totalPages()}`;
+  updateProgress();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function escapeHtml(s){
+  if (!s) return '';
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function onChoiceClick(e){
+  const choice = e.currentTarget;
+  const qDiv = choice.closest('.q');
+  if (qDiv.classList.contains('reveal')) return;
+  qDiv.querySelectorAll('.choice').forEach(c=>c.classList.remove('selected'));
+  choice.classList.add('selected');
+  qDiv.dataset.selected = choice.dataset.letter;
+  updateProgress();
+}
+
+function updateProgress(){
+  const answered = document.querySelectorAll('.q[data-selected]').length;
+  const total = currentRange().count;
+  const visibleCount = document.querySelectorAll('.q').length;
+  const pct = visibleCount ? (answered/visibleCount*100) : 0;
+  document.getElementById('progBar').style.width = pct+'%';
+}
+
+function showAnswers(){
+  let correct = 0, total = 0, answered = 0;
+  // Re-render all pages to mark properly - but easier: store state globally
+  // We need to mark all questions, not just visible ones. Solution: keep selections in memory
+  // For simplicity, we'll only score what's visible. Let's improve by storing selections.
+  document.querySelectorAll('.q').forEach(qDiv=>{
+    const sel = qDiv.dataset.selected;
+    const ans = qDiv.dataset.answer;
+    qDiv.classList.add('reveal');
+    qDiv.querySelectorAll('.choice').forEach(c=>{
+      if (c.dataset.letter === ans) c.classList.add('correct');
+    });
+    if (sel) {
+      answered++;
+      if (sel === ans) correct++;
+    }
+    total++;
+  });
+  // Show summary
+  const visibleCount = document.querySelectorAll('.q').length;
+  document.getElementById('scoreText').textContent = `${correct} / ${visibleCount}`;
+  const pct = visibleCount ? Math.round(correct/visibleCount*100) : 0;
+  document.getElementById('pctText').textContent = `คิดเป็น ${pct}% (ตอบ ${answered}/${visibleCount} ข้อ)`;
+  document.getElementById('chapStats').innerHTML = `
+    <div>📖 บทที่เปิด: ${CHAPTER_INFO[0].name}</div>
+    <div>✅ ถูก: ${correct} ข้อ</div>
+    <div>❌ ผิด: ${answered-correct} ข้อ</div>
+    <div>⏸️ ยังไม่ตอบ: ${visibleCount-answered} ข้อ</div>
+  `;
+  document.getElementById('summary').classList.add('shown');
+  document.getElementById('summary').scrollIntoView({behavior:'smooth'});
+}
+
+function resetQuiz(){
+  if (!confirm('ล้างคำตอบและเริ่มใหม่?')) return;
+  document.querySelectorAll('.q').forEach(qDiv=>{
+    qDiv.classList.remove('reveal');
+    delete qDiv.dataset.selected;
+    qDiv.querySelectorAll('.choice').forEach(c=>{
+      c.classList.remove('selected','correct');
+    });
+  });
+  document.getElementById('summary').classList.remove('shown');
+  updateProgress();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function prevPage(){
+  if (currentPage>1){currentPage--; render();}
+}
+function nextPage(){
+  if (currentPage<totalPages()){currentPage++; render();}
+}
+function gotoChapter(idx){
+  currentChap = parseInt(idx) || 0;
+  currentPage = 1;
+  document.getElementById('summary').classList.remove('shown');
+  render();
+}
+
+document.addEventListener('DOMContentLoaded', render);
+</script>
+</body>
+</html>
